@@ -1,10 +1,11 @@
 import { discoveryGrowingBonus } from '../../../simulation/discovery'
 import { discoveryMessages } from '../discovery/messages'
 import { DiscoveryPurchases } from '../discovery/DiscoveryPurchases'
-import { EMPTY_DISCOVERY, type DiscoveryPurchase } from '../../../simulation/discovery'
-import type { DiscoveryState } from '../../../game-state/types'
-import { useRef, useState } from 'react'
-import { useIntl, type MessageDescriptor } from 'react-intl'
+import { EMPTY_DISCOVERY, discoveryPurchaseCost } from '../../../simulation/discovery'
+import { RealityTranscendencePurchases } from '../discovery/RealityTranscendencePurchases'
+import type { RealityTranscendenceState, DiscoveryState } from '../../../game-state/types'
+import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { defineMessages, useIntl, type MessageDescriptor } from 'react-intl'
 import type {
   FrontendCanonicalResources,
   FrontendGameplayDerivedFacts,
@@ -19,9 +20,27 @@ import { formatGameNumber, formatWholeGameNumber } from '../../i18n/formatters'
 import type { EnabledLocale } from '../../i18n/localeRegistry'
 import type { UiRuntimePlayerCommandResult } from '../../runtime'
 import { avocatoMessages as messages } from './messages'
+import { realityPurchaseCost } from '../../../simulation/realityTranscendence'
+import { realityTranscendenceMessages } from '../discovery/realityMessages'
+import { discoveryIcons } from '../discovery/icons'
+import '../offline-time/offlineTime.css'
 import './quantum.css'
 
-type AvocatoCommand = Extract<CanonicalPlayerCommand, { readonly kind: 'avocado.feed' | 'avocado.request-overflow-reset' | 'discovery.purchase' }>
+const shopMessages = defineMessages({
+  transcend: { id: 'avocato.shop.transcend', defaultMessage: 'Transcend' },
+  systems: { id: 'avocato.shop.systems', defaultMessage: 'Systems' },
+  feed: { id: 'avocato.shop.feed', defaultMessage: 'Feed' },
+  back: { id: 'avocato.shop.back', defaultMessage: 'Back to Systems' },
+  unlocked: { id: 'avocato.shop.unlocked', defaultMessage: 'Unlocked' },
+  cost: { id: 'avocato.shop.cost', defaultMessage: '{value} TP' },
+  spend: { id: 'avocato.shop.spend', defaultMessage: 'Spend TP on a system' },
+  feedLocked: { id: 'avocato.shop.feedLocked', defaultMessage: 'Unlock Avocato in Quantum to start feeding.' },
+})
+const tabs = ['transcend', 'systems', 'feed'] as const
+type ShopTab = typeof tabs[number]
+type SystemId = 'discovery' | 'reality'
+
+type AvocatoCommand = Extract<CanonicalPlayerCommand, { readonly kind: 'avocado.feed' | 'avocado.request-overflow-reset' | 'discovery.purchase' | 'reality-transcendence.purchase' }>
 
 export interface AvocatoCommandAvailability {
   readonly feed: boolean
@@ -29,6 +48,8 @@ export interface AvocatoCommandAvailability {
 }
 
 export interface AvocatoSurfaceProps {
+  readonly realityTranscendence?: RealityTranscendenceState
+  readonly realityPurchaseAvailable?: boolean
   readonly discovery?: DiscoveryState
   readonly discoveryAvailable?: boolean
   readonly onDiscoveryUnlocked?: () => void
@@ -53,65 +74,154 @@ const FEED_META: Readonly<Record<AvocadoFeedSource, { readonly title: MessageDes
   'strange-matter': { title: messages.strangeMatterMultiplier, resource: messages.resourceStrangeMatter },
 }
 
-export function AvocatoSurface({ locale, unlocked, resources, spendable, derived, previews, commandAvailability, dispatchPlayer, discovery = EMPTY_DISCOVERY, discoveryAvailable = false, onDiscoveryUnlocked }: AvocatoSurfaceProps) {
+export function AvocatoSurface({ locale, unlocked, resources, spendable, derived, previews, commandAvailability, dispatchPlayer, discovery = EMPTY_DISCOVERY, discoveryAvailable = false, onDiscoveryUnlocked, realityTranscendence, realityPurchaseAvailable = false }: AvocatoSurfaceProps) {
   const intl = useIntl()
+  const format = intl.formatMessage
+  const id = useId()
+  const [tab, setTab] = useState<ShopTab>('transcend')
+  const [system, setSystem] = useState<SystemId>('discovery')
+  const [showSystem, setShowSystem] = useState(false)
+  const backButton = useRef<HTMLButtonElement>(null)
+  const systemList = useRef<HTMLUListElement>(null)
+  const focusSystem = useRef<'detail' | 'list' | 'overview' | null>(null)
+  useLayoutEffect(() => {
+    const destination = focusSystem.current
+    if ((destination === 'detail' || destination === 'overview') && backButton.current?.offsetHeight) {
+      backButton.current.focus()
+    } else if (destination === 'list' || destination === 'overview') {
+      systemList.current?.querySelector<HTMLButtonElement>('[aria-current="true"]')?.focus()
+    }
+    focusSystem.current = null
+  }, [showSystem, system, tab])
+
+  const systems = [
+    { id: 'discovery', name: discoveryMessages.name, icon: discoveryIcons.discovery,
+      cost: discoveryPurchaseCost(discovery, 'unlock'), warning: discoveryMessages.replacementWarning },
+    { id: 'reality', name: realityTranscendenceMessages.name, icon: navigationAssets.reality,
+      cost: realityPurchaseCost(realityTranscendence, 'unlock'), warning: realityTranscendenceMessages.warning },
+  ] as const
+  const selectedSystem = systems.find(item => item.id === system)!
+  const unlockChoices = systems.filter(item => item.cost !== null && resources.overflowPoints >= item.cost)
+  const selectTab = (item: ShopTab) => {
+    setTab(item)
+    setShowSystem(false)
+  }
+  const openSystem = (item: SystemId, fromOverview = false) => {
+    focusSystem.current = fromOverview ? 'overview' : 'detail'
+    setSystem(item)
+    setShowSystem(true)
+    if (fromOverview) setTab('systems')
+  }
+  const handleTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const direction = getComputedStyle(event.currentTarget).direction === 'rtl' ? -1 : 1
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
+      : event.key === 'ArrowRight' ? (index + tabs.length + direction) % tabs.length
+      : event.key === 'ArrowLeft' ? (index + tabs.length - direction) % tabs.length : null
+    if (next === null) return
+    event.preventDefault()
+    selectTab(tabs[next])
+    event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus()
+  }
+  const systemLabel = (item: typeof systems[number]) => <>
+    <span><InlineImageSymbol src={item.icon} tint />{format(item.name)}</span>
+    <span>{item.cost === null ? format(shopMessages.unlocked)
+      : format(shopMessages.cost, { value: formatWholeGameNumber(locale, item.cost) })}</span>
+  </>
   return (
     <div className="avocato-surface">
-      <header className="avocato-surface__hero">
-        <InlineImageSymbol
-          className="avocato-surface__portrait"
-          src={avocatoIcon}
-          label={intl.formatMessage(messages.iconAlt)}
-          tint maskMode="luminance"
-        />
-        <div>
-          <div className="avocato-surface__title" aria-hidden="true">
-            {intl.formatMessage(messages.region)}
-          </div>
-          <p>{intl.formatMessage(messages.greeting)}</p>
-        </div>
+      <header className="avocato-surface__hero avocato-shop-heading">
+        <InlineImageSymbol className="avocato-surface__portrait" src={avocatoIcon}
+          label={format(messages.iconAlt)} tint maskMode="luminance" />
+        <div className="avocato-surface__title" aria-hidden="true">{format(messages.region)}</div>
+        <span className="avocato-overflow-card__balance" aria-label={format(messages.overflowPoints, {
+          value: formatWholeGameNumber(locale, resources.overflowPoints),
+        })}>
+          <InlineImageSymbol src={navigationAssets.transcendence} tint />
+          {formatWholeGameNumber(locale, resources.overflowPoints)}
+        </span>
       </header>
-
       <div className="avocato-surface__content">
-        <OverflowCard locale={locale} resources={resources} preview={previews.overflow}
-          routeAvailable={commandAvailability.overflowReset} dispatchPlayer={dispatchPlayer} />
-        <DiscoveryPurchases state={discovery} balance={resources.overflowPoints} available={discoveryAvailable} locale={locale}
-          purchase={async (purchase: DiscoveryPurchase) => {
-            const result = await dispatchPlayer({ kind: 'discovery.purchase', purchase })
-            if (result.status === 'accepted' && purchase === 'unlock') onDiscoveryUnlocked?.()
-            return result.status === 'accepted'
-          }} />
-
-        {unlocked ? (
-          <div className="avocato-surface__feeding">
-            <dl className="avocato-total">
-              <div>
-                <dt>{intl.formatMessage(discovery.unlocked ? discoveryMessages.avocatoProduction : messages.totalBoost)}</dt>
-                <dd>{intl.formatMessage(messages.multiplier, { value: formatGameNumber(locale, derived.total) })}</dd>
-              </div>
-              {discovery.unlocked && <div>
-                <dt>{intl.formatMessage(discoveryMessages.speedSources)}</dt>
-                <dd>+{formatGameNumber(locale, discoveryGrowingBonus(derived.total - 1) * 100)}%</dd>
-              </div>}
-            </dl>
-
-            <div className="avocato-feed-grid">
-              {previews.feeds.map((preview) => (
-                <AvocatoFeedCard
-                  key={preview.source}
-                  locale={locale}
-                  preview={preview}
-                  invested={investedValue(resources, preview.source)}
-                  multiplier={multiplierValue(derived, preview.source)}
-                  resourceAvailable={spendableValue(spendable, preview.source)}
-                  routeAvailable={commandAvailability.feed}
-                  dispatchPlayer={dispatchPlayer}
-                />
-              ))}
-
+        <div className="offline-time-auto-resume__options avocato-shop-tabs" role="tablist" aria-label={format(messages.region)}>
+          {tabs.map((item, index) => <button key={item} type="button" role="tab" id={`${id}-${item}`}
+            className="offline-time-auto-resume__option" aria-selected={tab === item}
+            aria-controls={`${id}-${item}-panel`} tabIndex={tab === item ? 0 : -1}
+            onKeyDown={event => handleTabKey(event, index)} onClick={() => selectTab(item)}>
+            {format(shopMessages[item])}
+          </button>)}
+        </div>
+        <div role="tabpanel" className="avocato-shop-panel" id={`${id}-transcend-panel`} aria-labelledby={`${id}-transcend`} hidden={tab !== 'transcend'}>
+          <OverflowCard locale={locale} resources={resources} preview={previews.overflow}
+            routeAvailable={commandAvailability.overflowReset} dispatchPlayer={dispatchPlayer} />
+          {unlockChoices.length > 0 && <section className="avocato-system-choices">
+            <h2>{format(shopMessages.spend)}</h2>
+            <div className="avocato-system-choices__rows">
+              {unlockChoices.map(item => <button className="avocato-system-row" key={item.id} type="button"
+                onClick={() => openSystem(item.id, true)}>{systemLabel(item)}</button>)}
             </div>
+          </section>}
+        </div>
+        <div role="tabpanel" className="avocato-shop-panel" id={`${id}-systems-panel`} aria-labelledby={`${id}-systems`} hidden={tab !== 'systems'}>
+          <div className="avocato-systems" data-detail={showSystem}>
+            <ul ref={systemList} className="avocato-systems__list">
+              {systems.map(item => <li key={item.id}><button type="button" className="avocato-system-row"
+                aria-current={system === item.id ? 'true' : undefined} onClick={() => openSystem(item.id)}>
+                {systemLabel(item)}
+              </button></li>)}
+            </ul>
+            <section className="avocato-systems__detail" aria-label={format(selectedSystem.name)}>
+              <button ref={backButton} className="avocato-systems__back" type="button" onClick={() => {
+                focusSystem.current = 'list'
+                setShowSystem(false)
+              }}>{format(shopMessages.back)}</button>
+              {selectedSystem.cost !== null && <p>{format(selectedSystem.warning)}</p>}
+              {system === 'discovery'
+                ? <DiscoveryPurchases state={discovery} balance={resources.overflowPoints} available={discoveryAvailable} locale={locale}
+                    purchase={async purchase => {
+                      const result = await dispatchPlayer({ kind: 'discovery.purchase', purchase })
+                      if (result.status === 'accepted' && purchase === 'unlock') onDiscoveryUnlocked?.()
+                      return result.status === 'accepted'
+                    }} />
+                : <RealityTranscendencePurchases state={realityTranscendence} balance={resources.overflowPoints}
+                    available={realityPurchaseAvailable} locale={locale} purchase={async purchase => {
+                      const result = await dispatchPlayer({ kind: 'reality-transcendence.purchase', purchase })
+                      if (result.status === 'accepted' && purchase === 'unlock') onDiscoveryUnlocked?.()
+                      return result.status === 'accepted'
+                    }} />}
+            </section>
           </div>
-        ) : null}
+        </div>
+        <div role="tabpanel" className="avocato-shop-panel" id={`${id}-feed-panel`} aria-labelledby={`${id}-feed`} hidden={tab !== 'feed'}>
+          {unlocked ? (
+            <div className="avocato-surface__feeding">
+              <dl className="avocato-total">
+                <div>
+                  <dt>{intl.formatMessage(discovery.unlocked ? discoveryMessages.avocatoProduction : messages.totalBoost)}</dt>
+                  <dd>{intl.formatMessage(messages.multiplier, { value: formatGameNumber(locale, derived.total) })}</dd>
+                </div>
+                {discovery.unlocked && <div>
+                  <dt>{intl.formatMessage(discoveryMessages.speedSources)}</dt>
+                  <dd>+{formatGameNumber(locale, discoveryGrowingBonus(derived.total - 1) * 100)}%</dd>
+                </div>}
+              </dl>
+
+              <div className="avocato-feed-grid">
+                {previews.feeds.map((preview) => (
+                  <AvocatoFeedCard
+                    key={preview.source}
+                    locale={locale}
+                    preview={preview}
+                    invested={investedValue(resources, preview.source)}
+                    multiplier={multiplierValue(derived, preview.source)}
+                    resourceAvailable={spendableValue(spendable, preview.source)}
+                    routeAvailable={commandAvailability.feed}
+                    dispatchPlayer={dispatchPlayer}
+                  />
+                ))}
+
+              </div>
+            </div>
+          ) : <p>{format(shopMessages.feedLocked)}</p>}
+        </div>
       </div>
     </div>
   )
@@ -149,7 +259,6 @@ function OverflowCard({ locale, resources, preview, routeAvailable, dispatchPlay
   return (
     <article className="quantum-leap-card avocato-overflow-card">
       <div>
-        <h2 className="avocato-overflow-card__balance" aria-label={intl.formatMessage(messages.overflowPoints, { value: formatWholeGameNumber(locale, resources.overflowPoints) })}><InlineImageSymbol src={navigationAssets.transcendence} tint />{formatWholeGameNumber(locale, resources.overflowPoints)}</h2>
         <p>{intl.formatMessage(preview.eligible ? messages.overflowReached : messages.overflowThreshold,
           { value: formatGameNumber(locale, preview.threshold) })}</p>
         {confirming && <p>{intl.formatMessage(messages.overflowDescription)}</p>}

@@ -335,6 +335,58 @@
       "value": "Matière étrange"
     }
   ],
+  "avocato.shop.back": [
+    {
+      "type": 0,
+      "value": "Retour aux systèmes"
+    }
+  ],
+  "avocato.shop.cost": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " PT"
+    }
+  ],
+  "avocato.shop.feed": [
+    {
+      "type": 0,
+      "value": "Nourrir"
+    }
+  ],
+  "avocato.shop.feedLocked": [
+    {
+      "type": 0,
+      "value": "Débloquez Avocato dans l’onglet Quantique pour le nourrir."
+    }
+  ],
+  "avocato.shop.spend": [
+    {
+      "type": 0,
+      "value": "Dépenser des PT pour un système"
+    }
+  ],
+  "avocato.shop.systems": [
+    {
+      "type": 0,
+      "value": "Systèmes"
+    }
+  ],
+  "avocato.shop.transcend": [
+    {
+      "type": 0,
+      "value": "Transcender"
+    }
+  ],
+  "avocato.shop.unlocked": [
+    {
+      "type": 0,
+      "value": "Débloqué"
+    }
+  ],
   "avocato.total-boost": [
     {
       "type": 0,
@@ -7413,6 +7465,260 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "reality.transcendence.augmentEffect": [
+    {
+      "type": 0,
+      "value": "+10 % de vitesse de Réalité chaque fois que le nombre de bots est multiplié par 10, jusqu’à +200 %."
+    }
+  ],
+  "reality.transcendence.benefits": [
+    {
+      "type": 0,
+      "value": "Commencez avec un canal actif, une vitesse de jeu permanente de "
+    },
+    {
+      "type": 1,
+      "value": "speed"
+    },
+    {
+      "type": 0,
+      "value": "× et "
+    },
+    {
+      "type": 1,
+      "value": "points"
+    },
+    {
+      "type": 0,
+      "value": " points de compétence de Réalité."
+    }
+  ],
+  "reality.transcendence.collapse": [
+    {
+      "type": 0,
+      "value": "Effondrement"
+    }
+  ],
+  "reality.transcendence.comprehend": [
+    {
+      "type": 0,
+      "value": "Compréhension"
+    }
+  ],
+  "reality.transcendence.designation": [
+    {
+      "type": 0,
+      "value": "Désignation"
+    }
+  ],
+  "reality.transcendence.details": [
+    {
+      "type": 0,
+      "value": "Détails de Réalité"
+    }
+  ],
+  "reality.transcendence.dilation": [
+    {
+      "type": 0,
+      "value": "Dilatation temporelle"
+    }
+  ],
+  "reality.transcendence.dilationEffect": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "step"
+    },
+    {
+      "type": 0,
+      "value": "× à la vitesse de jeu permanente par niveau, jusqu’à "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "×."
+    }
+  ],
+  "reality.transcendence.focus": [
+    {
+      "type": 0,
+      "value": "Orientation de Réalité"
+    }
+  ],
+  "reality.transcendence.gameSpeed": [
+    {
+      "type": 0,
+      "value": "Vitesse de jeu permanente"
+    }
+  ],
+  "reality.transcendence.harvest": [
+    {
+      "type": 0,
+      "value": "Récolte"
+    }
+  ],
+  "reality.transcendence.influence": [
+    {
+      "type": 0,
+      "value": "Influence"
+    }
+  ],
+  "reality.transcendence.matter": [
+    {
+      "type": 0,
+      "value": "Matière étrange"
+    }
+  ],
+  "reality.transcendence.maximum": [
+    {
+      "type": 0,
+      "value": "Niveau max"
+    }
+  ],
+  "reality.transcendence.name": [
+    {
+      "type": 0,
+      "value": "Réalité"
+    }
+  ],
+  "reality.transcendence.nextReward": [
+    {
+      "type": 0,
+      "value": "Prochaine récompense"
+    }
+  ],
+  "reality.transcendence.parallel": [
+    {
+      "type": 0,
+      "value": "Réalité parallèle"
+    }
+  ],
+  "reality.transcendence.parallelEffect": [
+    {
+      "type": 0,
+      "value": "Deux canaux fonctionnent en même temps. Sélectionner le canal en pause remplace le canal actif le plus ancien."
+    }
+  ],
+  "reality.transcendence.paused": [
+    {
+      "type": 0,
+      "value": "En pause"
+    }
+  ],
+  "reality.transcendence.points": [
+    {
+      "type": 0,
+      "value": "Points de compétence de Réalité"
+    }
+  ],
+  "reality.transcendence.pointsShort": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " PC"
+    }
+  ],
+  "reality.transcendence.priority": [
+    {
+      "type": 0,
+      "value": "Priorité"
+    }
+  ],
+  "reality.transcendence.quantum": [
+    {
+      "type": 0,
+      "value": "Amplificateur d’influence"
+    }
+  ],
+  "reality.transcendence.quantumEffect": [
+    {
+      "type": 0,
+      "value": "Augmente la vitesse de Réalité après la transcendance. Bonus actuel : +"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " %."
+    }
+  ],
+  "reality.transcendence.resonance": [
+    {
+      "type": 0,
+      "value": "Résonance totale"
+    }
+  ],
+  "reality.transcendence.resonanceEffect": [
+    {
+      "type": 0,
+      "value": "Les trois canaux fonctionnent. Le canal prioritaire fonctionne deux fois plus vite."
+    }
+  ],
+  "reality.transcendence.secrets": [
+    {
+      "type": 0,
+      "value": "Secrets de l’univers"
+    }
+  ],
+  "reality.transcendence.speed": [
+    {
+      "type": 0,
+      "value": "Vitesse de Réalité"
+    }
+  ],
+  "reality.transcendence.speedEffect": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " % de vitesse de Réalité par niveau."
+    }
+  ],
+  "reality.transcendence.unlock": [
+    {
+      "type": 0,
+      "value": "Débloquer la transcendance de la Réalité"
+    }
+  ],
+  "reality.transcendence.upgrades": [
+    {
+      "type": 0,
+      "value": "Améliorations de Réalité"
+    }
+  ],
+  "reality.transcendence.warning": [
+    {
+      "type": 0,
+      "value": "Les onglets Réalité et Simulations seront définitivement remplacés par Réalité dans l’onglet Transcendance."
+    }
+  ],
+  "reality.transcendence.wiki": [
+    {
+      "type": 0,
+      "value": "Dépensez 1 point de transcendance chez Avocato pour remplacer Réalité et Simulations. Récolte rapporte de l’influence, Effondrement de la matière étrange et Compréhension des points de compétence de Réalité. L’Infini et le saut quantique conservent la progression. La transcendance réinitialise les canaux et les ressources. Les déblocages et améliorations restent acquis."
     }
   ],
   "reality.unavailable": [
@@ -18390,6 +18696,42 @@
     {
       "type": 0,
       "value": "Les points de compétence de Réalité restent désormais disponibles dans les défis quantiques, y compris ceux des améliorations achetées pendant un défi."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6": [
+    {
+      "type": 0,
+      "value": "Version 4.2.6"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.avocato": [
+    {
+      "type": 0,
+      "value": "Avocato propose trois sections : Transcender, Systèmes et Nourrir. Les améliorations de Découverte et de Réalité se trouvent dans Systèmes."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.focus": [
+    {
+      "type": 0,
+      "value": "Récolte rapporte de l’influence, Effondrement de la matière étrange et Compréhension des points de compétence de Réalité. Les barres en pause gardent leur progression. Réalité parallèle fait avancer deux barres à la fois. Résonance totale fait avancer les trois et double la vitesse de la barre prioritaire."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.speed": [
+    {
+      "type": 0,
+      "value": "Commencez avec 16 points de compétence de Réalité et une vitesse de jeu doublée. La dilatation temporelle peut porter la vitesse du jeu à 4×."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.steam-developer-mode": [
+    {
+      "type": 0,
+      "value": "Le succès « Mode développeur » se débloque désormais à l’achat des options de développement sur Steam. Les joueurs qui les ont déjà achetées obtiennent le succès à la prochaine synchronisation avec Steam."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.unlock": [
+    {
+      "type": 0,
+      "value": "Débloquez la Transcendance de la Réalité chez Avocato pour 1 point de Transcendance. Elle remplace les onglets Réalité et Simulations par un panneau Réalité dans Transcendance. Vous pouvez la débloquer avant ou après la Découverte."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

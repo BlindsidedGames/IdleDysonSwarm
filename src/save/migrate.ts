@@ -27,7 +27,7 @@ import { repairNumericSave, type NumericRepairResult } from './numericRepair'
 import { applyPackedSettingsFlags, packSettingsFlags } from './settingsFlags'
 import { validatePreparedSave, type SaveValidationResult } from './validate'
 
-export const CURRENT_SAVE_SCHEMA = 20
+export const CURRENT_SAVE_SCHEMA = 21
 
 export class UnsupportedFutureSaveSchemaError extends Error {
   readonly sourceSchema: number

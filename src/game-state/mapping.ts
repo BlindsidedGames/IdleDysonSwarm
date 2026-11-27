@@ -230,6 +230,7 @@ export function hydrateGameState(
 
   const state: CanonicalGameStateV1 = {
     modelVersion: CANONICAL_GAME_MODEL_VERSION,
+    realityTranscendence: source.realityTranscendence as CanonicalGameStateV1['realityTranscendence'],
     discovery: { ...EMPTY_DISCOVERY, ...recordOrEmpty(source.discovery) } as CanonicalGameStateV1['discovery'],
     challenges: {
       ...EMPTY_INFINITY_CHALLENGES,
@@ -1011,6 +1012,8 @@ export function dehydrateGameState(
     state.quantum.unlocks.galacticBrains
 
   source.infinityChallengeData = { ...EMPTY_INFINITY_CHALLENGES, ...state.challenges }
+  if (state.realityTranscendence) source.realityTranscendence = state.realityTranscendence
+  else delete source.realityTranscendence
   source.discovery = { ...(state.discovery ?? EMPTY_DISCOVERY) }
   avocado.overflowPoints = state.avocado.overflowPoints ?? 0n
   avocado.unlocked = state.avocado.unlocked

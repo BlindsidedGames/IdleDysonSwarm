@@ -335,6 +335,58 @@
       "value": "Seltsame Materie"
     }
   ],
+  "avocato.shop.back": [
+    {
+      "type": 0,
+      "value": "Zurück zu Systemen"
+    }
+  ],
+  "avocato.shop.cost": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " TP"
+    }
+  ],
+  "avocato.shop.feed": [
+    {
+      "type": 0,
+      "value": "Füttern"
+    }
+  ],
+  "avocato.shop.feedLocked": [
+    {
+      "type": 0,
+      "value": "Schalte Avocato im Quanten-Tab frei, um zu füttern."
+    }
+  ],
+  "avocato.shop.spend": [
+    {
+      "type": 0,
+      "value": "TP für ein System ausgeben"
+    }
+  ],
+  "avocato.shop.systems": [
+    {
+      "type": 0,
+      "value": "Systeme"
+    }
+  ],
+  "avocato.shop.transcend": [
+    {
+      "type": 0,
+      "value": "Transzendenz"
+    }
+  ],
+  "avocato.shop.unlocked": [
+    {
+      "type": 0,
+      "value": "Freigeschaltet"
+    }
+  ],
   "avocato.total-boost": [
     {
       "type": 0,
@@ -7413,6 +7465,260 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "reality.transcendence.augmentEffect": [
+    {
+      "type": 0,
+      "value": "+10 % Realitätstempo je Verzehnfachung der Bot-Zahl, bis zu +200 %."
+    }
+  ],
+  "reality.transcendence.benefits": [
+    {
+      "type": 0,
+      "value": "Starte mit einem aktiven Fokus, dauerhaft "
+    },
+    {
+      "type": 1,
+      "value": "speed"
+    },
+    {
+      "type": 0,
+      "value": "× Spieltempo und "
+    },
+    {
+      "type": 1,
+      "value": "points"
+    },
+    {
+      "type": 0,
+      "value": " Realitäts-FP."
+    }
+  ],
+  "reality.transcendence.collapse": [
+    {
+      "type": 0,
+      "value": "Kollaps"
+    }
+  ],
+  "reality.transcendence.comprehend": [
+    {
+      "type": 0,
+      "value": "Verstehen"
+    }
+  ],
+  "reality.transcendence.designation": [
+    {
+      "type": 0,
+      "value": "Bezeichnung"
+    }
+  ],
+  "reality.transcendence.details": [
+    {
+      "type": 0,
+      "value": "Realitätsdetails"
+    }
+  ],
+  "reality.transcendence.dilation": [
+    {
+      "type": 0,
+      "value": "Zeitdilatation"
+    }
+  ],
+  "reality.transcendence.dilationEffect": [
+    {
+      "type": 0,
+      "value": "Pro Stufe +"
+    },
+    {
+      "type": 1,
+      "value": "step"
+    },
+    {
+      "type": 0,
+      "value": "× dauerhaftes Spieltempo, bis zu "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "×."
+    }
+  ],
+  "reality.transcendence.focus": [
+    {
+      "type": 0,
+      "value": "Realitätsfokus"
+    }
+  ],
+  "reality.transcendence.gameSpeed": [
+    {
+      "type": 0,
+      "value": "Dauerhaftes Spieltempo"
+    }
+  ],
+  "reality.transcendence.harvest": [
+    {
+      "type": 0,
+      "value": "Ernten"
+    }
+  ],
+  "reality.transcendence.influence": [
+    {
+      "type": 0,
+      "value": "Einfluss"
+    }
+  ],
+  "reality.transcendence.matter": [
+    {
+      "type": 0,
+      "value": "Seltsame Materie"
+    }
+  ],
+  "reality.transcendence.maximum": [
+    {
+      "type": 0,
+      "value": "Maximalstufe"
+    }
+  ],
+  "reality.transcendence.name": [
+    {
+      "type": 0,
+      "value": "Realität"
+    }
+  ],
+  "reality.transcendence.nextReward": [
+    {
+      "type": 0,
+      "value": "Nächste Belohnung"
+    }
+  ],
+  "reality.transcendence.parallel": [
+    {
+      "type": 0,
+      "value": "Parallele Realität"
+    }
+  ],
+  "reality.transcendence.parallelEffect": [
+    {
+      "type": 0,
+      "value": "Zwei Kanäle laufen gleichzeitig. Der pausierte Kanal ersetzt den am längsten aktiven Fokus."
+    }
+  ],
+  "reality.transcendence.paused": [
+    {
+      "type": 0,
+      "value": "Pausiert"
+    }
+  ],
+  "reality.transcendence.points": [
+    {
+      "type": 0,
+      "value": "Realitäts-Fertigkeitspunkte"
+    }
+  ],
+  "reality.transcendence.pointsShort": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " FP"
+    }
+  ],
+  "reality.transcendence.priority": [
+    {
+      "type": 0,
+      "value": "Priorität"
+    }
+  ],
+  "reality.transcendence.quantum": [
+    {
+      "type": 0,
+      "value": "Einflussverstärker"
+    }
+  ],
+  "reality.transcendence.quantumEffect": [
+    {
+      "type": 0,
+      "value": "Erhöht nach der Transzendenz das Realitätstempo. Aktueller Bonus: +"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " %."
+    }
+  ],
+  "reality.transcendence.resonance": [
+    {
+      "type": 0,
+      "value": "Volle Resonanz"
+    }
+  ],
+  "reality.transcendence.resonanceEffect": [
+    {
+      "type": 0,
+      "value": "Alle drei Kanäle laufen. Ein Prioritätskanal läuft doppelt so schnell."
+    }
+  ],
+  "reality.transcendence.secrets": [
+    {
+      "type": 0,
+      "value": "Geheimnisse des Universums"
+    }
+  ],
+  "reality.transcendence.speed": [
+    {
+      "type": 0,
+      "value": "Realitätstempo"
+    }
+  ],
+  "reality.transcendence.speedEffect": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " % Realitätstempo pro Stufe."
+    }
+  ],
+  "reality.transcendence.unlock": [
+    {
+      "type": 0,
+      "value": "Realitätstranszendenz freischalten"
+    }
+  ],
+  "reality.transcendence.upgrades": [
+    {
+      "type": 0,
+      "value": "Realitätsupgrades"
+    }
+  ],
+  "reality.transcendence.warning": [
+    {
+      "type": 0,
+      "value": "Realität und Simulationen werden dauerhaft durch Realität im Transzendenz-Tab ersetzt."
+    }
+  ],
+  "reality.transcendence.wiki": [
+    {
+      "type": 0,
+      "value": "Gib bei Avocato 1 Transzendenzpunkt aus, um Realität und Simulationen zu ersetzen. Ernten liefert Einfluss, Kollaps Seltsame Materie und Verstehen Realitäts-Fertigkeitspunkte. Unendlichkeit und Quantensprung behalten den Fortschritt. Transzendenz setzt Kanäle und Ressourcen zurück. Freischaltungen und Upgrades bleiben."
     }
   ],
   "reality.unavailable": [
@@ -18390,6 +18696,42 @@
     {
       "type": 0,
       "value": "Realitäts-Fertigkeitspunkte bleiben jetzt in Quanten-Herausforderungen verfügbar, einschließlich Punkten aus während einer Herausforderung gekauften Verbesserungen."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6": [
+    {
+      "type": 0,
+      "value": "Version 4.2.6"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.avocato": [
+    {
+      "type": 0,
+      "value": "Avocato hat jetzt die Bereiche Transzendieren, Systeme und Füttern. Die Verbesserungen für Entdeckung und Realität findest du unter Systeme."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.focus": [
+    {
+      "type": 0,
+      "value": "Ernte bringt Einfluss, Kollaps bringt Seltsame Materie und Verständnis bringt Realitäts-Fertigkeitspunkte. Pausierte Balken behalten ihren Fortschritt. Parallele Realität lässt zwei Balken gleichzeitig laufen. Volle Resonanz lässt alle drei laufen und verdoppelt das Tempo des priorisierten Balkens."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.speed": [
+    {
+      "type": 0,
+      "value": "Starte mit 16 Realitäts-Fertigkeitspunkten und doppeltem Spieltempo. Zeitdilatation kann das Spieltempo auf das Vierfache erhöhen."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.steam-developer-mode": [
+    {
+      "type": 0,
+      "value": "Die Steam-Errungenschaft „Entwicklermodus“ wird beim Kauf der Entwickleroptionen jetzt vergeben. Wer sie bereits gekauft hat, erhält die Errungenschaft bei der nächsten Synchronisierung mit Steam."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.unlock": [
+    {
+      "type": 0,
+      "value": "Schalte Realitätstranszendenz bei Avocato für 1 Transzendenzpunkt frei. Sie ersetzt die Reiter Realität und Simulationen durch einen Realitätsbereich unter Transzendenz. Du kannst sie vor oder nach Entdeckung freischalten."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

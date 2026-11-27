@@ -46,6 +46,7 @@ const statMap = Object.freeze({
   'stat.avotation_secrets_found': 'SECRETS_FOUND',
   'stat.secrets_of_universe': 'SECRETE_OF_THE_UNIVERSE',
 })
+const developerOptionsAchievement = 'achievement.developer_options'
 export async function createSteamPublication(client, { readDeveloperOptions = async () => false } = {}) {
   if (!client) return null
   const map = JSON.parse(await readFile(new URL('./achievement-map.json', import.meta.url), 'utf8'))
@@ -80,7 +81,9 @@ export class SteamPublication {
     this.validate(facts)
     if (!this.native) return Promise.resolve()
     this.identity()
-    for (const id of facts.unlocked) this.pending.add(id)
+    for (const id of facts.unlocked) {
+      if (id !== developerOptionsAchievement) this.pending.add(id)
+    }
     for (const [id,value] of Object.entries(facts.statistics)) this.statistics[id] = id === 'stat.skill_points_assigned' ? value : Math.max(value,this.statistics[id] ?? 0)
     this.presence = facts.progression ? formatPresence(facts.progression) : facts.presence
     if (!this.scheduled) {
@@ -94,27 +97,41 @@ export class SteamPublication {
     const run = this.queue.then(async () => {
       if (!this.native) return
       const account = this.identity()
-      const developer = await this.readDeveloperOptions()
+      const developer = Object.hasOwn(this.map, developerOptionsAchievement) &&
+        await this.readDeveloperOptions().catch(() => false)
       if (this.native.identity() !== account) { this.identity(); return }
+      // Ownership can arrive after the renderer's initial snapshot.
+      if (developer) this.pending.add(developerOptionsAchievement)
+      else this.pending.delete(developerOptionsAchievement)
       for (const id of this.pending) {
-        if (id === 'achievement.developer_options' && !developer) { this.pending.delete(id); continue }
-        if (this.native.achievement(this.map[id])) this.pending.delete(id)
-        else if (this.native.unlock(this.map[id])) {this.pending.delete(id);this.dirty=true}
+        try {
+          if (this.native.achievement(this.map[id])) this.pending.delete(id)
+          else if (this.native.unlock(this.map[id])) {
+            this.pending.delete(id)
+            this.dirty = true
+          }
+        } catch {
+          // Retry this entry on the next flush without blocking the other awards.
+        }
       }
-      for (const [id,value] of Object.entries(this.statistics)) {
-        const remote = this.native.stat(statMap[id], 'int')
-        const target = id === 'stat.skill_points_assigned' ? value : Math.max(remote,value)
-        if (target !== remote && this.native.setStat(statMap[id], target, 'int')) this.dirty=true
+      try {
+        for (const [id,value] of Object.entries(this.statistics)) {
+          const remote = this.native.stat(statMap[id], 'int')
+          const target = id === 'stat.skill_points_assigned' ? value : Math.max(remote,value)
+          if (target !== remote && this.native.setStat(statMap[id], target, 'int')) this.dirty=true
+        }
+        const playTime = this.native.stat('TOTAL_PLAY_TIME', 'float')
+        if (this.playBase === null) this.playBase = playTime
+        const targetTime = Math.max(playTime, this.playBase + this.sessionSeconds)
+        if (targetTime > playTime && this.native.setStat('TOTAL_PLAY_TIME', targetTime, 'float')) this.dirty=true
+        this.native.presence(this.presence)
+      } catch {
+        // A failed stat or presence update must not keep an unlock in memory only.
       }
-      const playTime = this.native.stat('TOTAL_PLAY_TIME', 'float')
-      if (this.playBase === null) this.playBase = playTime
-      const targetTime = Math.max(playTime, this.playBase + this.sessionSeconds)
-      if (targetTime > playTime && this.native.setStat('TOTAL_PLAY_TIME', targetTime, 'float')) this.dirty=true
-      this.native.presence(this.presence)
       if (!this.dirty || !this.native.storeStats()) return
       const result = await until(() => this.native.storedResult(), value => value !== 0, 2000)
       if (result !== 1) throw new Error('Steam statistics storage failed')
-      this.dirty=false
+      this.dirty = false
     })
     this.queue = run.catch(() => undefined)
     return run

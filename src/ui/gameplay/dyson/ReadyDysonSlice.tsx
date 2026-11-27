@@ -1,5 +1,6 @@
 import { activeGameSpeed, realTimeRate } from '../effectiveSpeed'
 import { TabPresetQuickActions } from '../skills/TabPresetQuickActions'
+import { RealityTranscendencePanel } from '../discovery/RealityTranscendencePanel'
 import { DiscoverySurface } from '../discovery/DiscoverySurface'
 import { discoveryMessages } from '../discovery/messages'
 import { NonRefundableSkillConfirmationProvider } from '../skills/NonRefundableSkillConfirmation'
@@ -665,7 +666,7 @@ function ReadyDysonSliceContent({
   const storeVisible =
     releasePlatformServices !== undefined
   const gameplay = snapshot.gameplay
-  const gameSpeed = activeGameSpeed(gameplay.resources.time, gameplay.progression.timeline)
+  const gameSpeed = activeGameSpeed(gameplay.resources.time, gameplay.progression.timeline, gameplay.progression.realityTranscendence)
   const dispatchPlayer = useConfirmedTabPresetDispatch({
     dispatchPlayer: unconfirmedDispatchPlayer,
     autoAssignNonRefundable: gameplay.progression.skills.autoAssignNonRefundable,
@@ -674,19 +675,21 @@ function ReadyDysonSliceContent({
     previewNonRefundableAssignment: presetActions?.previewNonRefundableAssignment,
   })
   const discoveryUnlocked = gameplay.progression.discovery?.unlocked === true
+  const transcendedReality = gameplay.progression.realityTranscendence
+  const transcendenceUnlocked = discoveryUnlocked || !!transcendedReality
   const ownsBotBoost = gameplay.derived.dyson.status === 'ready' && gameplay.derived.dyson.value.entitlements.permanentBotBoost === true
   const botBoostStatus = useBotBoost(gameplay.progression.meta.botBoost, ownsBotBoost)
   const quantumPurchaseQuantity = quantumQuantityFromBuyMode(gameplay.progression.quantum.buyMode)
   const allTabsUnlocked = gameplay.visibility.allTabsUnlocked === true
   const avocatoRouteUnlocked = isAvocatoRouteUnlocked({
-    purchased: gameplay.progression.avocado.unlocked || discoveryUnlocked,
+    purchased: gameplay.progression.avocado.unlocked || transcendenceUnlocked,
     overflowPending: gameplay.progression.infinity.botCapTransitionPending,
     overflowPoints: gameplay.resources.avocado.overflowPoints,
     developmentOverride: allTabsUnlocked,
   })
   const challengesUnlocked = true
   const requestedRouteUnavailable =
-    (requestedRoute === 'transcendence' && !discoveryUnlocked) ||
+    (requestedRoute === 'transcendence' && !transcendenceUnlocked) ||
     (requestedRoute === 'challenges' && !challengesUnlocked) ||
     (requestedRoute === 'research' && !discoveryUnlocked &&
       !(gameplay.visibility.research?.routeUnlocked ?? true)) ||
@@ -709,7 +712,9 @@ function ReadyDysonSliceContent({
       !avocatoRouteUnlocked) ||
     (requestedRoute === 'debug' && development === undefined)
   const route =
-    requestedRouteUnavailable
+    transcendedReality && (requestedRoute === 'reality' || requestedRoute === 'simulations')
+      ? 'transcendence'
+      : requestedRouteUnavailable
       ? 'bots'
       : requestedRoute === 'research' && discoveryUnlocked ? 'transcendence' : requestedRoute
   const meditationPlacement: AvocatoMeditationPlacement | null =
@@ -951,7 +956,7 @@ function ReadyDysonSliceContent({
     ),
   )
   const availableNavigationItems: BottomNavigationDestinationId[] = [
-    ...(discoveryUnlocked ? ['transcendence' as const] : []),
+    ...(transcendenceUnlocked ? ['transcendence' as const] : []),
     'bots',
     ...(!discoveryUnlocked ? ['research' as const] : []),
     ...(gameplay.visibility.skills.routeVisible ? ['skills' as const] : []),
@@ -1059,7 +1064,7 @@ function ReadyDysonSliceContent({
         bottomAriaLabel: intl.formatMessage(messages.bottomNavigation),
         includeBottomText: bottomNavigationIncludeText,
         items: [
-          ...(discoveryUnlocked ? [{
+          ...(transcendenceUnlocked ? [{
             id: 'transcendence', label: intl.formatMessage(discoveryMessages.route), iconSrc: navigationAssets.transcendence,
             bottom: bottomVisible('transcendence'),
             ...(route === 'transcendence' ? { current: true as const } : { onActivate: () => navigateTo('transcendence') }),
@@ -1462,8 +1467,16 @@ function ReadyDysonSliceContent({
                 </Suspense>
               ),
             }
-          : route === 'transcendence' && gameplay.progression.discovery && gameplay.derived.discovery
-            ? { ariaLabel: intl.formatMessage(discoveryMessages.route), content: <DiscoverySurface gameSpeed={gameSpeed} state={gameplay.progression.discovery} effects={gameplay.derived.discovery} locale={locale} /> }
+          : route === 'transcendence'
+            ? { ariaLabel: intl.formatMessage(discoveryMessages.route), content: <div className="discovery-surface transcendence-panels">
+                {gameplay.progression.discovery?.unlocked && gameplay.derived.discovery &&
+                  <DiscoverySurface gameSpeed={gameSpeed} state={gameplay.progression.discovery} effects={gameplay.derived.discovery} locale={locale} />}
+                {transcendedReality && gameplay.derived.realityTranscendence &&
+                  <RealityTranscendencePanel state={transcendedReality} sources={gameplay.derived.realityTranscendence}
+                    influence={gameplay.resources.reality.influence} strangeMatter={gameplay.resources.dream.strangeMatter}
+                    designation={gameplay.resources.reality.universeDesignationCount} gameSpeed={gameSpeed} locale={locale}
+                    onSelect={channel => void dispatchPlayer({ kind: 'reality-transcendence.focus', channel })} />}
+              </div> }
           : researchActive
             ? {
                 ariaLabel: intl.formatMessage(messages.researchRoute),
@@ -1574,6 +1587,7 @@ function ReadyDysonSliceContent({
                       <SkillsSurface
                         gameSpeed={gameSpeed}
                         discoveryUnlocked={discoveryUnlocked}
+                        realityTranscendenceUnlocked={!!transcendedReality}
                         galvanizers={gameplay.progression.challenges?.galvanizers ?? 0n}
                         hasEarnedGalvanizer={gameplay.progression.challenges?.hasEarnedGalvanizer ?? false}
                         skillsDisabled={gameplay.progression.challenges?.active === 'blank-slate'}
@@ -1860,6 +1874,7 @@ function ReadyDysonSliceContent({
                                   quantum: gameplay.progression.quantum,
                                   challenges: gameplay.progression.challenges,
                                   discovery: gameplay.progression.discovery,
+                                  realityTranscendence: transcendedReality,
                                   avocado: gameplay.progression.avocado,
                                   secretProgress:
                                     gameplay.progression.secretProgress,
@@ -1912,6 +1927,8 @@ function ReadyDysonSliceContent({
                               >
                                 <AvocatoSurface
                                   discovery={gameplay.progression.discovery}
+                                  realityTranscendence={transcendedReality}
+                                  realityPurchaseAvailable={gameplay.commands.byKind['reality-transcendence.purchase'].routeAvailable}
                                   discoveryAvailable={gameplay.commands.byKind['discovery.purchase'].routeAvailable}
                                   onDiscoveryUnlocked={() => navigateTo('transcendence')}
                                   locale={locale}
@@ -1980,7 +1997,7 @@ function ReadyDysonSliceContent({
                                       />
                                     }
                                   >
-                                    <WikiSurface discoveryUnlocked={discoveryUnlocked}
+                                    <WikiSurface discoveryUnlocked={discoveryUnlocked} realityTranscendenceUnlocked={!!transcendedReality}
                                       initialCategory={wikiTopicRef.current}
                                       locale={locale}
                                       onCategoryChange={rememberWikiTopic}

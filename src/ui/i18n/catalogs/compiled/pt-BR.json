@@ -335,6 +335,58 @@
       "value": "Matéria Estranha"
     }
   ],
+  "avocato.shop.back": [
+    {
+      "type": 0,
+      "value": "Voltar para Sistemas"
+    }
+  ],
+  "avocato.shop.cost": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " PT"
+    }
+  ],
+  "avocato.shop.feed": [
+    {
+      "type": 0,
+      "value": "Alimentar"
+    }
+  ],
+  "avocato.shop.feedLocked": [
+    {
+      "type": 0,
+      "value": "Desbloqueie Avocato em Quântico para alimentá-lo."
+    }
+  ],
+  "avocato.shop.spend": [
+    {
+      "type": 0,
+      "value": "Gastar PT em um sistema"
+    }
+  ],
+  "avocato.shop.systems": [
+    {
+      "type": 0,
+      "value": "Sistemas"
+    }
+  ],
+  "avocato.shop.transcend": [
+    {
+      "type": 0,
+      "value": "Transcender"
+    }
+  ],
+  "avocato.shop.unlocked": [
+    {
+      "type": 0,
+      "value": "Desbloqueado"
+    }
+  ],
   "avocato.total-boost": [
     {
       "type": 0,
@@ -7413,6 +7465,260 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "reality.transcendence.augmentEffect": [
+    {
+      "type": 0,
+      "value": "Ganhe +10% de velocidade da Realidade a cada aumento de 10× no número de bots, até +200%."
+    }
+  ],
+  "reality.transcendence.benefits": [
+    {
+      "type": 0,
+      "value": "Comece com um foco ativo, velocidade de jogo permanente de "
+    },
+    {
+      "type": 1,
+      "value": "speed"
+    },
+    {
+      "type": 0,
+      "value": "× e "
+    },
+    {
+      "type": 1,
+      "value": "points"
+    },
+    {
+      "type": 0,
+      "value": " PH da Realidade."
+    }
+  ],
+  "reality.transcendence.collapse": [
+    {
+      "type": 0,
+      "value": "Colapso"
+    }
+  ],
+  "reality.transcendence.comprehend": [
+    {
+      "type": 0,
+      "value": "Compreensão"
+    }
+  ],
+  "reality.transcendence.designation": [
+    {
+      "type": 0,
+      "value": "Designação"
+    }
+  ],
+  "reality.transcendence.details": [
+    {
+      "type": 0,
+      "value": "Detalhes da Realidade"
+    }
+  ],
+  "reality.transcendence.dilation": [
+    {
+      "type": 0,
+      "value": "Dilatação temporal"
+    }
+  ],
+  "reality.transcendence.dilationEffect": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "step"
+    },
+    {
+      "type": 0,
+      "value": "× de velocidade de jogo permanente por nível, até "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "×."
+    }
+  ],
+  "reality.transcendence.focus": [
+    {
+      "type": 0,
+      "value": "Foco da Realidade"
+    }
+  ],
+  "reality.transcendence.gameSpeed": [
+    {
+      "type": 0,
+      "value": "Velocidade de jogo permanente"
+    }
+  ],
+  "reality.transcendence.harvest": [
+    {
+      "type": 0,
+      "value": "Colheita"
+    }
+  ],
+  "reality.transcendence.influence": [
+    {
+      "type": 0,
+      "value": "Influência"
+    }
+  ],
+  "reality.transcendence.matter": [
+    {
+      "type": 0,
+      "value": "Matéria estranha"
+    }
+  ],
+  "reality.transcendence.maximum": [
+    {
+      "type": 0,
+      "value": "Nível máximo"
+    }
+  ],
+  "reality.transcendence.name": [
+    {
+      "type": 0,
+      "value": "Realidade"
+    }
+  ],
+  "reality.transcendence.nextReward": [
+    {
+      "type": 0,
+      "value": "Próxima recompensa"
+    }
+  ],
+  "reality.transcendence.parallel": [
+    {
+      "type": 0,
+      "value": "Realidade paralela"
+    }
+  ],
+  "reality.transcendence.parallelEffect": [
+    {
+      "type": 0,
+      "value": "Mantenha dois canais ativos. Selecionar o canal pausado substitui o foco ativo há mais tempo."
+    }
+  ],
+  "reality.transcendence.paused": [
+    {
+      "type": 0,
+      "value": "Pausado"
+    }
+  ],
+  "reality.transcendence.points": [
+    {
+      "type": 0,
+      "value": "Pontos de habilidade da Realidade"
+    }
+  ],
+  "reality.transcendence.pointsShort": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " PH"
+    }
+  ],
+  "reality.transcendence.priority": [
+    {
+      "type": 0,
+      "value": "Prioridade"
+    }
+  ],
+  "reality.transcendence.quantum": [
+    {
+      "type": 0,
+      "value": "Impulsionador de influência"
+    }
+  ],
+  "reality.transcendence.quantumEffect": [
+    {
+      "type": 0,
+      "value": "Aumenta a velocidade da Realidade após transcender. Bônus atual: +"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "%."
+    }
+  ],
+  "reality.transcendence.resonance": [
+    {
+      "type": 0,
+      "value": "Ressonância plena"
+    }
+  ],
+  "reality.transcendence.resonanceEffect": [
+    {
+      "type": 0,
+      "value": "Ative os três canais e dobre a velocidade do canal prioritário."
+    }
+  ],
+  "reality.transcendence.secrets": [
+    {
+      "type": 0,
+      "value": "Segredos do universo"
+    }
+  ],
+  "reality.transcendence.speed": [
+    {
+      "type": 0,
+      "value": "Velocidade da Realidade"
+    }
+  ],
+  "reality.transcendence.speedEffect": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "% de velocidade da Realidade por nível."
+    }
+  ],
+  "reality.transcendence.unlock": [
+    {
+      "type": 0,
+      "value": "Desbloquear Transcendência da Realidade"
+    }
+  ],
+  "reality.transcendence.upgrades": [
+    {
+      "type": 0,
+      "value": "Melhorias da Realidade"
+    }
+  ],
+  "reality.transcendence.warning": [
+    {
+      "type": 0,
+      "value": "Realidade e Simulações serão substituídas permanentemente por Realidade na aba Transcendência."
+    }
+  ],
+  "reality.transcendence.wiki": [
+    {
+      "type": 0,
+      "value": "Gaste 1 ponto de Transcendência em Avocato para substituir Realidade e Simulações. Colheita rende Influência, Colapso rende Matéria estranha e Compreensão rende pontos de habilidade da Realidade. Infinito e Saltos Quânticos mantêm o progresso. Transcender reinicia os canais e recursos. Desbloqueios e melhorias permanecem."
     }
   ],
   "reality.unavailable": [
@@ -18390,6 +18696,42 @@
     {
       "type": 0,
       "value": "Os Pontos de Habilidade de Realidade agora continuam disponíveis nos desafios quânticos, incluindo os de melhorias compradas durante um desafio."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6": [
+    {
+      "type": 0,
+      "value": "Versão 4.2.6"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.avocato": [
+    {
+      "type": 0,
+      "value": "Avocato agora tem as seções Transcender, Sistemas e Alimentar. As melhorias de Descoberta e Realidade ficam em Sistemas."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.focus": [
+    {
+      "type": 0,
+      "value": "Colheita rende influência, Colapso rende matéria estranha e Compreensão rende pontos de habilidade da Realidade. As barras pausadas mantêm o progresso. Realidade Paralela ativa duas barras por vez. Ressonância Total ativa as três e dobra a velocidade da barra prioritária."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.speed": [
+    {
+      "type": 0,
+      "value": "Comece com 16 pontos de habilidade da Realidade e o dobro da velocidade de jogo. Dilatação Temporal pode aumentar a velocidade do jogo para 4×."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.steam-developer-mode": [
+    {
+      "type": 0,
+      "value": "Corrigimos a conquista Modo de Desenvolvedor para compras das Opções de Desenvolvedor no Steam. Quem já comprou as opções receberá a conquista na próxima sincronização do jogo com o Steam."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.unlock": [
+    {
+      "type": 0,
+      "value": "Desbloqueie a Transcendência da Realidade com Avocato por 1 ponto de Transcendência. Ela substitui as abas Realidade e Simulações por um painel de Realidade em Transcendência. Você pode desbloqueá-la antes ou depois de Descoberta."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

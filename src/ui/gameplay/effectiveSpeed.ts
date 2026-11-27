@@ -1,3 +1,4 @@
+import { permanentGameSpeed } from '../../simulation/realityTranscendence'
 import type { FrontendCanonicalProgression, FrontendCanonicalResources } from '../../application/frontendSnapshot'
 import { multiplyContinuous } from '../../simulation/numeric'
 import { planOfflineBoost } from '../../simulation/offlineBoost'
@@ -6,10 +7,11 @@ import { planOfflineBoost } from '../../simulation/offlineBoost'
 export function activeGameSpeed(
   time: FrontendCanonicalResources['time'],
   timeline: FrontendCanonicalProgression['timeline'],
+  realityTranscendence?: FrontendCanonicalProgression['realityTranscendence'],
 ): number {
   const intervalSeconds = (timeline?.processing.activeIntervalMilliseconds ?? 100) / 1000
   const boost = planOfflineBoost(time, intervalSeconds)
-  return (timeline?.doubleTime.unlocked ? 2 : 1) * boost.multiplier
+  return permanentGameSpeed({ timeline, realityTranscendence }) * boost.multiplier
 }
 
 /** Convert simulation rates and waits before choosing notation or cadence wording. */

@@ -335,6 +335,58 @@
       "value": "Странная материя"
     }
   ],
+  "avocato.shop.back": [
+    {
+      "type": 0,
+      "value": "Назад к системам"
+    }
+  ],
+  "avocato.shop.cost": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " ОТ"
+    }
+  ],
+  "avocato.shop.feed": [
+    {
+      "type": 0,
+      "value": "Кормление"
+    }
+  ],
+  "avocato.shop.feedLocked": [
+    {
+      "type": 0,
+      "value": "Разблокируйте Авокато во вкладке «Квантум», чтобы кормить его."
+    }
+  ],
+  "avocato.shop.spend": [
+    {
+      "type": 0,
+      "value": "Потратить ОТ на систему"
+    }
+  ],
+  "avocato.shop.systems": [
+    {
+      "type": 0,
+      "value": "Системы"
+    }
+  ],
+  "avocato.shop.transcend": [
+    {
+      "type": 0,
+      "value": "Трансценденция"
+    }
+  ],
+  "avocato.shop.unlocked": [
+    {
+      "type": 0,
+      "value": "Открыто"
+    }
+  ],
   "avocato.total-boost": [
     {
       "type": 0,
@@ -7413,6 +7465,260 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "reality.transcendence.augmentEffect": [
+    {
+      "type": 0,
+      "value": "+10 % к скорости Реальности за каждое десятикратное увеличение числа ботов, до +200 %."
+    }
+  ],
+  "reality.transcendence.benefits": [
+    {
+      "type": 0,
+      "value": "Начните с одним активным каналом, постоянной скоростью игры "
+    },
+    {
+      "type": 1,
+      "value": "speed"
+    },
+    {
+      "type": 0,
+      "value": "× и "
+    },
+    {
+      "type": 1,
+      "value": "points"
+    },
+    {
+      "type": 0,
+      "value": " очками навыков Реальности."
+    }
+  ],
+  "reality.transcendence.collapse": [
+    {
+      "type": 0,
+      "value": "Коллапс"
+    }
+  ],
+  "reality.transcendence.comprehend": [
+    {
+      "type": 0,
+      "value": "Постижение"
+    }
+  ],
+  "reality.transcendence.designation": [
+    {
+      "type": 0,
+      "value": "Обозначение"
+    }
+  ],
+  "reality.transcendence.details": [
+    {
+      "type": 0,
+      "value": "Подробности Реальности"
+    }
+  ],
+  "reality.transcendence.dilation": [
+    {
+      "type": 0,
+      "value": "Замедление времени"
+    }
+  ],
+  "reality.transcendence.dilationEffect": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "step"
+    },
+    {
+      "type": 0,
+      "value": "× к постоянной скорости игры за уровень, до "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "×."
+    }
+  ],
+  "reality.transcendence.focus": [
+    {
+      "type": 0,
+      "value": "Фокус Реальности"
+    }
+  ],
+  "reality.transcendence.gameSpeed": [
+    {
+      "type": 0,
+      "value": "Постоянная скорость игры"
+    }
+  ],
+  "reality.transcendence.harvest": [
+    {
+      "type": 0,
+      "value": "Сбор"
+    }
+  ],
+  "reality.transcendence.influence": [
+    {
+      "type": 0,
+      "value": "Влияние"
+    }
+  ],
+  "reality.transcendence.matter": [
+    {
+      "type": 0,
+      "value": "Странная материя"
+    }
+  ],
+  "reality.transcendence.maximum": [
+    {
+      "type": 0,
+      "value": "Макс. уровень"
+    }
+  ],
+  "reality.transcendence.name": [
+    {
+      "type": 0,
+      "value": "Реальность"
+    }
+  ],
+  "reality.transcendence.nextReward": [
+    {
+      "type": 0,
+      "value": "Следующая награда"
+    }
+  ],
+  "reality.transcendence.parallel": [
+    {
+      "type": 0,
+      "value": "Параллельная Реальность"
+    }
+  ],
+  "reality.transcendence.parallelEffect": [
+    {
+      "type": 0,
+      "value": "Два канала работают одновременно. Выбор приостановленного канала заменяет тот, что работает дольше всех."
+    }
+  ],
+  "reality.transcendence.paused": [
+    {
+      "type": 0,
+      "value": "Пауза"
+    }
+  ],
+  "reality.transcendence.points": [
+    {
+      "type": 0,
+      "value": "Очки навыков Реальности"
+    }
+  ],
+  "reality.transcendence.pointsShort": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " ОН"
+    }
+  ],
+  "reality.transcendence.priority": [
+    {
+      "type": 0,
+      "value": "Приоритет"
+    }
+  ],
+  "reality.transcendence.quantum": [
+    {
+      "type": 0,
+      "value": "Усилитель влияния"
+    }
+  ],
+  "reality.transcendence.quantumEffect": [
+    {
+      "type": 0,
+      "value": "Повышает скорость Реальности после трансценденции. Текущий бонус: +"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " %."
+    }
+  ],
+  "reality.transcendence.resonance": [
+    {
+      "type": 0,
+      "value": "Полный резонанс"
+    }
+  ],
+  "reality.transcendence.resonanceEffect": [
+    {
+      "type": 0,
+      "value": "Все три канала работают, а приоритетный работает вдвое быстрее."
+    }
+  ],
+  "reality.transcendence.secrets": [
+    {
+      "type": 0,
+      "value": "Тайны Вселенной"
+    }
+  ],
+  "reality.transcendence.speed": [
+    {
+      "type": 0,
+      "value": "Скорость Реальности"
+    }
+  ],
+  "reality.transcendence.speedEffect": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " % к скорости Реальности за уровень."
+    }
+  ],
+  "reality.transcendence.unlock": [
+    {
+      "type": 0,
+      "value": "Открыть трансценденцию Реальности"
+    }
+  ],
+  "reality.transcendence.upgrades": [
+    {
+      "type": 0,
+      "value": "Улучшения Реальности"
+    }
+  ],
+  "reality.transcendence.warning": [
+    {
+      "type": 0,
+      "value": "Вкладки «Реальность» и «Симуляции» навсегда заменит раздел «Реальность» во вкладке «Трансценденция»."
+    }
+  ],
+  "reality.transcendence.wiki": [
+    {
+      "type": 0,
+      "value": "Потратьте 1 очко трансценденции у Авокато, чтобы заменить Реальность и Симуляции. Сбор даёт влияние, Коллапс — странную материю, а Постижение — очки навыков Реальности. Бесконечность и квантовый скачок сохраняют прогресс. Трансценденция сбрасывает каналы и ресурсы, сохраняя разблокировки и улучшения."
     }
   ],
   "reality.unavailable": [
@@ -18390,6 +18696,42 @@
     {
       "type": 0,
       "value": "Очки навыков Реальности теперь доступны в квантовых испытаниях, включая очки от улучшений, купленных во время испытания."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6": [
+    {
+      "type": 0,
+      "value": "Версия 4.2.6"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.avocato": [
+    {
+      "type": 0,
+      "value": "У Авокато появились разделы «Трансцендировать», «Системы» и «Кормление». Улучшения Открытия и Реальности находятся в разделе «Системы»."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.focus": [
+    {
+      "type": 0,
+      "value": "Сбор приносит влияние, Коллапс — странную материю, а Постижение — очки навыков Реальности. Приостановленные шкалы сохраняют прогресс. Параллельная Реальность запускает две шкалы одновременно. Полный резонанс запускает все три и удваивает скорость приоритетной шкалы."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.speed": [
+    {
+      "type": 0,
+      "value": "Начните с 16 очками навыков Реальности и удвоенной скоростью игры. Замедление времени позволяет повысить скорость игры до 4×."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.steam-developer-mode": [
+    {
+      "type": 0,
+      "value": "Исправлено получение достижения «Режим разработчика» при покупке параметров разработчика в Steam. Те, кто уже купил их, получат достижение при следующей синхронизации игры со Steam."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.unlock": [
+    {
+      "type": 0,
+      "value": "Разблокируйте Трансценденцию Реальности у Авокато за 1 очко Трансценденции. Вкладки «Реальность» и «Симуляции» заменит панель «Реальность» во вкладке «Трансценденция». Её можно разблокировать до или после Открытия."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

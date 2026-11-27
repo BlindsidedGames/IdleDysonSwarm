@@ -58,8 +58,10 @@ export function DiscoveryPurchases({ state, balance, available, purchase, locale
     </article>
   }
   return <>
-    {nextUnlock && <div className="avocato-feed-grid">{card(nextUnlock)}</div>}
-    {state.unlocked && <details className="discovery-upgrades"><summary>{intl.formatMessage(m.upgrades)}</summary><div className="avocato-feed-grid">{upgradeKinds.map(kind => card(kind, true))}</div></details>}
+    <div className="avocato-feed-grid">
+      {nextUnlock && card(nextUnlock)}
+      {state.unlocked && upgradeKinds.map(kind => card(kind, true))}
+    </div>
     {failed && <p role="alert">{intl.formatMessage(m.purchaseFailed)}</p>}
     {confirming && <SkillDetailsDialog className="discovery-confirmation" title={intl.formatMessage(m.confirm)} closeLabel={intl.formatMessage(m.cancel)} palette="normal" onClose={() => { if (!pending) setConfirming(false) }}>
       <p>{intl.formatMessage(m.replacementWarning)}</p>

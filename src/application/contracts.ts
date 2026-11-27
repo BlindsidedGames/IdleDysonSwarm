@@ -57,6 +57,7 @@ export type CommitFirstPurpose =
   | 'bot-cap'
   | 'galvanization'
   | 'discovery-purchase'
+  | 'reality-transcendence-purchase'
   | 'skill-preset'
   | 'development'
 

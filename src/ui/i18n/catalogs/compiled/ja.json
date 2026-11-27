@@ -335,6 +335,58 @@
       "value": "ストレンジマター"
     }
   ],
+  "avocato.shop.back": [
+    {
+      "type": 0,
+      "value": "システムに戻る"
+    }
+  ],
+  "avocato.shop.cost": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " TP"
+    }
+  ],
+  "avocato.shop.feed": [
+    {
+      "type": 0,
+      "value": "エサやり"
+    }
+  ],
+  "avocato.shop.feedLocked": [
+    {
+      "type": 0,
+      "value": "量子タブでアボカトを解放すると、エサをあげられます。"
+    }
+  ],
+  "avocato.shop.spend": [
+    {
+      "type": 0,
+      "value": "システムにTPを使う"
+    }
+  ],
+  "avocato.shop.systems": [
+    {
+      "type": 0,
+      "value": "システム"
+    }
+  ],
+  "avocato.shop.transcend": [
+    {
+      "type": 0,
+      "value": "超越"
+    }
+  ],
+  "avocato.shop.unlocked": [
+    {
+      "type": 0,
+      "value": "解放済み"
+    }
+  ],
   "avocato.total-boost": [
     {
       "type": 0,
@@ -7413,6 +7465,260 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "reality.transcendence.augmentEffect": [
+    {
+      "type": 0,
+      "value": "ボット数が10倍になるごとに現実速度+10%、最大+200%。"
+    }
+  ],
+  "reality.transcendence.benefits": [
+    {
+      "type": 0,
+      "value": "最初は1つのチャネルが稼働し、恒久的にゲーム速度が"
+    },
+    {
+      "type": 1,
+      "value": "speed"
+    },
+    {
+      "type": 0,
+      "value": "倍、現実スキルポイントが"
+    },
+    {
+      "type": 1,
+      "value": "points"
+    },
+    {
+      "type": 0,
+      "value": "点になります。"
+    }
+  ],
+  "reality.transcendence.collapse": [
+    {
+      "type": 0,
+      "value": "崩壊"
+    }
+  ],
+  "reality.transcendence.comprehend": [
+    {
+      "type": 0,
+      "value": "理解"
+    }
+  ],
+  "reality.transcendence.designation": [
+    {
+      "type": 0,
+      "value": "指定番号"
+    }
+  ],
+  "reality.transcendence.details": [
+    {
+      "type": 0,
+      "value": "現実の詳細"
+    }
+  ],
+  "reality.transcendence.dilation": [
+    {
+      "type": 0,
+      "value": "時間膨張"
+    }
+  ],
+  "reality.transcendence.dilationEffect": [
+    {
+      "type": 0,
+      "value": "レベルごとに恒久ゲーム速度+"
+    },
+    {
+      "type": 1,
+      "value": "step"
+    },
+    {
+      "type": 0,
+      "value": "倍、最大"
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "倍。"
+    }
+  ],
+  "reality.transcendence.focus": [
+    {
+      "type": 0,
+      "value": "現実のフォーカス"
+    }
+  ],
+  "reality.transcendence.gameSpeed": [
+    {
+      "type": 0,
+      "value": "恒久ゲーム速度"
+    }
+  ],
+  "reality.transcendence.harvest": [
+    {
+      "type": 0,
+      "value": "収穫"
+    }
+  ],
+  "reality.transcendence.influence": [
+    {
+      "type": 0,
+      "value": "影響力"
+    }
+  ],
+  "reality.transcendence.matter": [
+    {
+      "type": 0,
+      "value": "ストレンジマター"
+    }
+  ],
+  "reality.transcendence.maximum": [
+    {
+      "type": 0,
+      "value": "最大レベル"
+    }
+  ],
+  "reality.transcendence.name": [
+    {
+      "type": 0,
+      "value": "現実"
+    }
+  ],
+  "reality.transcendence.nextReward": [
+    {
+      "type": 0,
+      "value": "次の報酬"
+    }
+  ],
+  "reality.transcendence.parallel": [
+    {
+      "type": 0,
+      "value": "並行現実"
+    }
+  ],
+  "reality.transcendence.parallelEffect": [
+    {
+      "type": 0,
+      "value": "2つのチャネルが同時に稼働します。一時停止中のチャネルを選ぶと、最も長く稼働しているチャネルと入れ替わります。"
+    }
+  ],
+  "reality.transcendence.paused": [
+    {
+      "type": 0,
+      "value": "一時停止"
+    }
+  ],
+  "reality.transcendence.points": [
+    {
+      "type": 0,
+      "value": "現実スキルポイント"
+    }
+  ],
+  "reality.transcendence.pointsShort": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " SP"
+    }
+  ],
+  "reality.transcendence.priority": [
+    {
+      "type": 0,
+      "value": "優先"
+    }
+  ],
+  "reality.transcendence.quantum": [
+    {
+      "type": 0,
+      "value": "影響力ブースター"
+    }
+  ],
+  "reality.transcendence.quantumEffect": [
+    {
+      "type": 0,
+      "value": "超越後の現実速度が上がります。現在のボーナス：+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "%。"
+    }
+  ],
+  "reality.transcendence.resonance": [
+    {
+      "type": 0,
+      "value": "完全共鳴"
+    }
+  ],
+  "reality.transcendence.resonanceEffect": [
+    {
+      "type": 0,
+      "value": "3つのチャネルが稼働し、優先チャネルの速度が2倍になります。"
+    }
+  ],
+  "reality.transcendence.secrets": [
+    {
+      "type": 0,
+      "value": "宇宙の秘密"
+    }
+  ],
+  "reality.transcendence.speed": [
+    {
+      "type": 0,
+      "value": "現実速度"
+    }
+  ],
+  "reality.transcendence.speedEffect": [
+    {
+      "type": 0,
+      "value": "レベルごとに現実速度+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "%。"
+    }
+  ],
+  "reality.transcendence.unlock": [
+    {
+      "type": 0,
+      "value": "現実の超越を解放"
+    }
+  ],
+  "reality.transcendence.upgrades": [
+    {
+      "type": 0,
+      "value": "現実アップグレード"
+    }
+  ],
+  "reality.transcendence.warning": [
+    {
+      "type": 0,
+      "value": "「現実」と「シミュレーション」は、「超越」タブ内の「現実」に恒久的に置き換わります。"
+    }
+  ],
+  "reality.transcendence.wiki": [
+    {
+      "type": 0,
+      "value": "アボカトで超越ポイントを1点使うと、現実とシミュレーションが置き換わります。収穫で影響力、崩壊でストレンジマター、理解で現実スキルポイントを得られます。無限と量子跳躍では進行状況が維持されます。超越するとチャネルと資源はリセットされ、解放とアップグレードは維持されます。"
     }
   ],
   "reality.unavailable": [
@@ -18390,6 +18696,42 @@
     {
       "type": 0,
       "value": "量子チャレンジ中も現実のスキルポイントを使用できるようになりました。チャレンジ中に購入したアップグレードのポイントも使用できます。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6": [
+    {
+      "type": 0,
+      "value": "バージョン 4.2.6"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.avocato": [
+    {
+      "type": 0,
+      "value": "アボカトに「超越」「システム」「エサを与える」の3つのセクションが追加されました。発見と現実のアップグレードは「システム」にあります。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.focus": [
+    {
+      "type": 0,
+      "value": "収穫で影響力、崩壊でストレンジマター、理解で現実のスキルポイントを獲得できます。一時停止したバーの進行度は保持されます。並行現実では2本のバーが同時に進みます。完全共鳴では3本すべてが進み、優先バーは2倍速になります。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.speed": [
+    {
+      "type": 0,
+      "value": "現実のスキルポイント16とゲーム速度2倍から始まります。時間拡張でゲーム速度を4倍まで上げられます。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.steam-developer-mode": [
+    {
+      "type": 0,
+      "value": "Steamで開発者オプションを購入しても「開発者モード」の実績が解除されない問題を修正しました。購入済みの場合は、ゲームが次回Steamと同期したときに実績が解除されます。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.unlock": [
+    {
+      "type": 0,
+      "value": "アボカトで超越ポイントを1使うと、現実の超越を解放できます。現実とシミュレーションのタブは、超越タブ内の現実パネルに置き換わります。発見より先でも後でも解放できます。"
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

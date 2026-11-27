@@ -1,3 +1,4 @@
+import { advanceRealityTranscendence, permanentGameSpeed, realitySkillPoints } from './realityTranscendence'
 import { AVOCADO_MEDITATION_SKILL_POINT_REWARD } from './avocadoMeditation'
 import { advanceManualLabourIdle } from './manualLabourAugments'
 import { effectiveDivisions, quantumDoubleIpEnabled, isBreakInfinityEnabled, isInfinityChallengeActive, isQuantumChallengeActive } from './infinityChallenges'
@@ -392,6 +393,7 @@ export class CanonicalEventTimeModel
       ) ||
       (
         this.context.mode === 'active' &&
+        !this.carrier.gameState.realityTranscendence &&
         canApplyCanonicalAutomaticDreamReset(this.carrier.gameState)
       )
     ) {
@@ -583,63 +585,67 @@ export class CanonicalEventTimeModel
           ? advanceManualLabourIdle(tinker.state, tinker.unusedIdleSeconds)
           : tinker.state,
       )
-      const space = runDreamSpaceAgeProduction(candidate, {
-        tickSeconds: seconds,
-        doubleTimeMultiplier: 1,
-      })
-      if (space.status !== 'success') {
-        this.fail(
-          'CANONICAL_EVENT_DREAM_SPACE_REJECTED',
-          'dream.spaceAge',
-          'Dream Space Age production rejected the interval.',
-        )
-        return
-      }
-      candidate = space.state
-      const earlyDream =
-        runDreamFoundationalInformationProduction(candidate, {
+      let intervalSummary = createSimulationSummary()
+      if (startingState.realityTranscendence) {
+        candidate = advanceRealityTranscendence(candidate, startingState, seconds)
+      } else {
+        const space = runDreamSpaceAgeProduction(candidate, {
           tickSeconds: seconds,
           doubleTimeMultiplier: 1,
         })
-      if (earlyDream.status !== 'success') {
-        this.fail(
-          'CANONICAL_EVENT_DREAM_PRODUCTION_REJECTED',
-          'dream',
-          'Dream Foundational/Information production rejected the interval.',
+        if (space.status !== 'success') {
+          this.fail(
+            'CANONICAL_EVENT_DREAM_SPACE_REJECTED',
+            'dream.spaceAge',
+            'Dream Space Age production rejected the interval.',
+          )
+          return
+        }
+        candidate = space.state
+        const earlyDream =
+          runDreamFoundationalInformationProduction(candidate, {
+            tickSeconds: seconds,
+            doubleTimeMultiplier: 1,
+          })
+        if (earlyDream.status !== 'success') {
+          this.fail(
+            'CANONICAL_EVENT_DREAM_PRODUCTION_REJECTED',
+            'dream',
+            'Dream Foundational/Information production rejected the interval.',
+          )
+          return
+        }
+        candidate = earlyDream.state
+        const education = advanceDreamEducation(candidate, seconds, 1)
+        if (!education.accepted) {
+          this.fail(
+            'CANONICAL_EVENT_DREAM_EDUCATION_REJECTED',
+            'dream.education',
+            'Dream Education research rejected the interval.',
+          )
+          return
+        }
+        candidate = education.candidate
+        const reality = advanceRealityWorkers(
+          candidate,
+          seconds,
+          this.context.realityWorkerTuning,
         )
-        return
-      }
-      candidate = earlyDream.state
-      const education = advanceDreamEducation(candidate, seconds, 1)
-      if (!education.accepted) {
-        this.fail(
-          'CANONICAL_EVENT_DREAM_EDUCATION_REJECTED',
-          'dream.education',
-          'Dream Education research rejected the interval.',
+        if (reality.status !== 'success') {
+          this.fail(
+            `CANONICAL_EVENT_REALITY_${reality.status.toUpperCase().replace('-', '_')}`,
+            'reality',
+            `Reality worker production rejected as ${reality.status}.`,
+          )
+          return
+        }
+        candidate = reality.state
+        intervalSummary = createIntervalSummary(
+          reality.workersGenerated,
+          reality.automaticInfluence,
+          reality.stalledSeconds,
         )
-        return
       }
-      candidate = education.candidate
-      let intervalSummary = createSimulationSummary()
-      const reality = advanceRealityWorkers(
-        candidate,
-        seconds,
-        this.context.realityWorkerTuning,
-      )
-      if (reality.status !== 'success') {
-        this.fail(
-          `CANONICAL_EVENT_REALITY_${reality.status.toUpperCase().replace('-', '_')}`,
-          'reality',
-          `Reality worker production rejected as ${reality.status}.`,
-        )
-        return
-      }
-      candidate = reality.state
-      intervalSummary = createIntervalSummary(
-        reality.workersGenerated,
-        reality.automaticInfluence,
-        reality.stalledSeconds,
-      )
       candidate = withAdvancedClock(
         candidate,
         seconds,
@@ -713,23 +719,25 @@ export class CanonicalEventTimeModel
         this.carrier.compatibilityTuning,
         policy,
       ).state
-      candidate =
-        runDreamFoundationalInformationConversions(candidate).state
-      const railgun = runDreamRailgunAutomation(candidate, {
-        tickSeconds: this.context.automationActionIntervalSeconds,
-        effectiveDoubleTimeMultiplier: 1,
-        doubleTimeActive: false,
-        doubleTimeRate: 0,
-      })
-      if (railgun.status !== 'success') {
-        this.fail(
-          'CANONICAL_EVENT_RAILGUN_AUTOMATION_REJECTED',
-          'dream.railgun',
-          'Dream railgun automation rejected its explicit interval.',
-        )
-        return
+      if (!candidate.realityTranscendence) {
+        candidate =
+          runDreamFoundationalInformationConversions(candidate).state
+        const railgun = runDreamRailgunAutomation(candidate, {
+          tickSeconds: this.context.automationActionIntervalSeconds,
+          effectiveDoubleTimeMultiplier: 1,
+          doubleTimeActive: false,
+          doubleTimeRate: 0,
+        })
+        if (railgun.status !== 'success') {
+          this.fail(
+            'CANONICAL_EVENT_RAILGUN_AUTOMATION_REJECTED',
+            'dream.railgun',
+            'Dream railgun automation rejected its explicit interval.',
+          )
+          return
+        }
+        candidate = railgun.state
       }
-      candidate = railgun.state
       this.replaceGameState({
         ...candidate,
         timeline: {
@@ -792,6 +800,7 @@ export class CanonicalEventTimeModel
     if (this.currentIssue !== undefined) return
     this.captureAchievementMilestones()
     const preResetState = this.carrier.gameState
+    if (this.carrier.gameState.realityTranscendence) return
     const result = applyCanonicalDreamReset(
       preResetState,
       { kind: 'automatic' },
@@ -1358,6 +1367,11 @@ export function deriveCanonicalArtifactSkillPoints(
     RealityUpgradeDefinition
   >,
 ): ArtifactSkillPointResult {
+  if (state.realityTranscendence) {
+    const points = realitySkillPoints(state.realityTranscendence)
+    return { ok: true, value: state.secretProgress.completed
+      ? addDiscrete(points, AVOCADO_MEDITATION_SKILL_POINT_REWARD) : points }
+  }
   let points = 0n
   for (const id of REALITY_UPGRADE_IDS) {
     if (!isRealityUpgradeOwned(state, id)) continue
@@ -1751,7 +1765,7 @@ function withAdvancedClock(
       ),
       infinityCycleAutomationSeconds: addContinuous(
         state.timeline.infinityCycleAutomationSeconds ?? state.timeline.infinityCycleSeconds,
-        seconds / (state.timeline.doubleTime.unlocked ? 2 : 1),
+        seconds / permanentGameSpeed(state),
       ),
       infinityCycleSeconds: addContinuous(
         state.timeline.infinityCycleSeconds,
@@ -1942,7 +1956,7 @@ function automaticInfinityMinimumSeconds(state: Readonly<CanonicalGameStateV1>, 
   return isBreakInfinityEnabled(state) && state.infinity.automaticResetMode === 'time'
     ? Math.max(minimum, Math.max(0, (state.infinity.resetAfterSeconds ?? 60) -
         (state.timeline.infinityCycleAutomationSeconds ?? state.timeline.infinityCycleSeconds)) *
-        (state.timeline.doubleTime.unlocked ? 2 : 1))
+        permanentGameSpeed(state))
     : minimum
 }
 

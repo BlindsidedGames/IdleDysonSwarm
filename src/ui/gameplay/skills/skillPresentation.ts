@@ -1,3 +1,5 @@
+import { SWARM_AUGMENTS } from '../../../simulation/skillSubskills'
+import { realityTranscendenceMessages } from '../discovery/realityMessages'
 import { stellarTechnicalMessages, stellarDiscoveryObliterationMessage } from './stellarMessages'
 import { manualFacilityMessages, manualFacilityPresentation } from './manualFacilityMessages'
 import { useMemo } from 'react'
@@ -71,7 +73,7 @@ export const iconByFileName = new Map(
   ]),
 )
 
-export function useSkillPresentationNodes(discoveryUnlocked: boolean) {
+export function useSkillPresentationNodes(discoveryUnlocked: boolean, realityTranscendenceUnlocked = false) {
   const intl = useIntl()
   const localizedNodes = useMemo(
     () =>
@@ -118,7 +120,9 @@ export function useSkillPresentationNodes(discoveryUnlocked: boolean) {
           ...parent, skillId: augment.id, displayName: label,
           icon: { fileName: authored.iconFileName },
           description: authored.description ? intl.formatMessage(authored.description) : '',
-          technicalDescription: authored.effect ? intl.formatMessage(authored.effect) : label, cost: augment.cost,
+          technicalDescription: realityTranscendenceUnlocked && augment.id === SWARM_AUGMENTS.selfReplicatingWorkers
+            ? intl.formatMessage(realityTranscendenceMessages.augmentEffect)
+            : authored.effect ? intl.formatMessage(authored.effect) : label, cost: augment.cost,
           x: parent.x + authored.column * SKILL_GRID_SPACING,
           y: parent.y - authored.row * SKILL_GRID_SPACING,
         })
@@ -143,7 +147,7 @@ export function useSkillPresentationNodes(discoveryUnlocked: boolean) {
       }
       return nodes
     },
-    [intl, localizedNodes, discoveryUnlocked],
+    [intl, localizedNodes, discoveryUnlocked, realityTranscendenceUnlocked],
   )
   return { localizedNodes, nodeById }
 }

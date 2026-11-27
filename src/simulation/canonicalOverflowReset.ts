@@ -1,3 +1,4 @@
+import { REALITY_TRANSCENDENCE_TUNING, resetRealityTranscendence } from './realityTranscendence'
 import { hasCompletedQuantum } from './quantumMilestone'
 import { resetDiscoveryProgress } from './discovery'
 import { permanentSkillRuntime, permanentFragmentCount } from './galvanization'
@@ -25,6 +26,7 @@ export function applyCanonicalOverflowReset(
     ok: true,
     state: {
       ...state,
+      ...(state.realityTranscendence ? { realityTranscendence: resetRealityTranscendence(state.realityTranscendence) } : {}),
       ...(state.discovery ? { discovery: resetDiscoveryProgress(state.discovery) } : {}),
       ...(state.challenges ? { challenges: { ...state.challenges, active: null } } : {}),
       meta: { ...state.meta, firstInfinityComplete: false, firstQuantumComplete: hasCompletedQuantum(state) },
@@ -77,7 +79,8 @@ export function applyCanonicalOverflowReset(
       skills: {
         ...state.skills,
         swarmGrants: undefined,
-        points: state.secretProgress.completed ? AVOCADO_MEDITATION_SKILL_POINT_REWARD : 0n,
+        points: (state.realityTranscendence ? REALITY_TRANSCENDENCE_TUNING.baseSkillPoints : 0n) +
+          (state.secretProgress.completed ? AVOCADO_MEDITATION_SKILL_POINT_REWARD : 0n),
         fragments: permanentFragmentCount(state),
         byId: permanentSkillRuntime(state),
       },

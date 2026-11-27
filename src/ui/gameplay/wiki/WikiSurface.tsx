@@ -1,3 +1,4 @@
+import { realityTranscendenceMessages } from '../discovery/realityMessages'
 import { DISCOVERY_TUNING } from '../../../simulation/discovery'
 import { Fragment, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useIntl, type IntlShape, type MessageDescriptor } from 'react-intl'
@@ -23,6 +24,7 @@ import './wiki.css'
 
 export interface WikiSurfaceProps {
   readonly discoveryUnlocked?: boolean
+  readonly realityTranscendenceUnlocked?: boolean
   readonly locale: EnabledLocale
   readonly progression: WikiProgression
   readonly initialCategory?: WikiCategoryId
@@ -321,6 +323,7 @@ export function WikiSurface({
   locale,
   progression,
   discoveryUnlocked = false,
+  realityTranscendenceUnlocked = false,
   initialCategory = 'bots',
   onCategoryChange,
 }: WikiSurfaceProps) {
@@ -328,7 +331,11 @@ export function WikiSurface({
   const topicSelectId = useId()
   const articleRef = useRef<HTMLElement>(null)
   const visibleIds = visibleWikiCategoryIds(progression)
-  const visibleCategories = baseCategories.filter((category) => visibleIds.includes(category.id)).map(category => {
+  const visibleCategories = baseCategories.filter(category =>
+    visibleIds.includes(category.id) || category.id === 'reality' && realityTranscendenceUnlocked).map(category => {
+    if (category.id === 'reality' && realityTranscendenceUnlocked) return { ...category, sections: [
+      { title: realityTranscendenceMessages.name, body: realityTranscendenceMessages.wiki },
+    ] }
     if (category.id === 'research' && discoveryUnlocked) return { ...category, title: messages.transcendence, sections: [
       { title: messages.discoveryOverviewTitle, body: messages.discoveryOverview },
       { title: messages.discoveryUpgradesTitle, body: messages.discoveryUpgrades },
@@ -491,6 +498,14 @@ function PatchNotesArticle() {
       <div className="wiki-surface__long-form-list">
         <section className="wiki-surface__section">
           <h3>{intl.formatMessage(messages.patchNotesMostRecent)}</h3>
+          <h4>{intl.formatMessage(messages.patchNotesVersion426)}</h4>
+          <ul className="wiki-surface__patch-note-list">
+            <li>{intl.formatMessage(messages.patchNotesVersion426Reality)}</li>
+            <li>{intl.formatMessage(messages.patchNotesVersion426Speed)}</li>
+            <li>{intl.formatMessage(messages.patchNotesVersion426Focus)}</li>
+            <li>{intl.formatMessage(messages.patchNotesVersion426Avocato)}</li>
+            <li>{intl.formatMessage(messages.patchNotesVersion426DeveloperMode)}</li>
+          </ul>
           <h4>{intl.formatMessage(messages.patchNotesVersion425)}</h4>
           <ul className="wiki-surface__patch-note-list">
             <li>{intl.formatMessage(messages.patchNotesVersion425RealityPoints)}</li>
