@@ -188,6 +188,7 @@ export const QUANTUM_HIDE_MAXED_STORAGE_KEY =
   'idle-dyson-swarm.quantum-hide-maxed.v1'
 const SKILL_PRESET_APPLICATION_NOTICES_STORAGE_KEY =
   'idle-dyson-swarm.skill-preset-application-notices.v1'
+const HIDE_DABOCADOS_STORAGE_KEY = 'idle-dyson-swarm.hide-dabocados.v1'
 const SettingsSurface = lazy(async () => {
   const module = await import('../settings')
   return { default: module.SettingsSurface }
@@ -623,6 +624,8 @@ function ReadyDysonSliceContent({
   const [avotationCompletionVisible, setAvotationCompletionVisible] =
     useState(false)
   const [challengeFocusRequest, setChallengeFocusRequest] = useState(0)
+  const [hideDabocados, setHideDabocados] = useState(() =>
+    readBooleanPresentationPreference(HIDE_DABOCADOS_STORAGE_KEY))
   const [quantumHideMaxed, setQuantumHideMaxed] =
     useState(() =>
       readBooleanPresentationPreference(QUANTUM_HIDE_MAXED_STORAGE_KEY),
@@ -1436,6 +1439,12 @@ function ReadyDysonSliceContent({
                     import.meta.env.DEV ? development : undefined
                   }
                   visualizationVisible={visualizationVisible}
+                  dabocadosAvailable={gameplay.progression.secretProgress.completed}
+                  showDabocados={!hideDabocados}
+                  onShowDabocadosChange={(visible) => {
+                    setHideDabocados(!visible)
+                    writeBooleanPresentationPreference(HIDE_DABOCADOS_STORAGE_KEY, !visible)
+                  }}
                   onVisualizationVisibleChange={(visible) => {
                     setVisualizationVisible(visible)
                     writeVisualizationPreference(visible)
@@ -2421,6 +2430,7 @@ function ReadyDysonSliceContent({
       {meditationPlacement !== null ? (
         <AvocatoMeditationSecretTrigger
           placement={meditationPlacement}
+          showFoundMarkers={!hideDabocados}
           requiredStepIndex={gameplay.progression.secretProgress.step}
           completed={gameplay.progression.secretProgress.completed}
           routeAvailable={
@@ -2436,6 +2446,7 @@ function ReadyDysonSliceContent({
       ) : null}
       <AvocatoMeditationSecretTrigger
         placement="side"
+        showFoundMarkers={!hideDabocados}
         requiredStepIndex={gameplay.progression.secretProgress.step}
         completed={gameplay.progression.secretProgress.completed}
         routeAvailable={

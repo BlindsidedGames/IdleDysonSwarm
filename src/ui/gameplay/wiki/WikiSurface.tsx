@@ -513,6 +513,16 @@ function PatchNotesArticle() {
             <li>{intl.formatMessage(messages.patchNotesVersion425Challenges)}</li>
             <li>{intl.formatMessage(messages.patchNotesVersion425Avocato)}</li>
           </ul>
+          <h4>{intl.formatMessage(messages.patchNotesVersion424)}</h4>
+          <ul className="wiki-surface__patch-note-list">
+            <li>{intl.formatMessage(messages.patchNotesVersion424TimeBonus)}</li>
+            <li>{intl.formatMessage(messages.patchNotesVersion424OfflineSpeed)}</li>
+            <li>{intl.formatMessage(messages.patchNotesVersion424Navigation)}</li>
+            <li>{intl.formatMessage(messages.patchNotesVersion424Polish)}</li>
+            <li>{intl.formatMessage(messages.patchNotesVersion424Progression)}</li>
+            <li>{intl.formatMessage(messages.patchNotesVersion424Settings)}</li>
+            <li>{intl.formatMessage(messages.patchNotesVersion424Challenge)}</li>
+          </ul>
           <h4>{intl.formatMessage(messages.patchNotesVersion4111)}</h4>
           <ul className="wiki-surface__patch-note-list">
             <li>{intl.formatMessage(messages.patchNotesVersion4111NoScience)}</li>
