@@ -1,4 +1,4 @@
-import discovery from '../../assets/discovery/discovery.webp'
+import discovery from '../../assets/nav-research.png'
 import elevation from '../../assets/discovery/elevation.webp'
 import enlightenment from '../../assets/discovery/enlightenment.webp'
 

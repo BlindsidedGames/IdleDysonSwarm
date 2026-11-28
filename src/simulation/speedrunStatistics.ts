@@ -1,3 +1,4 @@
+import { permanentGameSpeed } from './realityTranscendence'
 import type { CanonicalGameStateV1 } from '../game-state/types'
 import { QUANTUM_CONSTANTS } from './quantumUpgrades'
 
@@ -83,7 +84,7 @@ export function observeSpeedruns(state: CanonicalGameStateV1, now = Date.now(), 
     firstInfinity: state.meta.firstInfinityComplete,
     firstQuantumLeap: quantumLeap || (historical && state.quantum.pointsEarned > 0n),
     reality: state.quantum.pointsEarned > 0n || state.infinity.secretsOfTheUniverse >= QUANTUM_CONSTANTS.maximumSecrets,
-    doubleSpeed: state.timeline.doubleTime.unlocked,
+    doubleSpeed: permanentGameSpeed(state) > 1,
     firstTranscendence: transcendence || (historical && state.statistics.lifetime.botCapOverflowRewards > 0n),
     debugQualification: qualifiesForDebug(state),
   }

@@ -1,3 +1,5 @@
+import { validateRealityTranscendence } from '../simulation/realityTranscendence'
+import type { RealityTranscendenceState } from '../game-state/types'
 import { SKILL_PRESET_COUNT } from '../game-state/skillPresetSlots'
 import { validateDiscovery } from '../simulation/discovery'
 import { validateCompletedTinkers } from '../simulation/tinkerGoalProgress'
@@ -35,6 +37,8 @@ export function validatePreparedSave(
     if (!isRecord(value[key])) return invalid(`Required root container ${key} is null.`)
   }
 
+  const realityError = validateRealityTranscendence(value.realityTranscendence as RealityTranscendenceState | undefined)
+  if (realityError) return invalid(realityError)
   if (expectedSchema >= 19) {
     if (!isRecord(value.discovery)) return invalid('Missing Discovery state.')
     const discoveryError = validateDiscovery(value.discovery as unknown as DiscoveryState)

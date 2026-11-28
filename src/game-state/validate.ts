@@ -1,3 +1,4 @@
+import { validateRealityTranscendence } from '../simulation/realityTranscendence'
 import { SKILL_PRESET_COUNT } from './skillPresetSlots'
 import { INFINITY_TIME_BONUS_MAX_LEVEL } from '../simulation/infinityTimeBonus'
 import { isOfflineBoostAutoResume, isOfflineBoostMultiplier } from '../simulation/offlineBoost'
@@ -32,7 +33,8 @@ export function validateCanonicalGameState(
   const tinkerError = validateCompletedTinkers(state.dyson.completedTinkers)
   if (tinkerError) errors.push(tinkerError)
   if (state.meta.firstQuantumComplete !== undefined && typeof state.meta.firstQuantumComplete !== 'boolean') errors.push('Invalid first Quantum milestone.')
-  const discoveryError = validateDiscovery(state.discovery)
+  const realityError = validateRealityTranscendence(state.realityTranscendence)
+  const discoveryError = realityError ?? validateDiscovery(state.discovery)
   if (discoveryError) errors.push(discoveryError)
   const boost = state.meta.botBoost
   if (boost !== undefined && (boost === null ||

@@ -1,3 +1,4 @@
+import { permanentGameSpeed } from './realityTranscendence'
 import { markSpeedrunUsage } from './speedrunStatistics'
 import { isFiniteNonNegativeNumber } from '../core/finiteNonNegativeNumber'
 import type { ProcessingSource } from '../game-state/types'
@@ -104,7 +105,7 @@ export function advanceGame(
   }
   const funding = input.source === 'active' ? planOfflineBoost(state.gameState.timeline, input.baseSeconds) : null
   const fundedSeconds = funding?.consumedSeconds ?? 0
-  const gameSpeed = (state.gameState.timeline.doubleTime.unlocked ? 2 : 1) * (funding?.multiplier ?? 1)
+  const gameSpeed = permanentGameSpeed(state.gameState) * (funding?.multiplier ?? 1)
   const gameSeconds = input.baseSeconds * gameSpeed
   if (!Number.isFinite(gameSeconds)) {
     throw new RangeError('Game-step elapsed game time must be finite.')

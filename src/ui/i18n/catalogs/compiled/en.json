@@ -335,6 +335,58 @@
       "value": "Strange Matter"
     }
   ],
+  "avocato.shop.back": [
+    {
+      "type": 0,
+      "value": "Back to Systems"
+    }
+  ],
+  "avocato.shop.cost": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " TP"
+    }
+  ],
+  "avocato.shop.feed": [
+    {
+      "type": 0,
+      "value": "Feed"
+    }
+  ],
+  "avocato.shop.feedLocked": [
+    {
+      "type": 0,
+      "value": "Unlock Avocato in Quantum to start feeding."
+    }
+  ],
+  "avocato.shop.spend": [
+    {
+      "type": 0,
+      "value": "Spend TP on a system"
+    }
+  ],
+  "avocato.shop.systems": [
+    {
+      "type": 0,
+      "value": "Systems"
+    }
+  ],
+  "avocato.shop.transcend": [
+    {
+      "type": 0,
+      "value": "Transcend"
+    }
+  ],
+  "avocato.shop.unlocked": [
+    {
+      "type": 0,
+      "value": "Unlocked"
+    }
+  ],
   "avocato.total-boost": [
     {
       "type": 0,
@@ -363,6 +415,28 @@
     {
       "type": 0,
       "value": "Challenge active"
+    }
+  ],
+  "challenges.allHidden": [
+    {
+      "type": 0,
+      "value": "All challenges completed. Clear Hide completed to replay."
+    }
+  ],
+  "challenges.anotherActive": [
+    {
+      "type": 0,
+      "value": "Finish or abandon the active challenge first."
+    }
+  ],
+  "challenges.bestTime": [
+    {
+      "type": 0,
+      "value": "Best: "
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "challenges.blankSlate": [
@@ -445,6 +519,18 @@
       "value": "Spend 1 Catalyst in a revealed skill’s details to make its base effect permanent and remove its penalties and exclusions. Fracturing a skill cannot be undone and survives Transcendence."
     }
   ],
+  "challenges.goal.infinity": [
+    {
+      "type": 0,
+      "value": "Complete a normal Infinity"
+    }
+  ],
+  "challenges.goal.quantum": [
+    {
+      "type": 0,
+      "value": "Earn 42 total IP, then Quantum"
+    }
+  ],
   "challenges.grounded": [
     {
       "type": 0,
@@ -467,6 +553,36 @@
     {
       "type": 0,
       "value": "Complete a Quantum run without facility purchases or Tinkering. Start with one Assembly Line; passive facility generation works normally."
+    }
+  ],
+  "challenges.help.permanent": [
+    {
+      "type": 0,
+      "value": "Fractured base skills stay active. Augments use Skill Points and reset normally."
+    }
+  ],
+  "challenges.help.rewards": [
+    {
+      "type": 0,
+      "value": "Catalysts are awarded on the first completion. Replay to improve your best time."
+    }
+  ],
+  "challenges.help.runs": [
+    {
+      "type": 0,
+      "value": "One challenge at a time. Starting or abandoning restarts its Infinity or Quantum run without awarding prestige currency."
+    }
+  ],
+  "challenges.hideCompleted": [
+    {
+      "type": 0,
+      "value": "Hide completed"
+    }
+  ],
+  "challenges.howItWorks": [
+    {
+      "type": 0,
+      "value": "How challenges work"
     }
   ],
   "challenges.manualLabourRequired": [
@@ -555,6 +671,18 @@
       "value": "Replay"
     }
   ],
+  "challenges.requiresInfinity": [
+    {
+      "type": 0,
+      "value": "Complete your first Infinity."
+    }
+  ],
+  "challenges.requiresTranscend": [
+    {
+      "type": 0,
+      "value": "Transcend before starting or abandoning a challenge."
+    }
+  ],
   "challenges.restart": [
     {
       "type": 0,
@@ -587,6 +715,60 @@
       "value": "Challenges"
     }
   ],
+  "challenges.rule.blankSlate": [
+    {
+      "type": 0,
+      "value": "No Skill Point assignments."
+    }
+  ],
+  "challenges.rule.builtByHand": [
+    {
+      "type": 0,
+      "value": "All facilities disabled. Build Bots with Manual Labour augments."
+    }
+  ],
+  "challenges.rule.commitment": [
+    {
+      "type": 0,
+      "value": "No skill refunds or replacement. Infinity resets clear assignments normally."
+    }
+  ],
+  "challenges.rule.grounded": [
+    {
+      "type": 0,
+      "value": "No Planets or megastructures, purchased or generated."
+    }
+  ],
+  "challenges.rule.handsOff": [
+    {
+      "type": 0,
+      "value": "No facility purchases or Tinkering. Start with 1 Assembly Line; passive generation remains active."
+    }
+  ],
+  "challenges.rule.noScience": [
+    {
+      "type": 0,
+      "value": "Science and Research disabled."
+    }
+  ],
+  "challenges.rule.shortCircuit": [
+    {
+      "type": 0,
+      "value": "Panel lifetime fixed at 2 seconds."
+    }
+  ],
+  "challenges.rule.supply": [
+    {
+      "type": 0,
+      "value": "Facility prices double per purchase. Generated facilities do not raise prices."
+    }
+  ],
+  "challenges.rule.trial": [
+    {
+      "type": 0,
+      "value": "Research purchases disabled."
+    }
+  ],
   "challenges.shortCircuit": [
     {
       "type": 0,
@@ -609,6 +791,24 @@
     {
       "type": 0,
       "value": "Start"
+    }
+  ],
+  "challenges.status.active": [
+    {
+      "type": 0,
+      "value": "Active"
+    }
+  ],
+  "challenges.status.completed": [
+    {
+      "type": 0,
+      "value": "Completed"
+    }
+  ],
+  "challenges.status.locked": [
+    {
+      "type": 0,
+      "value": "Locked"
     }
   ],
   "challenges.supplyShortage": [
@@ -669,6 +869,12 @@
     {
       "type": 0,
       "value": "View challenge"
+    }
+  ],
+  "challenges.wallet": [
+    {
+      "type": 0,
+      "value": "Catalysts"
     }
   ],
   "debug.access-description": [
@@ -7267,6 +7473,260 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "reality.transcendence.augmentEffect": [
+    {
+      "type": 0,
+      "value": "Gain +10% Reality Speed per ×10 Bots, up to +200%."
+    }
+  ],
+  "reality.transcendence.benefits": [
+    {
+      "type": 0,
+      "value": "Start with one active focus, "
+    },
+    {
+      "type": 1,
+      "value": "speed"
+    },
+    {
+      "type": 0,
+      "value": "× permanent game speed, and "
+    },
+    {
+      "type": 1,
+      "value": "points"
+    },
+    {
+      "type": 0,
+      "value": " Reality SP."
+    }
+  ],
+  "reality.transcendence.collapse": [
+    {
+      "type": 0,
+      "value": "Collapse"
+    }
+  ],
+  "reality.transcendence.comprehend": [
+    {
+      "type": 0,
+      "value": "Comprehend"
+    }
+  ],
+  "reality.transcendence.designation": [
+    {
+      "type": 0,
+      "value": "Designation"
+    }
+  ],
+  "reality.transcendence.details": [
+    {
+      "type": 0,
+      "value": "Reality details"
+    }
+  ],
+  "reality.transcendence.dilation": [
+    {
+      "type": 0,
+      "value": "Time Dilation"
+    }
+  ],
+  "reality.transcendence.dilationEffect": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "step"
+    },
+    {
+      "type": 0,
+      "value": "× permanent game speed per level, up to "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "×."
+    }
+  ],
+  "reality.transcendence.focus": [
+    {
+      "type": 0,
+      "value": "Reality focus"
+    }
+  ],
+  "reality.transcendence.gameSpeed": [
+    {
+      "type": 0,
+      "value": "Permanent game speed"
+    }
+  ],
+  "reality.transcendence.harvest": [
+    {
+      "type": 0,
+      "value": "Harvest"
+    }
+  ],
+  "reality.transcendence.influence": [
+    {
+      "type": 0,
+      "value": "Influence"
+    }
+  ],
+  "reality.transcendence.matter": [
+    {
+      "type": 0,
+      "value": "Strange Matter"
+    }
+  ],
+  "reality.transcendence.maximum": [
+    {
+      "type": 0,
+      "value": "Max level"
+    }
+  ],
+  "reality.transcendence.name": [
+    {
+      "type": 0,
+      "value": "Reality"
+    }
+  ],
+  "reality.transcendence.nextReward": [
+    {
+      "type": 0,
+      "value": "Next reward"
+    }
+  ],
+  "reality.transcendence.parallel": [
+    {
+      "type": 0,
+      "value": "Parallel Reality"
+    }
+  ],
+  "reality.transcendence.parallelEffect": [
+    {
+      "type": 0,
+      "value": "Run two channels at once. Selecting the paused channel replaces the oldest focus."
+    }
+  ],
+  "reality.transcendence.paused": [
+    {
+      "type": 0,
+      "value": "Paused"
+    }
+  ],
+  "reality.transcendence.points": [
+    {
+      "type": 0,
+      "value": "Reality Skill Points"
+    }
+  ],
+  "reality.transcendence.pointsShort": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " SP"
+    }
+  ],
+  "reality.transcendence.priority": [
+    {
+      "type": 0,
+      "value": "Priority"
+    }
+  ],
+  "reality.transcendence.quantum": [
+    {
+      "type": 0,
+      "value": "Influence Booster"
+    }
+  ],
+  "reality.transcendence.quantumEffect": [
+    {
+      "type": 0,
+      "value": "Adds Reality Speed after Transcendence. Current bonus: +"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "%."
+    }
+  ],
+  "reality.transcendence.resonance": [
+    {
+      "type": 0,
+      "value": "Full Resonance"
+    }
+  ],
+  "reality.transcendence.resonanceEffect": [
+    {
+      "type": 0,
+      "value": "Run all three channels and double the speed of one priority channel."
+    }
+  ],
+  "reality.transcendence.secrets": [
+    {
+      "type": 0,
+      "value": "Secrets of the Universe"
+    }
+  ],
+  "reality.transcendence.speed": [
+    {
+      "type": 0,
+      "value": "Reality Speed"
+    }
+  ],
+  "reality.transcendence.speedEffect": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "% Reality Speed per level."
+    }
+  ],
+  "reality.transcendence.unlock": [
+    {
+      "type": 0,
+      "value": "Unlock Reality Transcendence"
+    }
+  ],
+  "reality.transcendence.upgrades": [
+    {
+      "type": 0,
+      "value": "Reality upgrades"
+    }
+  ],
+  "reality.transcendence.warning": [
+    {
+      "type": 0,
+      "value": "Reality and Simulations will be permanently replaced by Reality in the Transcendence tab."
+    }
+  ],
+  "reality.transcendence.wiki": [
+    {
+      "type": 0,
+      "value": "Spend 1 Transcendence Point in Avocato to replace Reality and Simulations. Harvest earns Influence, Collapse earns Strange Matter, and Comprehend earns Reality Skill Points. Infinity and Quantum keep your progress. Transcending resets the channels and their resources, while keeping your unlocks and upgrades."
     }
   ],
   "reality.unavailable": [
@@ -17592,24 +18052,6 @@
       "value": "Added Time bonus, a repeatable Quantum upgrade starting at 1,000 Quantum Shards. Its IP multiplier grows during each Infinity. Tap it to compare the current and next levels."
     }
   ],
-  "wiki.patch-notes.version-4-1-12": [
-    {
-      "type": 0,
-      "value": "Version 4.1.12"
-    }
-  ],
-  "wiki.patch-notes.version-4-1-12.reality-point-recovery": [
-    {
-      "type": 0,
-      "value": "Saves already in a Quantum challenge recover their withheld Reality Skill Points once when loaded."
-    }
-  ],
-  "wiki.patch-notes.version-4-1-12.reality-points": [
-    {
-      "type": 0,
-      "value": "Reality Skill Points now remain available in Quantum challenges, including points from upgrades bought during a challenge."
-    }
-  ],
   "wiki.patch-notes.version-4-1-2": [
     {
       "type": 0,
@@ -18286,6 +18728,72 @@
     {
       "type": 0,
       "value": "Future Time bonus purchases cost 42 million, 42 billion, 42 trillion and 42 quadrillion Quantum Shards. Owned levels are kept."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5": [
+    {
+      "type": 0,
+      "value": "Version 4.2.5"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.avocato": [
+    {
+      "type": 0,
+      "value": "Moved Avocato’s feeding controls below Transcendence and Discovery upgrades."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.challenges": [
+    {
+      "type": 0,
+      "value": "Redesigned the Challenges tab with challenge status, rewards, a Hide completed option, and multiple columns on wide screens."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.reality-point-recovery": [
+    {
+      "type": 0,
+      "value": "Saves already in a Quantum challenge recover their withheld Reality Skill Points once when loaded."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.reality-points": [
+    {
+      "type": 0,
+      "value": "Reality Skill Points now remain available in Quantum challenges, including points from upgrades bought during a challenge."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6": [
+    {
+      "type": 0,
+      "value": "Version 4.2.6"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.avocato": [
+    {
+      "type": 0,
+      "value": "Avocato now has Transcend, Systems, and Feed sections. Discovery and Reality upgrades are under Systems."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.focus": [
+    {
+      "type": 0,
+      "value": "Harvest earns Influence, Collapse earns Strange Matter, and Comprehend earns Reality Skill Points. Paused bars keep their progress. Parallel Reality runs two bars at once. Full Resonance runs all three and doubles the speed of your priority bar."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.speed": [
+    {
+      "type": 0,
+      "value": "Start with 16 Reality Skill Points and 2× game speed. Time Dilation can raise game speed to 4×."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.steam-developer-mode": [
+    {
+      "type": 0,
+      "value": "Fixed the Developer Mode achievement for Steam purchases of Developer Options. Existing buyers get the achievement when the game next syncs with Steam."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.unlock": [
+    {
+      "type": 0,
+      "value": "Unlock Reality Transcendence at Avocato for 1 Transcendence Point. It replaces the Reality and Simulations tabs with a Reality panel in Transcendence. You can unlock it before or after Discovery."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

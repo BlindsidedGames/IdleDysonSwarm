@@ -335,6 +335,58 @@
       "value": "ストレンジマター"
     }
   ],
+  "avocato.shop.back": [
+    {
+      "type": 0,
+      "value": "システムに戻る"
+    }
+  ],
+  "avocato.shop.cost": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " TP"
+    }
+  ],
+  "avocato.shop.feed": [
+    {
+      "type": 0,
+      "value": "エサやり"
+    }
+  ],
+  "avocato.shop.feedLocked": [
+    {
+      "type": 0,
+      "value": "量子タブでアボカトを解放すると、エサをあげられます。"
+    }
+  ],
+  "avocato.shop.spend": [
+    {
+      "type": 0,
+      "value": "システムにTPを使う"
+    }
+  ],
+  "avocato.shop.systems": [
+    {
+      "type": 0,
+      "value": "システム"
+    }
+  ],
+  "avocato.shop.transcend": [
+    {
+      "type": 0,
+      "value": "超越"
+    }
+  ],
+  "avocato.shop.unlocked": [
+    {
+      "type": 0,
+      "value": "解放済み"
+    }
+  ],
   "avocato.total-boost": [
     {
       "type": 0,
@@ -363,6 +415,28 @@
     {
       "type": 0,
       "value": "チャレンジ中"
+    }
+  ],
+  "challenges.allHidden": [
+    {
+      "type": 0,
+      "value": "すべてのチャレンジをクリア済みです。「クリア済みを非表示」をオフにすると再挑戦できます。"
+    }
+  ],
+  "challenges.anotherActive": [
+    {
+      "type": 0,
+      "value": "先に挑戦中のチャレンジをクリアまたは中断してください。"
+    }
+  ],
+  "challenges.bestTime": [
+    {
+      "type": 0,
+      "value": "ベスト："
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "challenges.blankSlate": [
@@ -445,6 +519,18 @@
       "value": "表示済みスキルの詳細で触媒を1個消費すると、基本効果が永続化され、ペナルティと排他制限が解除されます。断裂は取り消せず、超越後も維持されます。"
     }
   ],
+  "challenges.goal.infinity": [
+    {
+      "type": 0,
+      "value": "通常のインフィニティを完了"
+    }
+  ],
+  "challenges.goal.quantum": [
+    {
+      "type": 0,
+      "value": "累計42 IPを獲得してから量子跳躍"
+    }
+  ],
   "challenges.grounded": [
     {
       "type": 0,
@@ -467,6 +553,36 @@
     {
       "type": 0,
       "value": "施設の購入と手作業なしでクアンタム周回を完了します。組立ライン1つで開始し、施設の自動生成は通常どおり機能します。"
+    }
+  ],
+  "challenges.help.permanent": [
+    {
+      "type": 0,
+      "value": "断裂済みの基本スキルは有効なままです。強化はスキルポイントを使い、通常どおりリセットされます。"
+    }
+  ],
+  "challenges.help.rewards": [
+    {
+      "type": 0,
+      "value": "触媒は初回クリア時に獲得できます。再挑戦してベストタイムを更新しましょう。"
+    }
+  ],
+  "challenges.help.runs": [
+    {
+      "type": 0,
+      "value": "同時に挑戦できるのは1つだけです。開始・中断すると、対象のインフィニティまたは量子ランが再スタートし、プレステージ通貨は獲得できません。"
+    }
+  ],
+  "challenges.hideCompleted": [
+    {
+      "type": 0,
+      "value": "クリア済みを非表示"
+    }
+  ],
+  "challenges.howItWorks": [
+    {
+      "type": 0,
+      "value": "チャレンジのルール"
     }
   ],
   "challenges.manualLabourRequired": [
@@ -555,6 +671,18 @@
       "value": "再挑戦"
     }
   ],
+  "challenges.requiresInfinity": [
+    {
+      "type": 0,
+      "value": "最初のインフィニティを完了してください。"
+    }
+  ],
+  "challenges.requiresTranscend": [
+    {
+      "type": 0,
+      "value": "チャレンジの開始・中断前に超越してください。"
+    }
+  ],
   "challenges.restart": [
     {
       "type": 0,
@@ -587,6 +715,60 @@
       "value": "チャレンジ"
     }
   ],
+  "challenges.rule.blankSlate": [
+    {
+      "type": 0,
+      "value": "スキルポイントの割り当て不可。"
+    }
+  ],
+  "challenges.rule.builtByHand": [
+    {
+      "type": 0,
+      "value": "すべての施設が無効。手動労働の強化でボットを製作。"
+    }
+  ],
+  "challenges.rule.commitment": [
+    {
+      "type": 0,
+      "value": "スキルの割り当て解除・入れ替え不可。インフィニティのリセットでは通常どおり割り当てが解除される。"
+    }
+  ],
+  "challenges.rule.grounded": [
+    {
+      "type": 0,
+      "value": "惑星・メガストラクチャーの購入も生成も不可。"
+    }
+  ],
+  "challenges.rule.handsOff": [
+    {
+      "type": 0,
+      "value": "施設の購入・工作は不可。組立ライン1本で開始し、施設の自動生成は有効。"
+    }
+  ],
+  "challenges.rule.noScience": [
+    {
+      "type": 0,
+      "value": "サイエンスと研究が無効。"
+    }
+  ],
+  "challenges.rule.shortCircuit": [
+    {
+      "type": 0,
+      "value": "パネル寿命が2秒に固定。"
+    }
+  ],
+  "challenges.rule.supply": [
+    {
+      "type": 0,
+      "value": "購入ごとに施設価格が2倍。生成された施設では価格は上がらない。"
+    }
+  ],
+  "challenges.rule.trial": [
+    {
+      "type": 0,
+      "value": "研究の購入不可。"
+    }
+  ],
   "challenges.shortCircuit": [
     {
       "type": 0,
@@ -609,6 +791,24 @@
     {
       "type": 0,
       "value": "開始"
+    }
+  ],
+  "challenges.status.active": [
+    {
+      "type": 0,
+      "value": "挑戦中"
+    }
+  ],
+  "challenges.status.completed": [
+    {
+      "type": 0,
+      "value": "クリア済み"
+    }
+  ],
+  "challenges.status.locked": [
+    {
+      "type": 0,
+      "value": "ロック中"
     }
   ],
   "challenges.supplyShortage": [
@@ -669,6 +869,12 @@
     {
       "type": 0,
       "value": "チャレンジを見る"
+    }
+  ],
+  "challenges.wallet": [
+    {
+      "type": 0,
+      "value": "触媒"
     }
   ],
   "debug.access-description": [
@@ -7267,6 +7473,260 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "reality.transcendence.augmentEffect": [
+    {
+      "type": 0,
+      "value": "ボット数が10倍になるごとに現実速度+10%、最大+200%。"
+    }
+  ],
+  "reality.transcendence.benefits": [
+    {
+      "type": 0,
+      "value": "最初は1つのチャネルが稼働し、恒久的にゲーム速度が"
+    },
+    {
+      "type": 1,
+      "value": "speed"
+    },
+    {
+      "type": 0,
+      "value": "倍、現実スキルポイントが"
+    },
+    {
+      "type": 1,
+      "value": "points"
+    },
+    {
+      "type": 0,
+      "value": "点になります。"
+    }
+  ],
+  "reality.transcendence.collapse": [
+    {
+      "type": 0,
+      "value": "崩壊"
+    }
+  ],
+  "reality.transcendence.comprehend": [
+    {
+      "type": 0,
+      "value": "理解"
+    }
+  ],
+  "reality.transcendence.designation": [
+    {
+      "type": 0,
+      "value": "指定番号"
+    }
+  ],
+  "reality.transcendence.details": [
+    {
+      "type": 0,
+      "value": "現実の詳細"
+    }
+  ],
+  "reality.transcendence.dilation": [
+    {
+      "type": 0,
+      "value": "時間膨張"
+    }
+  ],
+  "reality.transcendence.dilationEffect": [
+    {
+      "type": 0,
+      "value": "レベルごとに恒久ゲーム速度+"
+    },
+    {
+      "type": 1,
+      "value": "step"
+    },
+    {
+      "type": 0,
+      "value": "倍、最大"
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "倍。"
+    }
+  ],
+  "reality.transcendence.focus": [
+    {
+      "type": 0,
+      "value": "現実のフォーカス"
+    }
+  ],
+  "reality.transcendence.gameSpeed": [
+    {
+      "type": 0,
+      "value": "恒久ゲーム速度"
+    }
+  ],
+  "reality.transcendence.harvest": [
+    {
+      "type": 0,
+      "value": "収穫"
+    }
+  ],
+  "reality.transcendence.influence": [
+    {
+      "type": 0,
+      "value": "影響力"
+    }
+  ],
+  "reality.transcendence.matter": [
+    {
+      "type": 0,
+      "value": "ストレンジマター"
+    }
+  ],
+  "reality.transcendence.maximum": [
+    {
+      "type": 0,
+      "value": "最大レベル"
+    }
+  ],
+  "reality.transcendence.name": [
+    {
+      "type": 0,
+      "value": "現実"
+    }
+  ],
+  "reality.transcendence.nextReward": [
+    {
+      "type": 0,
+      "value": "次の報酬"
+    }
+  ],
+  "reality.transcendence.parallel": [
+    {
+      "type": 0,
+      "value": "並行現実"
+    }
+  ],
+  "reality.transcendence.parallelEffect": [
+    {
+      "type": 0,
+      "value": "2つのチャネルが同時に稼働します。一時停止中のチャネルを選ぶと、最も長く稼働しているチャネルと入れ替わります。"
+    }
+  ],
+  "reality.transcendence.paused": [
+    {
+      "type": 0,
+      "value": "一時停止"
+    }
+  ],
+  "reality.transcendence.points": [
+    {
+      "type": 0,
+      "value": "現実スキルポイント"
+    }
+  ],
+  "reality.transcendence.pointsShort": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " SP"
+    }
+  ],
+  "reality.transcendence.priority": [
+    {
+      "type": 0,
+      "value": "優先"
+    }
+  ],
+  "reality.transcendence.quantum": [
+    {
+      "type": 0,
+      "value": "影響力ブースター"
+    }
+  ],
+  "reality.transcendence.quantumEffect": [
+    {
+      "type": 0,
+      "value": "超越後の現実速度が上がります。現在のボーナス：+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "%。"
+    }
+  ],
+  "reality.transcendence.resonance": [
+    {
+      "type": 0,
+      "value": "完全共鳴"
+    }
+  ],
+  "reality.transcendence.resonanceEffect": [
+    {
+      "type": 0,
+      "value": "3つのチャネルが稼働し、優先チャネルの速度が2倍になります。"
+    }
+  ],
+  "reality.transcendence.secrets": [
+    {
+      "type": 0,
+      "value": "宇宙の秘密"
+    }
+  ],
+  "reality.transcendence.speed": [
+    {
+      "type": 0,
+      "value": "現実速度"
+    }
+  ],
+  "reality.transcendence.speedEffect": [
+    {
+      "type": 0,
+      "value": "レベルごとに現実速度+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "%。"
+    }
+  ],
+  "reality.transcendence.unlock": [
+    {
+      "type": 0,
+      "value": "現実の超越を解放"
+    }
+  ],
+  "reality.transcendence.upgrades": [
+    {
+      "type": 0,
+      "value": "現実アップグレード"
+    }
+  ],
+  "reality.transcendence.warning": [
+    {
+      "type": 0,
+      "value": "「現実」と「シミュレーション」は、「超越」タブ内の「現実」に恒久的に置き換わります。"
+    }
+  ],
+  "reality.transcendence.wiki": [
+    {
+      "type": 0,
+      "value": "アボカトで超越ポイントを1点使うと、現実とシミュレーションが置き換わります。収穫で影響力、崩壊でストレンジマター、理解で現実スキルポイントを得られます。無限と量子跳躍では進行状況が維持されます。超越するとチャネルと資源はリセットされ、解放とアップグレードは維持されます。"
     }
   ],
   "reality.unavailable": [
@@ -17592,24 +18052,6 @@
       "value": "繰り返し購入できる量子アップグレード「時間ボーナス」を追加しました。初期価格は1,000量子シャードです。IP倍率は各無限の経過に応じて上昇します。タップすると現在と次のレベルを比較できます。"
     }
   ],
-  "wiki.patch-notes.version-4-1-12": [
-    {
-      "type": 0,
-      "value": "バージョン4.1.12"
-    }
-  ],
-  "wiki.patch-notes.version-4-1-12.reality-point-recovery": [
-    {
-      "type": 0,
-      "value": "すでに量子チャレンジ中のセーブでは、読み込み時に無効化されていた現実のスキルポイントが一度だけ返還されます。"
-    }
-  ],
-  "wiki.patch-notes.version-4-1-12.reality-points": [
-    {
-      "type": 0,
-      "value": "量子チャレンジ中も現実のスキルポイントを使用できるようになりました。チャレンジ中に購入したアップグレードのポイントも使用できます。"
-    }
-  ],
   "wiki.patch-notes.version-4-1-2": [
     {
       "type": 0,
@@ -18286,6 +18728,72 @@
     {
       "type": 0,
       "value": "時間ボーナスの今後の購入費用は、順に4200万、420億、42兆、4京2000兆の量子の欠片になります。購入済みのレベルは維持されます。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5": [
+    {
+      "type": 0,
+      "value": "バージョン4.2.5"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.avocato": [
+    {
+      "type": 0,
+      "value": "アボキャットのエサやり操作を、超越と発見のアップグレードの下に移動しました。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.challenges": [
+    {
+      "type": 0,
+      "value": "チャレンジタブを刷新し、状態と報酬の表示、クリア済みの非表示、広い画面での複数列表示に対応しました。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.reality-point-recovery": [
+    {
+      "type": 0,
+      "value": "すでに量子チャレンジ中のセーブでは、読み込み時に無効化されていた現実のスキルポイントが一度だけ返還されます。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.reality-points": [
+    {
+      "type": 0,
+      "value": "量子チャレンジ中も現実のスキルポイントを使用できるようになりました。チャレンジ中に購入したアップグレードのポイントも使用できます。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6": [
+    {
+      "type": 0,
+      "value": "バージョン 4.2.6"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.avocato": [
+    {
+      "type": 0,
+      "value": "アボカトに「超越」「システム」「エサを与える」の3つのセクションが追加されました。発見と現実のアップグレードは「システム」にあります。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.focus": [
+    {
+      "type": 0,
+      "value": "収穫で影響力、崩壊でストレンジマター、理解で現実のスキルポイントを獲得できます。一時停止したバーの進行度は保持されます。並行現実では2本のバーが同時に進みます。完全共鳴では3本すべてが進み、優先バーは2倍速になります。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.speed": [
+    {
+      "type": 0,
+      "value": "現実のスキルポイント16とゲーム速度2倍から始まります。時間拡張でゲーム速度を4倍まで上げられます。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.steam-developer-mode": [
+    {
+      "type": 0,
+      "value": "Steamで開発者オプションを購入しても「開発者モード」の実績が解除されない問題を修正しました。購入済みの場合は、ゲームが次回Steamと同期したときに実績が解除されます。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.unlock": [
+    {
+      "type": 0,
+      "value": "アボカトで超越ポイントを1使うと、現実の超越を解放できます。現実とシミュレーションのタブは、超越タブ内の現実パネルに置き換わります。発見より先でも後でも解放できます。"
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

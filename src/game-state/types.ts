@@ -1,3 +1,4 @@
+import type { RealityChannel } from '../simulation/realityTranscendence'
 import type { SkillPresetSlot } from './skillPresetSlots'
 import type { SpeedrunStatistics } from '../simulation/speedrunStatistics'
 import type { BuyMode } from '../simulation/transactions'
@@ -21,6 +22,7 @@ export interface CanonicalGameStateV1 {
   readonly infinity: InfinityState
   readonly skills: SkillsState
   readonly discovery?: DiscoveryState
+  readonly realityTranscendence?: RealityTranscendenceState
   readonly research: ResearchState
   readonly reality: RealityState
   readonly quantum: QuantumState
@@ -166,6 +168,20 @@ export interface SkillsState {
     readonly bots: CanonicalSkillPresetAutomationSlot
     readonly research: CanonicalSkillPresetAutomationSlot
   }
+}
+
+export interface RealityTranscendenceBar {
+  readonly progress: number
+  readonly completions: bigint
+}
+
+export interface RealityTranscendenceState {
+  readonly tier: 1 | 2 | 3
+  readonly active: readonly RealityChannel[]
+  readonly priority: RealityChannel
+  readonly bars: Readonly<Record<RealityChannel, RealityTranscendenceBar>>
+  readonly speedUpgrades: bigint
+  readonly timeDilation: bigint
 }
 
 export interface DiscoveryTierState {

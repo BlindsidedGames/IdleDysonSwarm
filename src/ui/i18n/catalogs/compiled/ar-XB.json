@@ -703,6 +703,122 @@
       "value": "‬"
     }
   ],
+  "avocato.shop.back": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԑɐɔʞ ʇo Sʎsʇǝɯs"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "avocato.shop.cost": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " ⊥Ԁ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "avocato.shop.feed": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ⅎǝǝp"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "avocato.shop.feedLocked": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∩uʅoɔʞ ∀ʌoɔɐʇo ıu Ònɐuʇnɯ ʇo sʇɐɹʇ ɟǝǝpıuƃ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "avocato.shop.spend": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sdǝup ⊥Ԁ ou ɐ sʎsʇǝɯ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "avocato.shop.systems": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sʎsʇǝɯs"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "avocato.shop.transcend": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⊥ɹɐusɔǝup"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "avocato.shop.unlocked": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∩uʅoɔʞǝp"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
   "avocato.total-boost": [
     {
       "type": 0,
@@ -767,6 +883,52 @@
     {
       "type": 0,
       "value": "Ↄɥɐʅʅǝuƃǝ ɐɔʇıʌǝ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.allHidden": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ʅʅ ɔɥɐʅʅǝuƃǝs ɔoɯdʅǝʇǝp. Ↄʅǝɐɹ Hıpǝ ɔoɯdʅǝʇǝp ʇo ɹǝdʅɐʎ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.anotherActive": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ⅎıuısɥ oɹ ɐqɐupou ʇɥǝ ɐɔʇıʌǝ ɔɥɐʅʅǝuƃǝ ɟıɹsʇ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.bestTime": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԑǝsʇ: "
+    },
+    {
+      "type": 1,
+      "value": "time"
     },
     {
       "type": 0,
@@ -949,6 +1111,34 @@
       "value": "‬"
     }
   ],
+  "challenges.goal.infinity": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ↄoɯdʅǝʇǝ ɐ uoɹɯɐʅ Iuɟıuıʇʎ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.goal.quantum": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ǝɐɹu 42 ʇoʇɐʅ IԀ, ʇɥǝu Ònɐuʇnɯ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
   "challenges.grounded": [
     {
       "type": 0,
@@ -999,6 +1189,76 @@
     {
       "type": 0,
       "value": "Ↄoɯdʅǝʇǝ ɐ Ònɐuʇnɯ ɹnu ʍıʇɥonʇ ɟɐɔıʅıʇʎ dnɹɔɥɐsǝs oɹ ⊥ıuʞǝɹıuƃ. Sʇɐɹʇ ʍıʇɥ ouǝ ∀ssǝɯqʅʎ ⅂ıuǝ; dɐssıʌǝ ɟɐɔıʅıʇʎ ƃǝuǝɹɐʇıou ʍoɹʞs uoɹɯɐʅʅʎ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.help.permanent": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ⅎɹɐɔʇnɹǝp qɐsǝ sʞıʅʅs sʇɐʎ ɐɔʇıʌǝ. ∀nƃɯǝuʇs nsǝ Sʞıʅʅ Ԁoıuʇs ɐup ɹǝsǝʇ uoɹɯɐʅʅʎ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.help.rewards": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ↄɐʇɐʅʎsʇs ɐɹǝ ɐʍɐɹpǝp ou ʇɥǝ ɟıɹsʇ ɔoɯdʅǝʇıou. ᴚǝdʅɐʎ ʇo ıɯdɹoʌǝ ʎonɹ qǝsʇ ʇıɯǝ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.help.runs": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ouǝ ɔɥɐʅʅǝuƃǝ ɐʇ ɐ ʇıɯǝ. Sʇɐɹʇıuƃ oɹ ɐqɐupouıuƃ ɹǝsʇɐɹʇs ıʇs Iuɟıuıʇʎ oɹ Ònɐuʇnɯ ɹnu ʍıʇɥonʇ ɐʍɐɹpıuƃ dɹǝsʇıƃǝ ɔnɹɹǝuɔʎ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.hideCompleted": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Hıpǝ ɔoɯdʅǝʇǝp"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.howItWorks": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Hoʍ ɔɥɐʅʅǝuƃǝs ʍoɹʞ"
     },
     {
       "type": 0,
@@ -1195,6 +1455,34 @@
       "value": "‬"
     }
   ],
+  "challenges.requiresInfinity": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ↄoɯdʅǝʇǝ ʎonɹ ɟıɹsʇ Iuɟıuıʇʎ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.requiresTranscend": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⊥ɹɐusɔǝup qǝɟoɹǝ sʇɐɹʇıuƃ oɹ ɐqɐupouıuƃ ɐ ɔɥɐʅʅǝuƃǝ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
   "challenges.restart": [
     {
       "type": 0,
@@ -1259,6 +1547,132 @@
       "value": "‬"
     }
   ],
+  "challenges.rule.blankSlate": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "No Sʞıʅʅ Ԁoıuʇ ɐssıƃuɯǝuʇs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.rule.builtByHand": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ʅʅ ɟɐɔıʅıʇıǝs pısɐqʅǝp. Ԑnıʅp Ԑoʇs ʍıʇɥ Wɐunɐʅ ⅂ɐqonɹ ɐnƃɯǝuʇs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.rule.commitment": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "No sʞıʅʅ ɹǝɟnups oɹ ɹǝdʅɐɔǝɯǝuʇ. Iuɟıuıʇʎ ɹǝsǝʇs ɔʅǝɐɹ ɐssıƃuɯǝuʇs uoɹɯɐʅʅʎ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.rule.grounded": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "No Ԁʅɐuǝʇs oɹ ɯǝƃɐsʇɹnɔʇnɹǝs, dnɹɔɥɐsǝp oɹ ƃǝuǝɹɐʇǝp."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.rule.handsOff": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "No ɟɐɔıʅıʇʎ dnɹɔɥɐsǝs oɹ ⊥ıuʞǝɹıuƃ. Sʇɐɹʇ ʍıʇɥ 1 ∀ssǝɯqʅʎ ⅂ıuǝ; dɐssıʌǝ ƃǝuǝɹɐʇıou ɹǝɯɐıus ɐɔʇıʌǝ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.rule.noScience": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sɔıǝuɔǝ ɐup ᴚǝsǝɐɹɔɥ pısɐqʅǝp."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.rule.shortCircuit": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԁɐuǝʅ ʅıɟǝʇıɯǝ ɟıxǝp ɐʇ 2 sǝɔoups."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.rule.supply": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ⅎɐɔıʅıʇʎ dɹıɔǝs ponqʅǝ dǝɹ dnɹɔɥɐsǝ. ⅁ǝuǝɹɐʇǝp ɟɐɔıʅıʇıǝs po uoʇ ɹɐısǝ dɹıɔǝs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.rule.trial": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᴚǝsǝɐɹɔɥ dnɹɔɥɐsǝs pısɐqʅǝp."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
   "challenges.shortCircuit": [
     {
       "type": 0,
@@ -1309,6 +1723,48 @@
     {
       "type": 0,
       "value": "Sʇɐɹʇ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.status.active": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ɔʇıʌǝ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.status.completed": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ↄoɯdʅǝʇǝp"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.status.locked": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⅂oɔʞǝp"
     },
     {
       "type": 0,
@@ -1449,6 +1905,20 @@
     {
       "type": 0,
       "value": "Ʌıǝʍ ɔɥɐʅʅǝuƃǝ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.wallet": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ↄɐʇɐʅʎsʇs"
     },
     {
       "type": 0,
@@ -14303,6 +14773,524 @@
     {
       "type": 1,
       "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.augmentEffect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⅁ɐıu +10% ᴚǝɐʅıʇʎ Sdǝǝp dǝɹ ×10 Ԑoʇs, nd ʇo +200%."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.benefits": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sʇɐɹʇ ʍıʇɥ ouǝ ɐɔʇıʌǝ ɟoɔns, "
+    },
+    {
+      "type": 1,
+      "value": "speed"
+    },
+    {
+      "type": 0,
+      "value": "× dǝɹɯɐuǝuʇ ƃɐɯǝ sdǝǝp, ɐup "
+    },
+    {
+      "type": 1,
+      "value": "points"
+    },
+    {
+      "type": 0,
+      "value": " ᴚǝɐʅıʇʎ SԀ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.collapse": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ↄoʅʅɐdsǝ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.comprehend": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ↄoɯdɹǝɥǝup"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.designation": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᗡǝsıƃuɐʇıou"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.details": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᴚǝɐʅıʇʎ pǝʇɐıʅs"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.dilation": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⊥ıɯǝ ᗡıʅɐʇıou"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.dilationEffect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "step"
+    },
+    {
+      "type": 0,
+      "value": "× dǝɹɯɐuǝuʇ ƃɐɯǝ sdǝǝp dǝɹ ʅǝʌǝʅ, nd ʇo "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "×."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.focus": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᴚǝɐʅıʇʎ ɟoɔns"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.gameSpeed": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԁǝɹɯɐuǝuʇ ƃɐɯǝ sdǝǝp"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.harvest": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Hɐɹʌǝsʇ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.influence": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Iuɟʅnǝuɔǝ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.matter": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sʇɹɐuƃǝ Wɐʇʇǝɹ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.maximum": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Wɐx ʅǝʌǝʅ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᴚǝɐʅıʇʎ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.nextReward": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Nǝxʇ ɹǝʍɐɹp"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.parallel": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԁɐɹɐʅʅǝʅ ᴚǝɐʅıʇʎ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.parallelEffect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᴚnu ʇʍo ɔɥɐuuǝʅs ɐʇ ouɔǝ. Sǝʅǝɔʇıuƃ ʇɥǝ dɐnsǝp ɔɥɐuuǝʅ ɹǝdʅɐɔǝs ʇɥǝ oʅpǝsʇ ɟoɔns."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.paused": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԁɐnsǝp"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.points": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᴚǝɐʅıʇʎ Sʞıʅʅ Ԁoıuʇs"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.pointsShort": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " SԀ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.priority": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԁɹıoɹıʇʎ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.quantum": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Iuɟʅnǝuɔǝ Ԑoosʇǝɹ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.quantumEffect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀pps ᴚǝɐʅıʇʎ Sdǝǝp ɐɟʇǝɹ ⊥ɹɐusɔǝupǝuɔǝ. Ↄnɹɹǝuʇ qouns: +"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "%."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.resonance": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ⅎnʅʅ ᴚǝsouɐuɔǝ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.resonanceEffect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᴚnu ɐʅʅ ʇɥɹǝǝ ɔɥɐuuǝʅs ɐup ponqʅǝ ʇɥǝ sdǝǝp oɟ ouǝ dɹıoɹıʇʎ ɔɥɐuuǝʅ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.secrets": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sǝɔɹǝʇs oɟ ʇɥǝ ∩uıʌǝɹsǝ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.speed": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᴚǝɐʅıʇʎ Sdǝǝp"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.speedEffect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "% ᴚǝɐʅıʇʎ Sdǝǝp dǝɹ ʅǝʌǝʅ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.unlock": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∩uʅoɔʞ ᴚǝɐʅıʇʎ ⊥ɹɐusɔǝupǝuɔǝ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.upgrades": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᴚǝɐʅıʇʎ ndƃɹɐpǝs"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.warning": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᴚǝɐʅıʇʎ ɐup Sıɯnʅɐʇıous ʍıʅʅ qǝ dǝɹɯɐuǝuʇʅʎ ɹǝdʅɐɔǝp qʎ ᴚǝɐʅıʇʎ ıu ʇɥǝ ⊥ɹɐusɔǝupǝuɔǝ ʇɐq."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "reality.transcendence.wiki": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sdǝup 1 ⊥ɹɐusɔǝupǝuɔǝ Ԁoıuʇ ıu ∀ʌoɔɐʇo ʇo ɹǝdʅɐɔǝ ᴚǝɐʅıʇʎ ɐup Sıɯnʅɐʇıous. Hɐɹʌǝsʇ ǝɐɹus Iuɟʅnǝuɔǝ, Ↄoʅʅɐdsǝ ǝɐɹus Sʇɹɐuƃǝ Wɐʇʇǝɹ, ɐup Ↄoɯdɹǝɥǝup ǝɐɹus ᴚǝɐʅıʇʎ Sʞıʅʅ Ԁoıuʇs. Iuɟıuıʇʎ ɐup Ònɐuʇnɯ ʞǝǝd ʎonɹ dɹoƃɹǝss. ⊥ɹɐusɔǝupıuƃ ɹǝsǝʇs ʇɥǝ ɔɥɐuuǝʅs ɐup ʇɥǝıɹ ɹǝsonɹɔǝs, ʍɥıʅǝ ʞǝǝdıuƃ ʎonɹ nuʅoɔʞs ɐup ndƃɹɐpǝs."
     },
     {
       "type": 0,
@@ -35496,48 +36484,6 @@
       "value": "‬"
     }
   ],
-  "wiki.patch-notes.version-4-1-12": [
-    {
-      "type": 0,
-      "value": "‮"
-    },
-    {
-      "type": 0,
-      "value": "Ʌǝɹsıou 4.1.12"
-    },
-    {
-      "type": 0,
-      "value": "‬"
-    }
-  ],
-  "wiki.patch-notes.version-4-1-12.reality-point-recovery": [
-    {
-      "type": 0,
-      "value": "‮"
-    },
-    {
-      "type": 0,
-      "value": "Sɐʌǝs ɐʅɹǝɐpʎ ıu ɐ Ònɐuʇnɯ ɔɥɐʅʅǝuƃǝ ɹǝɔoʌǝɹ ʇɥǝıɹ ʍıʇɥɥǝʅp ᴚǝɐʅıʇʎ Sʞıʅʅ Ԁoıuʇs ouɔǝ ʍɥǝu ʅoɐpǝp."
-    },
-    {
-      "type": 0,
-      "value": "‬"
-    }
-  ],
-  "wiki.patch-notes.version-4-1-12.reality-points": [
-    {
-      "type": 0,
-      "value": "‮"
-    },
-    {
-      "type": 0,
-      "value": "ᴚǝɐʅıʇʎ Sʞıʅʅ Ԁoıuʇs uoʍ ɹǝɯɐıu ɐʌɐıʅɐqʅǝ ıu Ònɐuʇnɯ ɔɥɐʅʅǝuƃǝs, ıuɔʅnpıuƃ doıuʇs ɟɹoɯ ndƃɹɐpǝs qonƃɥʇ pnɹıuƃ ɐ ɔɥɐʅʅǝuƃǝ."
-    },
-    {
-      "type": 0,
-      "value": "‬"
-    }
-  ],
   "wiki.patch-notes.version-4-1-2": [
     {
       "type": 0,
@@ -37114,6 +38060,160 @@
     {
       "type": 0,
       "value": "Ⅎnʇnɹǝ ⊥ıɯǝ qouns dnɹɔɥɐsǝs ɔosʇ 42 ɯıʅʅıou, 42 qıʅʅıou, 42 ʇɹıʅʅıou ɐup 42 bnɐpɹıʅʅıou Ònɐuʇnɯ Sɥɐɹps. Oʍuǝp ʅǝʌǝʅs ɐɹǝ ʞǝdʇ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ʌǝɹsıou 4.2.5"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.avocato": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Woʌǝp ∀ʌoɔɐʇo’s ɟǝǝpıuƃ ɔouʇɹoʅs qǝʅoʍ ⊥ɹɐusɔǝupǝuɔǝ ɐup ᗡısɔoʌǝɹʎ ndƃɹɐpǝs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.challenges": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᴚǝpǝsıƃuǝp ʇɥǝ Ↄɥɐʅʅǝuƃǝs ʇɐq ʍıʇɥ ɔɥɐʅʅǝuƃǝ sʇɐʇns, ɹǝʍɐɹps, ɐ Hıpǝ ɔoɯdʅǝʇǝp odʇıou, ɐup ɯnʅʇıdʅǝ ɔoʅnɯus ou ʍıpǝ sɔɹǝǝus."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.reality-point-recovery": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sɐʌǝs ɐʅɹǝɐpʎ ıu ɐ Ònɐuʇnɯ ɔɥɐʅʅǝuƃǝ ɹǝɔoʌǝɹ ʇɥǝıɹ ʍıʇɥɥǝʅp ᴚǝɐʅıʇʎ Sʞıʅʅ Ԁoıuʇs ouɔǝ ʍɥǝu ʅoɐpǝp."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.reality-points": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᴚǝɐʅıʇʎ Sʞıʅʅ Ԁoıuʇs uoʍ ɹǝɯɐıu ɐʌɐıʅɐqʅǝ ıu Ònɐuʇnɯ ɔɥɐʅʅǝuƃǝs, ıuɔʅnpıuƃ doıuʇs ɟɹoɯ ndƃɹɐpǝs qonƃɥʇ pnɹıuƃ ɐ ɔɥɐʅʅǝuƃǝ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ʌǝɹsıou 4.2.6"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.avocato": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ʌoɔɐʇo uoʍ ɥɐs ⊥ɹɐusɔǝup, Sʎsʇǝɯs, ɐup Ⅎǝǝp sǝɔʇıous. ᗡısɔoʌǝɹʎ ɐup ᴚǝɐʅıʇʎ ndƃɹɐpǝs ɐɹǝ nupǝɹ Sʎsʇǝɯs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.focus": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Hɐɹʌǝsʇ ǝɐɹus Iuɟʅnǝuɔǝ, Ↄoʅʅɐdsǝ ǝɐɹus Sʇɹɐuƃǝ Wɐʇʇǝɹ, ɐup Ↄoɯdɹǝɥǝup ǝɐɹus ᴚǝɐʅıʇʎ Sʞıʅʅ Ԁoıuʇs. Ԁɐnsǝp qɐɹs ʞǝǝd ʇɥǝıɹ dɹoƃɹǝss. Ԁɐɹɐʅʅǝʅ ᴚǝɐʅıʇʎ ɹnus ʇʍo qɐɹs ɐʇ ouɔǝ. Ⅎnʅʅ ᴚǝsouɐuɔǝ ɹnus ɐʅʅ ʇɥɹǝǝ ɐup ponqʅǝs ʇɥǝ sdǝǝp oɟ ʎonɹ dɹıoɹıʇʎ qɐɹ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.speed": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sʇɐɹʇ ʍıʇɥ 16 ᴚǝɐʅıʇʎ Sʞıʅʅ Ԁoıuʇs ɐup 2× ƃɐɯǝ sdǝǝp. ⊥ıɯǝ ᗡıʅɐʇıou ɔɐu ɹɐısǝ ƃɐɯǝ sdǝǝp ʇo 4×."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.steam-developer-mode": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ⅎıxǝp ʇɥǝ ᗡǝʌǝʅodǝɹ Wopǝ ɐɔɥıǝʌǝɯǝuʇ ɟoɹ Sʇǝɐɯ dnɹɔɥɐsǝs oɟ ᗡǝʌǝʅodǝɹ Odʇıous. Ǝxısʇıuƃ qnʎǝɹs ƃǝʇ ʇɥǝ ɐɔɥıǝʌǝɯǝuʇ ʍɥǝu ʇɥǝ ƃɐɯǝ uǝxʇ sʎuɔs ʍıʇɥ Sʇǝɐɯ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.unlock": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∩uʅoɔʞ ᴚǝɐʅıʇʎ ⊥ɹɐusɔǝupǝuɔǝ ɐʇ ∀ʌoɔɐʇo ɟoɹ 1 ⊥ɹɐusɔǝupǝuɔǝ Ԁoıuʇ. Iʇ ɹǝdʅɐɔǝs ʇɥǝ ᴚǝɐʅıʇʎ ɐup Sıɯnʅɐʇıous ʇɐqs ʍıʇɥ ɐ ᴚǝɐʅıʇʎ dɐuǝʅ ıu ⊥ɹɐusɔǝupǝuɔǝ. ⅄on ɔɐu nuʅoɔʞ ıʇ qǝɟoɹǝ oɹ ɐɟʇǝɹ ᗡısɔoʌǝɹʎ."
     },
     {
       "type": 0,

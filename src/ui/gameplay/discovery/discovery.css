@@ -109,9 +109,6 @@
 .discovery-row + .discovery-row { margin-block-start: 0.6rem; }
 .discovery-row--supporting .discovery-boost { font-size: calc(1rem * var(--game-text-scale)); }
 .discovery-card .discovery-row--supporting progress { block-size: calc(1.8rem * var(--game-text-scale)); }
-.discovery-upgrades { margin-block-start: var(--ui-panel-inset); }
-.discovery-upgrades > summary { cursor: pointer; padding-block: var(--ui-panel-inset); font-weight: var(--font-weight-bold); }
-.discovery-upgrades > .avocato-feed-grid { padding: 0; }
 .discovery-purchase-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-start: 1rem; }
 
 .discovery-bar { display: block; position: relative; }
@@ -153,3 +150,22 @@
     background-image: var(--ui-action-gradient-dark);
   }
 }
+
+.transcendence-panels { display: flex; flex-direction: column; gap: var(--ui-card-gap, .4rem); }
+.transcendence-panels > .discovery-surface { block-size: auto; overflow: visible; padding: 0; }
+.transcendence-panels > * { flex: none; }
+.reality-transcendence-heading { margin: 0; padding: var(--ui-panel-inset); }
+.reality-transcendence-heading h2 { margin: 0; }
+.reality-transcendence-heading > span { font-variant-numeric: tabular-nums; min-inline-size: 0; overflow-wrap: anywhere; text-align: end; }
+.reality-transcendence-focus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 var(--ui-panel-inset); }
+.reality-transcendence-focus .offline-time-auto-resume__option { white-space: normal; overflow-wrap: anywhere; padding-inline: .25rem; }
+.reality-transcendence-focus .offline-time-auto-resume__option[data-selected="true"] {
+  background-color: #cdbcf5;
+  background-image: var(--ui-action-gradient);
+  color: #100a18;
+}
+.reality-transcendence-card .discovery-boost { font-size: calc(.85rem * var(--game-text-scale)); }
+.reality-transcendence-card .discovery-progress .ui-progress__value { font-size: calc(.85rem * var(--game-text-scale)); }
+.reality-bar--paused .discovery-progress progress { filter: saturate(.4) brightness(.75); }
+.reality-bar--paused .discovery-progress .ui-progress__value { opacity: .75; }
+.reality-transcendence-tier { margin-block-start: var(--ui-panel-inset); padding-block-start: var(--ui-panel-inset); border-block-start: 1px solid var(--theme-divider); }

@@ -335,6 +335,58 @@
       "value": "奇异物质"
     }
   ],
+  "avocato.shop.back": [
+    {
+      "type": 0,
+      "value": "返回系统"
+    }
+  ],
+  "avocato.shop.cost": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " 超越点"
+    }
+  ],
+  "avocato.shop.feed": [
+    {
+      "type": 0,
+      "value": "喂食"
+    }
+  ],
+  "avocato.shop.feedLocked": [
+    {
+      "type": 0,
+      "value": "在量子标签页解锁 Avocato 后即可喂食。"
+    }
+  ],
+  "avocato.shop.spend": [
+    {
+      "type": 0,
+      "value": "用超越点解锁系统"
+    }
+  ],
+  "avocato.shop.systems": [
+    {
+      "type": 0,
+      "value": "系统"
+    }
+  ],
+  "avocato.shop.transcend": [
+    {
+      "type": 0,
+      "value": "超越"
+    }
+  ],
+  "avocato.shop.unlocked": [
+    {
+      "type": 0,
+      "value": "已解锁"
+    }
+  ],
   "avocato.total-boost": [
     {
       "type": 0,
@@ -363,6 +415,28 @@
     {
       "type": 0,
       "value": "挑战进行中"
+    }
+  ],
+  "challenges.allHidden": [
+    {
+      "type": 0,
+      "value": "所有挑战均已完成。取消勾选“隐藏已完成挑战”即可重玩。"
+    }
+  ],
+  "challenges.anotherActive": [
+    {
+      "type": 0,
+      "value": "请先完成或放弃当前挑战。"
+    }
+  ],
+  "challenges.bestTime": [
+    {
+      "type": 0,
+      "value": "最佳用时："
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "challenges.blankSlate": [
@@ -445,6 +519,18 @@
       "value": "在已显示技能的详情中消耗1个催化剂，使基础效果永久生效并移除负面效果和互斥限制。断裂无法撤销，且在超越后保留。"
     }
   ],
+  "challenges.goal.infinity": [
+    {
+      "type": 0,
+      "value": "完成一次普通无限"
+    }
+  ],
+  "challenges.goal.quantum": [
+    {
+      "type": 0,
+      "value": "累计获得42 IP，然后进行量子跃迁"
+    }
+  ],
   "challenges.grounded": [
     {
       "type": 0,
@@ -467,6 +553,36 @@
     {
       "type": 0,
       "value": "在不购买设施且不手工组装的情况下完成一次量子轮回。开局获得一条装配线；设施的被动生成正常运作。"
+    }
+  ],
+  "challenges.help.permanent": [
+    {
+      "type": 0,
+      "value": "断裂的基础技能保持生效。强化仍需技能点，并会正常重置。"
+    }
+  ],
+  "challenges.help.rewards": [
+    {
+      "type": 0,
+      "value": "首次完成挑战可获得催化剂。重玩可刷新最佳用时。"
+    }
+  ],
+  "challenges.help.runs": [
+    {
+      "type": 0,
+      "value": "每次只能进行一项挑战。开始或放弃挑战会重新开始对应的无限或量子轮回，但不奖励重置货币。"
+    }
+  ],
+  "challenges.hideCompleted": [
+    {
+      "type": 0,
+      "value": "隐藏已完成挑战"
+    }
+  ],
+  "challenges.howItWorks": [
+    {
+      "type": 0,
+      "value": "挑战规则"
     }
   ],
   "challenges.manualLabourRequired": [
@@ -555,6 +671,18 @@
       "value": "重玩"
     }
   ],
+  "challenges.requiresInfinity": [
+    {
+      "type": 0,
+      "value": "先完成首次无限。"
+    }
+  ],
+  "challenges.requiresTranscend": [
+    {
+      "type": 0,
+      "value": "开始或放弃挑战前需先进行超越。"
+    }
+  ],
   "challenges.restart": [
     {
       "type": 0,
@@ -587,6 +715,60 @@
       "value": "挑战"
     }
   ],
+  "challenges.rule.blankSlate": [
+    {
+      "type": 0,
+      "value": "不能分配技能点。"
+    }
+  ],
+  "challenges.rule.builtByHand": [
+    {
+      "type": 0,
+      "value": "禁用所有设施。使用手工劳动的强化制造机器人。"
+    }
+  ],
+  "challenges.rule.commitment": [
+    {
+      "type": 0,
+      "value": "不能取消或替换技能分配。无限重置仍会正常清除分配。"
+    }
+  ],
+  "challenges.rule.grounded": [
+    {
+      "type": 0,
+      "value": "不能购买或生成行星及巨型结构。"
+    }
+  ],
+  "challenges.rule.handsOff": [
+    {
+      "type": 0,
+      "value": "不能购买设施或进行手工组装。开始时拥有1条装配线；被动生成仍然生效。"
+    }
+  ],
+  "challenges.rule.noScience": [
+    {
+      "type": 0,
+      "value": "禁用科学和研究。"
+    }
+  ],
+  "challenges.rule.shortCircuit": [
+    {
+      "type": 0,
+      "value": "面板寿命固定为2秒。"
+    }
+  ],
+  "challenges.rule.supply": [
+    {
+      "type": 0,
+      "value": "每次购买都会使设施价格翻倍。生成设施不会提高价格。"
+    }
+  ],
+  "challenges.rule.trial": [
+    {
+      "type": 0,
+      "value": "禁用研究购买。"
+    }
+  ],
   "challenges.shortCircuit": [
     {
       "type": 0,
@@ -609,6 +791,24 @@
     {
       "type": 0,
       "value": "开始"
+    }
+  ],
+  "challenges.status.active": [
+    {
+      "type": 0,
+      "value": "进行中"
+    }
+  ],
+  "challenges.status.completed": [
+    {
+      "type": 0,
+      "value": "已完成"
+    }
+  ],
+  "challenges.status.locked": [
+    {
+      "type": 0,
+      "value": "未解锁"
     }
   ],
   "challenges.supplyShortage": [
@@ -669,6 +869,12 @@
     {
       "type": 0,
       "value": "查看挑战"
+    }
+  ],
+  "challenges.wallet": [
+    {
+      "type": 0,
+      "value": "催化剂"
     }
   ],
   "debug.access-description": [
@@ -7267,6 +7473,260 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "reality.transcendence.augmentEffect": [
+    {
+      "type": 0,
+      "value": "机器人数量每增加至 10 倍，现实速度提高 10%，最高提高 200%。"
+    }
+  ],
+  "reality.transcendence.benefits": [
+    {
+      "type": 0,
+      "value": "初始拥有一个激活的专注频道、永久 "
+    },
+    {
+      "type": 1,
+      "value": "speed"
+    },
+    {
+      "type": 0,
+      "value": " 倍游戏速度和 "
+    },
+    {
+      "type": 1,
+      "value": "points"
+    },
+    {
+      "type": 0,
+      "value": " 点现实技能点。"
+    }
+  ],
+  "reality.transcendence.collapse": [
+    {
+      "type": 0,
+      "value": "坍缩"
+    }
+  ],
+  "reality.transcendence.comprehend": [
+    {
+      "type": 0,
+      "value": "领悟"
+    }
+  ],
+  "reality.transcendence.designation": [
+    {
+      "type": 0,
+      "value": "编号"
+    }
+  ],
+  "reality.transcendence.details": [
+    {
+      "type": 0,
+      "value": "现实详情"
+    }
+  ],
+  "reality.transcendence.dilation": [
+    {
+      "type": 0,
+      "value": "时间膨胀"
+    }
+  ],
+  "reality.transcendence.dilationEffect": [
+    {
+      "type": 0,
+      "value": "每级增加 "
+    },
+    {
+      "type": 1,
+      "value": "step"
+    },
+    {
+      "type": 0,
+      "value": " 倍永久游戏速度，最高 "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": " 倍。"
+    }
+  ],
+  "reality.transcendence.focus": [
+    {
+      "type": 0,
+      "value": "现实专注"
+    }
+  ],
+  "reality.transcendence.gameSpeed": [
+    {
+      "type": 0,
+      "value": "永久游戏速度"
+    }
+  ],
+  "reality.transcendence.harvest": [
+    {
+      "type": 0,
+      "value": "收获"
+    }
+  ],
+  "reality.transcendence.influence": [
+    {
+      "type": 0,
+      "value": "影响力"
+    }
+  ],
+  "reality.transcendence.matter": [
+    {
+      "type": 0,
+      "value": "奇异物质"
+    }
+  ],
+  "reality.transcendence.maximum": [
+    {
+      "type": 0,
+      "value": "满级"
+    }
+  ],
+  "reality.transcendence.name": [
+    {
+      "type": 0,
+      "value": "现实"
+    }
+  ],
+  "reality.transcendence.nextReward": [
+    {
+      "type": 0,
+      "value": "下次奖励"
+    }
+  ],
+  "reality.transcendence.parallel": [
+    {
+      "type": 0,
+      "value": "并行现实"
+    }
+  ],
+  "reality.transcendence.parallelEffect": [
+    {
+      "type": 0,
+      "value": "同时运行两个频道。选择暂停的频道会替换最早激活的频道。"
+    }
+  ],
+  "reality.transcendence.paused": [
+    {
+      "type": 0,
+      "value": "已暂停"
+    }
+  ],
+  "reality.transcendence.points": [
+    {
+      "type": 0,
+      "value": "现实技能点"
+    }
+  ],
+  "reality.transcendence.pointsShort": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " 技能点"
+    }
+  ],
+  "reality.transcendence.priority": [
+    {
+      "type": 0,
+      "value": "优先"
+    }
+  ],
+  "reality.transcendence.quantum": [
+    {
+      "type": 0,
+      "value": "影响力助推器"
+    }
+  ],
+  "reality.transcendence.quantumEffect": [
+    {
+      "type": 0,
+      "value": "超越后提高现实速度。当前加成：+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "%。"
+    }
+  ],
+  "reality.transcendence.resonance": [
+    {
+      "type": 0,
+      "value": "完全共鸣"
+    }
+  ],
+  "reality.transcendence.resonanceEffect": [
+    {
+      "type": 0,
+      "value": "同时运行三个频道，优先频道的速度翻倍。"
+    }
+  ],
+  "reality.transcendence.secrets": [
+    {
+      "type": 0,
+      "value": "宇宙的秘密"
+    }
+  ],
+  "reality.transcendence.speed": [
+    {
+      "type": 0,
+      "value": "现实速度"
+    }
+  ],
+  "reality.transcendence.speedEffect": [
+    {
+      "type": 0,
+      "value": "每级增加 "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "% 现实速度。"
+    }
+  ],
+  "reality.transcendence.unlock": [
+    {
+      "type": 0,
+      "value": "解锁现实超越"
+    }
+  ],
+  "reality.transcendence.upgrades": [
+    {
+      "type": 0,
+      "value": "现实升级"
+    }
+  ],
+  "reality.transcendence.warning": [
+    {
+      "type": 0,
+      "value": "“现实”和“模拟”将永久由“超越”标签页中的“现实”取代。"
+    }
+  ],
+  "reality.transcendence.wiki": [
+    {
+      "type": 0,
+      "value": "在 Avocato 处花费 1 点超越点数即可替换现实和模拟。收获获得影响力，坍缩获得奇异物质，领悟获得现实技能点。无限和量子跃迁会保留进度。超越会重置各频道及其资源，保留解锁和升级。"
     }
   ],
   "reality.unavailable": [
@@ -17592,24 +18052,6 @@
       "value": "新增可重复购买的量子升级“时间加成”，初始价格为 1,000 量子碎片。其 IP 倍率会在每次无限中逐渐增长。点击升级可比较当前和下一级效果。"
     }
   ],
-  "wiki.patch-notes.version-4-1-12": [
-    {
-      "type": 0,
-      "value": "版本 4.1.12"
-    }
-  ],
-  "wiki.patch-notes.version-4-1-12.reality-point-recovery": [
-    {
-      "type": 0,
-      "value": "已处于量子挑战中的存档会在加载时一次性补回之前被停用的现实技能点。"
-    }
-  ],
-  "wiki.patch-notes.version-4-1-12.reality-points": [
-    {
-      "type": 0,
-      "value": "现实技能点现在仍可在量子挑战中使用，包括挑战期间购买升级获得的技能点。"
-    }
-  ],
   "wiki.patch-notes.version-4-1-2": [
     {
       "type": 0,
@@ -18286,6 +18728,72 @@
     {
       "type": 0,
       "value": "今后购买时间加成各等级的费用依次为4200万、420亿、42万亿和4.2亿亿量子碎片。已购买的等级会保留。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5": [
+    {
+      "type": 0,
+      "value": "版本 4.2.5"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.avocato": [
+    {
+      "type": 0,
+      "value": "将牛油果猫的喂食控件移到了超越和发现升级下方。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.challenges": [
+    {
+      "type": 0,
+      "value": "重新设计了挑战标签页，显示挑战状态和奖励，支持隐藏已完成的挑战，并在宽屏上使用多列布局。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.reality-point-recovery": [
+    {
+      "type": 0,
+      "value": "已处于量子挑战中的存档会在加载时一次性补回之前被停用的现实技能点。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.reality-points": [
+    {
+      "type": 0,
+      "value": "现实技能点现在仍可在量子挑战中使用，包括挑战期间购买升级获得的技能点。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6": [
+    {
+      "type": 0,
+      "value": "版本 4.2.6"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.avocato": [
+    {
+      "type": 0,
+      "value": "Avocato 现在分为超越、系统和喂食三个部分。探索和现实的升级位于系统中。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.focus": [
+    {
+      "type": 0,
+      "value": "收获获得影响力，坍缩获得奇异物质，领悟获得现实技能点。暂停的进度条会保留进度。并行现实可同时运行两条进度条。完全共鸣可同时运行三条进度条，并让优先项以双倍速度运行。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.speed": [
+    {
+      "type": 0,
+      "value": "初始拥有 16 个现实技能点，游戏以 2 倍速运行。时间膨胀可将游戏速度提高到 4 倍。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.steam-developer-mode": [
+    {
+      "type": 0,
+      "value": "修复了在 Steam 上购买开发者选项后未获得“开发者模式”成就的问题。已购买的玩家将在游戏下次与 Steam 同步时获得该成就。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.unlock": [
+    {
+      "type": 0,
+      "value": "在 Avocato 处花费 1 点超越点数解锁现实超越。它会将现实和模拟标签页替换为超越页面中的现实面板。你可以在解锁探索之前或之后解锁它。"
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

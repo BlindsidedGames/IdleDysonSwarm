@@ -1,3 +1,6 @@
+import { createRealityTranscendence, permanentGameSpeed, REALITY_CHANNELS, REALITY_TRANSCENDENCE_TUNING, realityPurchaseCost, selectRealityFocus, type RealityChannel, type RealityPurchase } from '../simulation/realityTranscendence'
+import { deriveCanonicalArtifactSkillPoints } from '../simulation/canonicalEventTimeModel'
+import { AVOCADO_MEDITATION_SKILL_POINT_REWARD } from '../simulation/avocadoMeditation'
 import { purchaseDiscovery, type DiscoveryPurchase } from '../simulation/discovery'
 import { isOfflineBoostAutoResume, isOfflineBoostMultiplier, offlineBoost, resumeOfflineBoost, withOfflineBoost, type OfflineBoostAutoResume } from '../simulation/offlineBoost'
 import { clearSpeedrunBest, SPEEDRUN_MILESTONES, type SpeedrunMilestoneId } from '../simulation/speedrunStatistics'
@@ -89,7 +92,8 @@ import {
 } from '../simulation/infinityCycle'
 import type { QuantumUpgradeId } from '../simulation/quantumUpgrades'
 import { normalizeCanonicalBotDistribution } from '../simulation/botDistribution'
-import { purchaseRealityUpgrade } from '../simulation/realityUpgrades'
+import { addDiscrete } from '../simulation/numeric'
+import { REALITY_UPGRADE_DEFINITIONS, purchaseRealityUpgrade } from '../simulation/realityUpgrades'
 import type { RealityUpgradeId } from '../simulation/realityUpgrades'
 import { gatherRealityInfluence } from '../simulation/realityWorkers'
 import {
@@ -311,6 +315,8 @@ export type CanonicalGameCommand =
       readonly kind: 'infinity.purchase-shop-item'
       readonly itemId: CanonicalInfinityShopItemId
     }
+  | { readonly kind: 'reality-transcendence.purchase'; readonly purchase: RealityPurchase }
+  | { readonly kind: 'reality-transcendence.focus'; readonly channel: RealityChannel }
   | {
       readonly kind: 'discovery.purchase'
       readonly purchase: DiscoveryPurchase
@@ -396,6 +402,7 @@ export type CanonicalGameCommandCode =
   | `quantum-upgrade:${string}`
   | `quantum-setting:${string}`
   | `reality-gather:${string}`
+  | `reality:${string}`
   | `reality-upgrade:${string}`
   | `research-automation:${string}`
   | `research-purchase:${string}`
@@ -801,6 +808,8 @@ export const CANONICAL_GAME_COMMAND_SUPPORT = Object.freeze({
     authority: 'purchaseCanonicalInfinityShopItem',
     requires: ['runtime-evaluation-port'],
   },
+  'reality-transcendence.purchase': { supported: true, authority: 'Reality Transcendence', requires: ['runtime-evaluation-port'] },
+  'reality-transcendence.focus': { supported: true, authority: 'selectRealityFocus', requires: ['runtime-evaluation-port'] },
   'discovery.purchase': { supported: true, authority: 'purchaseDiscovery', requires: ['runtime-evaluation-port'] },
   'avocado.feed': {
     supported: true,
@@ -894,7 +903,50 @@ export function routeCanonicalGameCommand(
   if (state.discovery?.unlocked && (command.kind.startsWith('research.') || command.kind === 'dyson.set-bot-distribution' || command.kind === 'skill.set-preset-bot-distribution')) {
     return rejectDomain(state, carriers, 'research-setting:retired', command.kind, 'Research and allocation have been replaced by Discovery.')
   }
+  if (state.realityTranscendence && (command.kind.startsWith('reality.') || command.kind.startsWith('dream.'))) {
+    return rejectDomain(state, carriers, 'reality:retired', command.kind, 'Reality and Simulations have been replaced by Reality Transcendence.')
+  }
   switch (command.kind) {
+    case 'reality-transcendence.focus': {
+      if (!state.realityTranscendence || !REALITY_CHANNELS.includes(command.channel)) {
+        return rejectDomain(state, carriers, 'reality:focus-unavailable', command.kind, 'Reality focus unavailable.')
+      }
+      const next = selectRealityFocus(state.realityTranscendence, command.channel)
+      return finalizeAccepted(state, { ...state, realityTranscendence: next }, next !== state.realityTranscendence,
+        'reality:focus-selected', carriers, options.runtimeEvaluation)
+    }
+    case 'reality-transcendence.purchase': {
+      const purchase = command.purchase
+      const cost = realityPurchaseCost(state.realityTranscendence, purchase)
+      const balance = state.avocado.overflowPoints ?? 0n
+      if (cost === null || balance < cost || state.infinity.inProgress) {
+        return rejectDomain(state, carriers, 'reality:purchase-unavailable', command.kind, 'Reality Transcendence purchase unavailable.')
+      }
+      let reality = state.realityTranscendence ?? createRealityTranscendence()
+      let next: CanonicalGameStateV1 = { ...state, avocado: { ...state.avocado, overflowPoints: balance - cost } }
+      if (purchase === 'unlock') {
+        const credit = deriveCanonicalArtifactSkillPoints(state, REALITY_UPGRADE_DEFINITIONS)
+        if (!credit.ok) return rejectDomain(state, carriers, 'reality:skill-points-unavailable', command.kind, credit.issue?.detail ?? 'Classic Reality Skill Point credit is unavailable.')
+        const classicPoints = credit.value - (state.secretProgress.completed ? AVOCADO_MEDITATION_SKILL_POINT_REWARD : 0n)
+        const base = REALITY_TRANSCENDENCE_TUNING.baseSkillPoints
+        next = {
+          ...next,
+          skills: { ...next.skills, points: addDiscrete(next.skills.points, classicPoints < base ? base - classicPoints : 0n) },
+          reality: { ...next.reality, workersReady: 0n, workerGenerationProgress: 0, autoGather: false },
+        }
+      } else if (purchase === 'parallel') {
+        reality = { ...reality, tier: 2, active: [...reality.active, REALITY_CHANNELS.find(channel => !reality.active.includes(channel))!] }
+      } else if (purchase === 'resonance') {
+        reality = { ...reality, tier: 3, active: REALITY_CHANNELS, priority: reality.active[0] ?? 'harvest' }
+      } else if (purchase === 'speed') {
+        reality = { ...reality, speedUpgrades: reality.speedUpgrades + 1n }
+      } else {
+        reality = { ...reality, timeDilation: reality.timeDilation + 1n }
+      }
+      next = { ...next, realityTranscendence: reality }
+      if (permanentGameSpeed(next) > permanentGameSpeed(state)) next = clearInfinityThroughput(next)
+      return finalizeAccepted(state, next, true, 'reality:transcendence-purchased', carriers, options.runtimeEvaluation)
+    }
     case 'discovery.purchase': {
       const next = purchaseDiscovery(state, command.purchase)
       if (!next) return rejectDomain(state, carriers, 'avocado:discovery-unavailable', command.kind, 'Discovery purchase unavailable.')
@@ -2163,25 +2215,9 @@ export function routeCanonicalGameCommand(
           issues,
         )
       }
-      const candidate =
-        command.upgradeId === 'doubleTimeOwned' && result.changed
-          ? {
-              ...result.candidate,
-              infinity: {
-                ...result.candidate.infinity,
-                currentCyclePeakIpPerMinute: 0,
-                currentCyclePeakReward: 0n,
-                manualPeakIpPerMinute: 0,
-                manualPeakReward: 0n,
-                manualCalibrationObservedActiveSeconds: 0,
-                activeAutomaticThroughputCycleEligible: false,
-              },
-              statistics: {
-                ...result.candidate.statistics,
-                recentActiveAutomaticInfinityCycles: [],
-              },
-            }
-          : result.candidate
+      const candidate = command.upgradeId === 'doubleTimeOwned' && result.changed
+        ? clearInfinityThroughput(result.candidate)
+        : result.candidate
       return finalizeAccepted(
         state,
         candidate,
@@ -3118,5 +3154,22 @@ function retainedPresetConflictPolicyError(
     code: 'skill:preset-preview-stale',
     reason:
       'Retained skill conflicts changed after the preset preview. Review the switch again.',
+  }
+}
+
+
+function clearInfinityThroughput(candidate: CanonicalGameStateV1): CanonicalGameStateV1 {
+  return {
+    ...candidate,
+    infinity: {
+      ...candidate.infinity,
+      currentCyclePeakIpPerMinute: 0,
+      currentCyclePeakReward: 0n,
+      manualPeakIpPerMinute: 0,
+      manualPeakReward: 0n,
+      manualCalibrationObservedActiveSeconds: 0,
+      activeAutomaticThroughputCycleEligible: false,
+    },
+    statistics: { ...candidate.statistics, recentActiveAutomaticInfinityCycles: [] },
   }
 }

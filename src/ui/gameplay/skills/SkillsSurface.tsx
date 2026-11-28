@@ -165,6 +165,7 @@ export interface SkillPresetActions {
 export interface SkillsSurfaceProps {
   readonly gameSpeed?: number
   readonly discoveryUnlocked?: boolean
+  readonly realityTranscendenceUnlocked?: boolean
   readonly galvanizers?: bigint
   readonly hasEarnedGalvanizer?: boolean
   readonly skillsDisabled?: boolean
@@ -317,6 +318,7 @@ export function SkillsSurface(props: SkillsSurfaceProps) {
 function SkillsSurfaceContent({
   gameSpeed = 1,
   discoveryUnlocked = false,
+  realityTranscendenceUnlocked = false,
   galvanizers = 0n,
   hasEarnedGalvanizer = false,
   skillsDisabled = false,
@@ -379,7 +381,7 @@ function SkillsSurfaceContent({
     () => new Map(catalog.skills.map((skill) => [skill.skillId, skill])),
     [catalog.skills],
   )
-  const { localizedNodes, nodeById } = useSkillPresentationNodes(discoveryUnlocked)
+  const { localizedNodes, nodeById } = useSkillPresentationNodes(discoveryUnlocked, realityTranscendenceUnlocked)
   const visibleNodes = useMemo(
     () =>
       localizedNodes.filter(

@@ -335,6 +335,58 @@
       "value": "Matière étrange"
     }
   ],
+  "avocato.shop.back": [
+    {
+      "type": 0,
+      "value": "Retour aux systèmes"
+    }
+  ],
+  "avocato.shop.cost": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " PT"
+    }
+  ],
+  "avocato.shop.feed": [
+    {
+      "type": 0,
+      "value": "Nourrir"
+    }
+  ],
+  "avocato.shop.feedLocked": [
+    {
+      "type": 0,
+      "value": "Débloquez Avocato dans l’onglet Quantique pour le nourrir."
+    }
+  ],
+  "avocato.shop.spend": [
+    {
+      "type": 0,
+      "value": "Dépenser des PT pour un système"
+    }
+  ],
+  "avocato.shop.systems": [
+    {
+      "type": 0,
+      "value": "Systèmes"
+    }
+  ],
+  "avocato.shop.transcend": [
+    {
+      "type": 0,
+      "value": "Transcender"
+    }
+  ],
+  "avocato.shop.unlocked": [
+    {
+      "type": 0,
+      "value": "Débloqué"
+    }
+  ],
   "avocato.total-boost": [
     {
       "type": 0,
@@ -363,6 +415,28 @@
     {
       "type": 0,
       "value": "Défi actif"
+    }
+  ],
+  "challenges.allHidden": [
+    {
+      "type": 0,
+      "value": "Tous les défis sont terminés. Décochez « Masquer les défis terminés » pour rejouer."
+    }
+  ],
+  "challenges.anotherActive": [
+    {
+      "type": 0,
+      "value": "Terminez ou abandonnez d’abord le défi actif."
+    }
+  ],
+  "challenges.bestTime": [
+    {
+      "type": 0,
+      "value": "Record : "
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "challenges.blankSlate": [
@@ -445,6 +519,18 @@
       "value": "Dépensez 1 Catalyseur dans les détails d’une compétence révélée pour rendre son effet de base permanent et supprimer ses pénalités et exclusions. La fracture est irréversible et survit au Transcendance."
     }
   ],
+  "challenges.goal.infinity": [
+    {
+      "type": 0,
+      "value": "Terminer une Infinité normale"
+    }
+  ],
+  "challenges.goal.quantum": [
+    {
+      "type": 0,
+      "value": "Gagner 42 PI au total, puis effectuer un Saut quantique"
+    }
+  ],
   "challenges.grounded": [
     {
       "type": 0,
@@ -467,6 +553,36 @@
     {
       "type": 0,
       "value": "Terminez un cycle quantique sans acheter d’installations ni bricoler. Vous commencez avec une chaîne d’assemblage ; la génération passive fonctionne normalement."
+    }
+  ],
+  "challenges.help.permanent": [
+    {
+      "type": 0,
+      "value": "Les compétences de base fracturées restent actives. Les augmentations utilisent des Points de compétence et se réinitialisent normalement."
+    }
+  ],
+  "challenges.help.rewards": [
+    {
+      "type": 0,
+      "value": "Les Catalyseurs sont accordés à la première réussite. Rejouez pour améliorer votre meilleur temps."
+    }
+  ],
+  "challenges.help.runs": [
+    {
+      "type": 0,
+      "value": "Un seul défi à la fois. Commencer ou abandonner relance le cycle d’Infinité ou le cycle quantique concerné sans accorder de monnaie de prestige."
+    }
+  ],
+  "challenges.hideCompleted": [
+    {
+      "type": 0,
+      "value": "Masquer les défis terminés"
+    }
+  ],
+  "challenges.howItWorks": [
+    {
+      "type": 0,
+      "value": "Fonctionnement des défis"
     }
   ],
   "challenges.manualLabourRequired": [
@@ -555,6 +671,18 @@
       "value": "Rejouer"
     }
   ],
+  "challenges.requiresInfinity": [
+    {
+      "type": 0,
+      "value": "Terminez votre première Infinité."
+    }
+  ],
+  "challenges.requiresTranscend": [
+    {
+      "type": 0,
+      "value": "Effectuez une Transcendance avant de commencer ou d’abandonner un défi."
+    }
+  ],
   "challenges.restart": [
     {
       "type": 0,
@@ -587,6 +715,60 @@
       "value": "Défis"
     }
   ],
+  "challenges.rule.blankSlate": [
+    {
+      "type": 0,
+      "value": "Aucune attribution de Points de compétence."
+    }
+  ],
+  "challenges.rule.builtByHand": [
+    {
+      "type": 0,
+      "value": "Toutes les installations sont désactivées. Fabriquez des Bots avec les augmentations de Travail manuel."
+    }
+  ],
+  "challenges.rule.commitment": [
+    {
+      "type": 0,
+      "value": "Impossible de retirer ou remplacer une compétence. Les réinitialisations d’Infinité effacent les attributions normalement."
+    }
+  ],
+  "challenges.rule.grounded": [
+    {
+      "type": 0,
+      "value": "Aucune Planète ni mégastructure, achetée ou générée."
+    }
+  ],
+  "challenges.rule.handsOff": [
+    {
+      "type": 0,
+      "value": "Aucun achat d’installation ni Bricolage. Vous commencez avec 1 Chaîne d’assemblage ; la génération passive reste active."
+    }
+  ],
+  "challenges.rule.noScience": [
+    {
+      "type": 0,
+      "value": "Science et Recherche désactivées."
+    }
+  ],
+  "challenges.rule.shortCircuit": [
+    {
+      "type": 0,
+      "value": "Durée de vie des Panneaux fixée à 2 secondes."
+    }
+  ],
+  "challenges.rule.supply": [
+    {
+      "type": 0,
+      "value": "Le prix des installations double à chaque achat. Les installations générées ne font pas augmenter les prix."
+    }
+  ],
+  "challenges.rule.trial": [
+    {
+      "type": 0,
+      "value": "Achats de Recherche désactivés."
+    }
+  ],
   "challenges.shortCircuit": [
     {
       "type": 0,
@@ -609,6 +791,24 @@
     {
       "type": 0,
       "value": "Commencer"
+    }
+  ],
+  "challenges.status.active": [
+    {
+      "type": 0,
+      "value": "Actif"
+    }
+  ],
+  "challenges.status.completed": [
+    {
+      "type": 0,
+      "value": "Terminé"
+    }
+  ],
+  "challenges.status.locked": [
+    {
+      "type": 0,
+      "value": "Verrouillé"
     }
   ],
   "challenges.supplyShortage": [
@@ -669,6 +869,12 @@
     {
       "type": 0,
       "value": "Voir le défi"
+    }
+  ],
+  "challenges.wallet": [
+    {
+      "type": 0,
+      "value": "Catalyseurs"
     }
   ],
   "debug.access-description": [
@@ -7267,6 +7473,260 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "reality.transcendence.augmentEffect": [
+    {
+      "type": 0,
+      "value": "+10 % de vitesse de Réalité chaque fois que le nombre de bots est multiplié par 10, jusqu’à +200 %."
+    }
+  ],
+  "reality.transcendence.benefits": [
+    {
+      "type": 0,
+      "value": "Commencez avec un canal actif, une vitesse de jeu permanente de "
+    },
+    {
+      "type": 1,
+      "value": "speed"
+    },
+    {
+      "type": 0,
+      "value": "× et "
+    },
+    {
+      "type": 1,
+      "value": "points"
+    },
+    {
+      "type": 0,
+      "value": " points de compétence de Réalité."
+    }
+  ],
+  "reality.transcendence.collapse": [
+    {
+      "type": 0,
+      "value": "Effondrement"
+    }
+  ],
+  "reality.transcendence.comprehend": [
+    {
+      "type": 0,
+      "value": "Compréhension"
+    }
+  ],
+  "reality.transcendence.designation": [
+    {
+      "type": 0,
+      "value": "Désignation"
+    }
+  ],
+  "reality.transcendence.details": [
+    {
+      "type": 0,
+      "value": "Détails de Réalité"
+    }
+  ],
+  "reality.transcendence.dilation": [
+    {
+      "type": 0,
+      "value": "Dilatation temporelle"
+    }
+  ],
+  "reality.transcendence.dilationEffect": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "step"
+    },
+    {
+      "type": 0,
+      "value": "× à la vitesse de jeu permanente par niveau, jusqu’à "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "×."
+    }
+  ],
+  "reality.transcendence.focus": [
+    {
+      "type": 0,
+      "value": "Orientation de Réalité"
+    }
+  ],
+  "reality.transcendence.gameSpeed": [
+    {
+      "type": 0,
+      "value": "Vitesse de jeu permanente"
+    }
+  ],
+  "reality.transcendence.harvest": [
+    {
+      "type": 0,
+      "value": "Récolte"
+    }
+  ],
+  "reality.transcendence.influence": [
+    {
+      "type": 0,
+      "value": "Influence"
+    }
+  ],
+  "reality.transcendence.matter": [
+    {
+      "type": 0,
+      "value": "Matière étrange"
+    }
+  ],
+  "reality.transcendence.maximum": [
+    {
+      "type": 0,
+      "value": "Niveau max"
+    }
+  ],
+  "reality.transcendence.name": [
+    {
+      "type": 0,
+      "value": "Réalité"
+    }
+  ],
+  "reality.transcendence.nextReward": [
+    {
+      "type": 0,
+      "value": "Prochaine récompense"
+    }
+  ],
+  "reality.transcendence.parallel": [
+    {
+      "type": 0,
+      "value": "Réalité parallèle"
+    }
+  ],
+  "reality.transcendence.parallelEffect": [
+    {
+      "type": 0,
+      "value": "Deux canaux fonctionnent en même temps. Sélectionner le canal en pause remplace le canal actif le plus ancien."
+    }
+  ],
+  "reality.transcendence.paused": [
+    {
+      "type": 0,
+      "value": "En pause"
+    }
+  ],
+  "reality.transcendence.points": [
+    {
+      "type": 0,
+      "value": "Points de compétence de Réalité"
+    }
+  ],
+  "reality.transcendence.pointsShort": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " PC"
+    }
+  ],
+  "reality.transcendence.priority": [
+    {
+      "type": 0,
+      "value": "Priorité"
+    }
+  ],
+  "reality.transcendence.quantum": [
+    {
+      "type": 0,
+      "value": "Amplificateur d’influence"
+    }
+  ],
+  "reality.transcendence.quantumEffect": [
+    {
+      "type": 0,
+      "value": "Augmente la vitesse de Réalité après la transcendance. Bonus actuel : +"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " %."
+    }
+  ],
+  "reality.transcendence.resonance": [
+    {
+      "type": 0,
+      "value": "Résonance totale"
+    }
+  ],
+  "reality.transcendence.resonanceEffect": [
+    {
+      "type": 0,
+      "value": "Les trois canaux fonctionnent. Le canal prioritaire fonctionne deux fois plus vite."
+    }
+  ],
+  "reality.transcendence.secrets": [
+    {
+      "type": 0,
+      "value": "Secrets de l’univers"
+    }
+  ],
+  "reality.transcendence.speed": [
+    {
+      "type": 0,
+      "value": "Vitesse de Réalité"
+    }
+  ],
+  "reality.transcendence.speedEffect": [
+    {
+      "type": 0,
+      "value": "+"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " % de vitesse de Réalité par niveau."
+    }
+  ],
+  "reality.transcendence.unlock": [
+    {
+      "type": 0,
+      "value": "Débloquer la transcendance de la Réalité"
+    }
+  ],
+  "reality.transcendence.upgrades": [
+    {
+      "type": 0,
+      "value": "Améliorations de Réalité"
+    }
+  ],
+  "reality.transcendence.warning": [
+    {
+      "type": 0,
+      "value": "Les onglets Réalité et Simulations seront définitivement remplacés par Réalité dans l’onglet Transcendance."
+    }
+  ],
+  "reality.transcendence.wiki": [
+    {
+      "type": 0,
+      "value": "Dépensez 1 point de transcendance chez Avocato pour remplacer Réalité et Simulations. Récolte rapporte de l’influence, Effondrement de la matière étrange et Compréhension des points de compétence de Réalité. L’Infini et le saut quantique conservent la progression. La transcendance réinitialise les canaux et les ressources. Les déblocages et améliorations restent acquis."
     }
   ],
   "reality.unavailable": [
@@ -17592,24 +18052,6 @@
       "value": "Ajout de l’amélioration quantique répétable Bonus de temps, dès 1 000 éclats quantiques. Son multiplicateur d’IP augmente pendant chaque Infini. Touchez l’amélioration pour comparer le niveau actuel au suivant."
     }
   ],
-  "wiki.patch-notes.version-4-1-12": [
-    {
-      "type": 0,
-      "value": "Version 4.1.12"
-    }
-  ],
-  "wiki.patch-notes.version-4-1-12.reality-point-recovery": [
-    {
-      "type": 0,
-      "value": "Les sauvegardes déjà dans un défi quantique récupèrent une seule fois leurs points de compétence de Réalité suspendus au chargement."
-    }
-  ],
-  "wiki.patch-notes.version-4-1-12.reality-points": [
-    {
-      "type": 0,
-      "value": "Les points de compétence de Réalité restent désormais disponibles dans les défis quantiques, y compris ceux des améliorations achetées pendant un défi."
-    }
-  ],
   "wiki.patch-notes.version-4-1-2": [
     {
       "type": 0,
@@ -18286,6 +18728,72 @@
     {
       "type": 0,
       "value": "Les prochains achats de Bonus de temps coûtent 42 millions, 42 milliards, 42 billions et 42 billiards de fragments quantiques. Les niveaux déjà achetés sont conservés."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5": [
+    {
+      "type": 0,
+      "value": "Version 4.2.5"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.avocato": [
+    {
+      "type": 0,
+      "value": "Les commandes pour nourrir Avocato se trouvent désormais sous la Transcendance et les améliorations de Découverte."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.challenges": [
+    {
+      "type": 0,
+      "value": "L’onglet Défis affiche désormais leur état et leurs récompenses, permet de masquer les défis terminés et utilise plusieurs colonnes sur les écrans larges."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.reality-point-recovery": [
+    {
+      "type": 0,
+      "value": "Les sauvegardes déjà dans un défi quantique récupèrent une seule fois leurs points de compétence de Réalité suspendus au chargement."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-5.reality-points": [
+    {
+      "type": 0,
+      "value": "Les points de compétence de Réalité restent désormais disponibles dans les défis quantiques, y compris ceux des améliorations achetées pendant un défi."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6": [
+    {
+      "type": 0,
+      "value": "Version 4.2.6"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.avocato": [
+    {
+      "type": 0,
+      "value": "Avocato propose trois sections : Transcender, Systèmes et Nourrir. Les améliorations de Découverte et de Réalité se trouvent dans Systèmes."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.focus": [
+    {
+      "type": 0,
+      "value": "Récolte rapporte de l’influence, Effondrement de la matière étrange et Compréhension des points de compétence de Réalité. Les barres en pause gardent leur progression. Réalité parallèle fait avancer deux barres à la fois. Résonance totale fait avancer les trois et double la vitesse de la barre prioritaire."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.speed": [
+    {
+      "type": 0,
+      "value": "Commencez avec 16 points de compétence de Réalité et une vitesse de jeu doublée. La dilatation temporelle peut porter la vitesse du jeu à 4×."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.steam-developer-mode": [
+    {
+      "type": 0,
+      "value": "Le succès « Mode développeur » se débloque désormais à l’achat des options de développement sur Steam. Les joueurs qui les ont déjà achetées obtiennent le succès à la prochaine synchronisation avec Steam."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-6.unlock": [
+    {
+      "type": 0,
+      "value": "Débloquez la Transcendance de la Réalité chez Avocato pour 1 point de Transcendance. Elle remplace les onglets Réalité et Simulations par un panneau Réalité dans Transcendance. Vous pouvez la débloquer avant ou après la Découverte."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

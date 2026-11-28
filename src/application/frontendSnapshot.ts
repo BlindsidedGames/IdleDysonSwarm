@@ -1,3 +1,4 @@
+import { realitySpeedSources } from '../simulation/realityTranscendence'
 import { builtByHandTinkerGoal } from '../simulation/canonicalGoalProgression'
 import { projectInfinityTimeBonus, type InfinityTimeBonusProgress } from '../simulation/infinityTimeBonus'
 import { challengeAllowsTinker, effectiveDivisions, quantumDoubleIpEnabled, isBreakInfinityEnabled, infinityChallenges } from '../simulation/infinityChallenges'
@@ -161,6 +162,7 @@ export const FRONTEND_GAMEPLAY_SNAPSHOT_VERSION = 2 as const
 
 export const FRONTEND_COMMAND_FAMILIES = Object.freeze([
   'discovery',
+  'reality-transcendence',
   'boost',
   'dyson',
   'research',
@@ -466,6 +468,7 @@ export interface FrontendCanonicalProgression {
   readonly skills: DeepReadonly<
     Omit<CanonicalGameStateV1['skills'], 'points' | 'fragments'>
   >
+  readonly realityTranscendence?: DeepReadonly<CanonicalGameStateV1['realityTranscendence']>
   readonly discovery?: DeepReadonly<CanonicalGameStateV1['discovery']>
   readonly research: DeepReadonly<CanonicalGameStateV1['research']>
   readonly reality: DeepReadonly<
@@ -851,6 +854,7 @@ export interface FrontendStoryDerivedFacts {
 }
 
 export interface FrontendGameplayDerivedFacts {
+  readonly realityTranscendence?: ReturnType<typeof realitySpeedSources>
   readonly discovery?: DiscoveryEffects
   readonly dyson: FrontendDysonDerivedFacts
   readonly dysonBotDistribution: {
@@ -1352,13 +1356,13 @@ export function selectGameplayVisibility(
       },
     },
     reality: {
-      routeVisible: realityRouteVisible,
-      routeUnlocked: realityUnlocked,
+      routeVisible: !state.realityTranscendence && realityRouteVisible,
+      routeUnlocked: !state.realityTranscendence && realityUnlocked,
       unlockProgress: realityUnlockProgress,
     },
     simulations: {
-      routeVisible: (realityUnlocked && realityVisited) || simulationsUnlocked,
-      routeUnlocked: simulationsUnlocked,
+      routeVisible: !state.realityTranscendence && ((realityUnlocked && realityVisited) || simulationsUnlocked),
+      routeUnlocked: !state.realityTranscendence && simulationsUnlocked,
       unlockProgress: {
         currentInfluence: simulationsCurrentInfluence,
         requiredInfluence: simulationsRequiredInfluence,
@@ -1557,6 +1561,7 @@ function selectProgression(
       tabPresetAutomation:
         state.skills.tabPresetAutomation,
     }),
+    realityTranscendence: state.realityTranscendence,
     discovery: reuseShallowDomain(previous?.discovery, state.discovery ?? EMPTY_DISCOVERY),
     research: reuseShallowDomain(previous?.research, state.research),
     reality: reuseShallowDomain(previous?.reality, {
@@ -1785,6 +1790,7 @@ function selectDerivedFacts(
                 )
               : 0,
           ),
+    realityTranscendence: state.realityTranscendence ? realitySpeedSources(state) : undefined,
     discovery: state.discovery?.unlocked ? deriveDiscoveryEffects(state, context.evaluationSnapshot) : undefined,
     avocado:
       previous !== undefined && demand !== 'all' && demand !== 'avocato'

@@ -1,3 +1,5 @@
+import { realityInfluenceBoosterBonus } from '../../../simulation/realityTranscendence'
+import { realityTranscendenceMessages as realityMessages } from '../discovery/realityMessages'
 import { infinityTimeBonusMultiplier, INFINITY_TIME_BONUS_MAX_LEVEL } from '../../../simulation/infinityTimeBonus'
 import { TimeBonusDetailsDialog } from './TimeBonusDetailsDialog'
 import { usePressAndHoldRepeat } from '../usePressAndHoldRepeat'
@@ -66,7 +68,7 @@ export interface QuantumSurfaceProps {
   readonly infinityPoints?: bigint
   /** Quantum Entanglement converts only unspent IP. */
   readonly availableInfinityPoints: bigint
-  readonly progression: Pick<FrontendCanonicalProgression, 'quantum' | 'avocado' | 'discovery' | 'secretProgress' | 'challenges'>
+  readonly progression: Pick<FrontendCanonicalProgression, 'quantum' | 'avocado' | 'discovery' | 'realityTranscendence' | 'secretProgress' | 'challenges'>
   readonly previews: FrontendGameplayPreviews['quantum']
   readonly meditationPreview: FrontendGameplayPreviews['avocado']['meditation']
   readonly commandAvailability: QuantumCommandAvailability
@@ -161,7 +163,7 @@ interface QuantumUpgradeSectionProps {
   readonly previews: FrontendGameplayPreviews['quantum']['upgrades']
   readonly infinityRunSeconds: number
   readonly resources: FrontendCanonicalResources['quantum']
-  readonly progression: Pick<FrontendCanonicalProgression, 'quantum' | 'avocado' | 'discovery' | 'challenges'>
+  readonly progression: Pick<FrontendCanonicalProgression, 'quantum' | 'avocado' | 'discovery' | 'realityTranscendence' | 'challenges'>
   readonly routeAvailable: boolean
   readonly dispatchPlayer: QuantumSurfaceProps['dispatchPlayer']
   readonly onOpenAvocato?: () => void
@@ -264,7 +266,7 @@ interface QuantumUpgradeCardProps {
   readonly preview: FrontendGameplayPreviews['quantum']['upgrades'][number]
   readonly infinityRunSeconds: number
   readonly resources: FrontendCanonicalResources['quantum']
-  readonly progression: Pick<FrontendCanonicalProgression, 'quantum' | 'avocado' | 'discovery' | 'challenges'>
+  readonly progression: Pick<FrontendCanonicalProgression, 'quantum' | 'avocado' | 'discovery' | 'realityTranscendence' | 'challenges'>
   readonly routeAvailable: boolean
   readonly dispatchPlayer: QuantumSurfaceProps['dispatchPlayer']
   readonly onOpenAvocato?: () => void
@@ -334,7 +336,7 @@ function QuantumUpgradeCard({ locale, preview, resources, infinityRunSeconds, pr
       data-quantum-upgrade-id={preview.upgradeId}
     >
       {preview.upgradeId === 'TimeBonus' ? <button type="button" className="quantum-time-bonus__details" aria-haspopup="dialog" onClick={() => setDetailsOpen(true)}>
-        <span className="quantum-time-bonus__title">{name} <span aria-hidden="true">ⓘ</span></span>
+        <span className="quantum-time-bonus__title">{name} <span aria-hidden="true">â“˜</span></span>
         <span className="quantum-upgrade-card__level">{intl.formatMessage(messages.level, { value: level })}</span>
         <span>{intl.formatMessage(completed ? upgradeMessages.TimeBonusMaximumDescription : upgradeMessages.TimeBonusDescription, {
           current: formatGameNumber(locale, infinityTimeBonusMultiplier(resources.timeBonusLevel, infinityRunSeconds)),
@@ -344,7 +346,9 @@ function QuantumUpgradeCard({ locale, preview, resources, infinityRunSeconds, pr
         <h4>{name}</h4>
         {inactive && <p>{intl.formatMessage(messages.inactiveChallenge)}</p>}
         {level !== null && <p className="quantum-upgrade-card__level">{intl.formatMessage(messages.level, { value: level })}</p>}
-        <p>{intl.formatMessage(progression.discovery?.unlocked && preview.upgradeId === 'ScienceBonus' ? discoveryMessages.boosterEffect : progression.discovery?.unlocked && preview.upgradeId === 'Automation' ? discoveryMessages.automationEffect : progression.discovery?.unlocked && preview.upgradeId === 'Power' ? discoveryMessages.powerSkillsEffect : upgradeMessage(preview.upgradeId, 'Description'))}</p>
+        <p>{progression.realityTranscendence && preview.upgradeId === 'InfluenceSpeed'
+          ? intl.formatMessage(realityMessages.quantumEffect, { value: formatGameNumber(locale, realityInfluenceBoosterBonus(resources.influenceSpeedBonus) * 100) })
+          : intl.formatMessage(progression.discovery?.unlocked && preview.upgradeId === 'ScienceBonus' ? discoveryMessages.boosterEffect : progression.discovery?.unlocked && preview.upgradeId === 'Automation' ? discoveryMessages.automationEffect : progression.discovery?.unlocked && preview.upgradeId === 'Power' ? discoveryMessages.powerSkillsEffect : upgradeMessage(preview.upgradeId, 'Description'))}</p>
       </div>}
       {detailsOpen && <TimeBonusDetailsDialog locale={locale} level={resources.timeBonusLevel} seconds={infinityRunSeconds} onClose={() => setDetailsOpen(false)} />}
       {isAvocato && completed && onOpenAvocato ? (
@@ -641,7 +645,7 @@ function upgradeMessage(id: QuantumUpgradeId, suffix: 'Title' | 'Description'): 
   return upgradeMessages[`${id}${suffix}` as keyof typeof upgradeMessages]
 }
 
-function upgradeLevel(locale: EnabledLocale, id: QuantumUpgradeId, resources: FrontendCanonicalResources['quantum'], progression: Pick<FrontendCanonicalProgression, 'quantum' | 'avocado' | 'discovery' | 'challenges'>): string | null {
+function upgradeLevel(locale: EnabledLocale, id: QuantumUpgradeId, resources: FrontendCanonicalResources['quantum'], progression: Pick<FrontendCanonicalProgression, 'quantum' | 'avocado' | 'discovery' | 'realityTranscendence' | 'challenges'>): string | null {
   let value: bigint | null = null
   if (id === 'Secrets') value = resources.permanentSecrets / QUANTUM_CONSTANTS.secretsPerPurchase
   else if (id === 'Division') value = progression.quantum.divisionsPurchased
