@@ -33,7 +33,7 @@ export interface ProductionCanonicalApplicationFactoryOptions {
   readonly createFirstRunSave: FirstRunSaveFactory
   readonly achievements?: AchievementPublication
   readonly cloud?: PortableCloud
-  readonly readDeveloperOptions?: () => boolean
+  readonly readDeveloperOptions?: (purchasedInGame: boolean) => boolean
   /**
    * Reads the current host-owned entitlement snapshot when a writable
    * application graph or replacement save session is constructed. The UI never
@@ -96,7 +96,7 @@ export function createProductionCanonicalApplicationFactory(
       subscribeAchievementPublication(
         application,
         options.achievements,
-        () => options.readDeveloperOptions?.() === true,
+        options.readDeveloperOptions ?? (() => false),
       )
     }
     if (cloudResolver !== undefined) {
@@ -112,14 +112,17 @@ export { createProductionEventContext } from '../simulation/productionEventConte
 function subscribeAchievementPublication(
   application: CanonicalGameApplicationFacade,
   publication: AchievementPublication,
-  readDeveloperOptions: () => boolean,
+  readDeveloperOptions: (purchasedInGame: boolean) => boolean,
 ): void {
   application.subscribe((snapshot) => {
     if (snapshot.phase !== 'ready') return
     try {
       const facts = mergeAchievementFacts(
         snapshot.state.achievementEvidence,
-        evaluateAchievements(snapshot.state.gameState, readDeveloperOptions()),
+        evaluateAchievements(
+          snapshot.state.gameState,
+          readDeveloperOptions(snapshot.state.debugEntitlementPurchased === true),
+        ),
       )
       void publication.submit(facts).catch(() => undefined)
     } catch {

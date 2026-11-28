@@ -108,7 +108,10 @@ export function createProductionNativeComposition(
       createFirstRunSave,
       achievements: environment.achievements,
       cloud: environment.cloud,
-      readDeveloperOptions: () => entitlementBridge.currentOwnership().developerOptions,
+      // The Steam host verifies paid ownership separately against Steam Inventory.
+      readDeveloperOptions: (purchasedInGame) => environment.target === 'electron'
+        ? purchasedInGame
+        : entitlementBridge.currentOwnership().developerOptions,
       readHostEntitlements: () =>
         entitlementBridge.currentDysonEntitlements(),
     })

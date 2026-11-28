@@ -81,9 +81,7 @@ export class SteamPublication {
     this.validate(facts)
     if (!this.native) return Promise.resolve()
     this.identity()
-    for (const id of facts.unlocked) {
-      if (id !== developerOptionsAchievement) this.pending.add(id)
-    }
+    for (const id of facts.unlocked) this.pending.add(id)
     for (const [id,value] of Object.entries(facts.statistics)) this.statistics[id] = id === 'stat.skill_points_assigned' ? value : Math.max(value,this.statistics[id] ?? 0)
     this.presence = facts.progression ? formatPresence(facts.progression) : facts.presence
     if (!this.scheduled) {
@@ -100,9 +98,8 @@ export class SteamPublication {
       const developer = Object.hasOwn(this.map, developerOptionsAchievement) &&
         await this.readDeveloperOptions().catch(() => false)
       if (this.native.identity() !== account) { this.identity(); return }
-      // Ownership can arrive after the renderer's initial snapshot.
+      // Earned unlocks come from the save; paid ownership can arrive later.
       if (developer) this.pending.add(developerOptionsAchievement)
-      else this.pending.delete(developerOptionsAchievement)
       for (const id of this.pending) {
         try {
           if (this.native.achievement(this.map[id])) this.pending.delete(id)
