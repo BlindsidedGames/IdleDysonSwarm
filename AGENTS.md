@@ -74,6 +74,11 @@
 
 - Before changing the game catalog, banner workflow, or offline promotion cache, read [docs/website-managed-promotions.md](docs/website-managed-promotions.md). The website owns catalog content; IDS ships a verified fallback.
 
+## Gameplay analytics
+
+- Anonymous gameplay balance stats (90-day rolling) are collected in Cloudflare Workers Analytics Engine (`ids_gameplay_events`) and queried with `npm run analytics:report` (requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the local environment).
+- See [docs/gameplay-analytics.md](docs/gameplay-analytics.md) for the event schema, report flags, and privacy boundaries.
+
 ## Local Apple sign-in
 
 - Before App Store Connect browser sign-in on this PC, read `AGENTS.local.md`

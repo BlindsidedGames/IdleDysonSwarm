@@ -1,7 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-const DEFAULT_ACCOUNT_ID = '3fadffd417a3ad3798cb08834eff147f'
 const DATASET = 'ids_gameplay_events'
 const OUTPUT_HTML = resolve('output/ids-analytics-dashboard.html')
 
@@ -66,9 +65,9 @@ async function queryCloudflareSql(accountId: string, token: string, sql: string)
 
 async function loadLiveReport(options: CliOptions): Promise<ReportData> {
   const token = process.env.CLOUDFLARE_API_TOKEN
-  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID || DEFAULT_ACCOUNT_ID
-  if (!token) {
-    throw new Error('CLOUDFLARE_API_TOKEN is required for live queries (or pass --demo to preview the dashboard).')
+  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID
+  if (!token || !accountId) {
+    throw new Error('CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are required for live queries (or pass --demo to preview the dashboard).')
   }
 
   const tables = await queryCloudflareSql(accountId, token, 'SHOW TABLES')
@@ -119,10 +118,10 @@ async function loadLiveReport(options: CliOptions): Promise<ReportData> {
     `),
     queryCloudflareSql(accountId, token, `
       SELECT blob5 AS system,
-        COUNT(DISTINCT IF(blob6 = 'unlock' AND double2 = 1, blob4, NULL)) AS first_picks,
-        COUNT(DISTINCT IF(blob6 = 'unlock', blob4, NULL)) AS total_unlocks
+        SUM(IF(double2 = 1, 1, 0)) AS first_picks,
+        COUNT(DISTINCT blob4) AS total_unlocks
       FROM ${DATASET}
-      WHERE ${where} AND blob1 = 'transcendence_purchase'
+      WHERE ${where} AND blob1 = 'transcendence_purchase' AND blob6 = 'unlock'
       GROUP BY system
     `),
     queryCloudflareSql(accountId, token, `
@@ -139,7 +138,7 @@ async function loadLiveReport(options: CliOptions): Promise<ReportData> {
         SUM(IF(blob6 = 'start', 1, 0)) AS starts,
         SUM(IF(blob6 = 'complete', 1, 0)) AS completes,
         SUM(IF(blob6 = 'abandon', 1, 0)) AS abandons,
-        quantileExactWeighted(0.5)(IF(blob6 = 'complete', double1, 0), IF(blob6 = 'complete', 1, 0)) AS median_s
+        quantileExactWeighted(0.5)(double1, IF(blob6 = 'complete', 1, 0)) AS median_s
       FROM ${DATASET}
       WHERE ${where} AND blob1 = 'challenge_event'
       GROUP BY id
@@ -404,13 +403,14 @@ function renderHtml(data: ReportData): string {
     ${data.challenges.length > 0 ? `<table>
       <thead><tr><th>Challenge</th><th class="num">Starts</th><th class="num">Completed</th><th class="num">Complete %</th><th class="num">Abandon %</th><th class="num">Median Clear</th></tr></thead>
       <tbody>${data.challenges.map((c) => {
-        const denom = Math.max(1, c.starts)
+        const clearPct = c.starts > 0 && c.completes <= c.starts ? `${Math.round((c.completes / c.starts) * 100)}%` : '—'
+        const abandonPct = c.starts > 0 ? `${Math.round((c.abandons / c.starts) * 100)}%` : '—'
         return `<tr>
           <td>${escapeHtml(c.id)}</td>
           <td class="num">${c.starts.toLocaleString()}</td>
           <td class="num">${c.completes.toLocaleString()}</td>
-          <td class="num">${Math.round((c.completes / denom) * 100)}%</td>
-          <td class="num">${Math.round((c.abandons / denom) * 100)}%</td>
+          <td class="num">${clearPct}</td>
+          <td class="num">${abandonPct}</td>
           <td class="num">${formatDuration(c.medianSeconds)}</td>
         </tr>`
       }).join('')}</tbody>
@@ -436,8 +436,7 @@ function printMarkdownSummary(data: ReportData): void {
     }
     console.log('\n## Challenges')
     for (const row of data.challenges) {
-      const denom = Math.max(1, row.starts)
-      console.log(`- ${row.id}: ${row.starts} starts | ${Math.round((row.completes / denom) * 100)}% clear | ${Math.round((row.abandons / denom) * 100)}% abandon | median ${formatDuration(row.medianSeconds)}`)
+      console.log(`- ${row.id}: ${row.completes} completes | ${row.starts} starts | ${row.abandons} abandons | median ${formatDuration(row.medianSeconds)}`)
     }
     console.log('\n## Top Fractured Skills')
     for (const row of data.fracturedSkills.slice(0, 8)) {
