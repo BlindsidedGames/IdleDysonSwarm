@@ -73,3 +73,9 @@
 ## App promotions
 
 - Before changing the game catalog, banner workflow, or offline promotion cache, read [docs/website-managed-promotions.md](docs/website-managed-promotions.md). The website owns catalog content; IDS ships a verified fallback.
+
+## Local Apple sign-in
+
+- Before App Store Connect browser sign-in on this PC, read `AGENTS.local.md`
+  if present. It points to the shared Windows credential helper; never put
+  credential values in this repository or tool output.
