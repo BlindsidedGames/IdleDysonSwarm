@@ -8755,6 +8755,24 @@
       "value": "Les succès sont indisponibles. Vérifiez votre compte de jeu et votre connexion, puis réessayez."
     }
   ],
+  "settings.analytics.description": [
+    {
+      "type": 0,
+      "value": "Partagez des données anonymes sur les étapes et les défis pour aider à équilibrer le jeu. Aucune donnée personnelle n’est collectée."
+    }
+  ],
+  "settings.analytics.title": [
+    {
+      "type": 0,
+      "value": "Statistiques de jeu"
+    }
+  ],
+  "settings.analytics.toggle": [
+    {
+      "type": 0,
+      "value": "Partager des statistiques de jeu anonymes"
+    }
+  ],
   "settings.audio.description": [
     {
       "type": 0,
@@ -18794,6 +18812,18 @@
     {
       "type": 0,
       "value": "Débloquez la Transcendance de la Réalité chez Avocato pour 1 point de Transcendance. Elle remplace les onglets Réalité et Simulations par un panneau Réalité dans Transcendance. Vous pouvez la débloquer avant ou après la Découverte."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7": [
+    {
+      "type": 0,
+      "value": "Version 4.2.7"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7.performance": [
+    {
+      "type": 0,
+      "value": "Améliorations de performance."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

@@ -8755,6 +8755,24 @@
       "value": "成就暂时不可用。请检查你的游戏账号和网络连接，然后重试。"
     }
   ],
+  "settings.analytics.description": [
+    {
+      "type": 0,
+      "value": "分享匿名的里程碑与挑战数据以帮助平衡游戏。不会收集任何个人数据。"
+    }
+  ],
+  "settings.analytics.title": [
+    {
+      "type": 0,
+      "value": "游戏统计"
+    }
+  ],
+  "settings.analytics.toggle": [
+    {
+      "type": 0,
+      "value": "分享匿名游戏统计"
+    }
+  ],
   "settings.audio.description": [
     {
       "type": 0,
@@ -18794,6 +18812,18 @@
     {
       "type": 0,
       "value": "在 Avocato 处花费 1 点超越点数解锁现实超越。它会将现实和模拟标签页替换为超越页面中的现实面板。你可以在解锁探索之前或之后解锁它。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7": [
+    {
+      "type": 0,
+      "value": "版本 4.2.7"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7.performance": [
+    {
+      "type": 0,
+      "value": "性能优化。"
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

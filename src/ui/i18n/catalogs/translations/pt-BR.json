@@ -2303,6 +2303,8 @@
   "wiki.patch-notes.version-4-1-11.save-tools": "Adicionamos datas e horários opcionais aos nomes de arquivos exportados. Melhoramos o salvamento nativo e copiar/colar predefinições.",
   "wiki.patch-notes.version-4-1-11.stellar-benefits": "Habilidades Stellar mantêm seus bônus de produção ao serem fraturadas e perdem suas desvantagens. Atualizamos descrições, requisitos de ativação e custos de Bots.",
   "wiki.patch-notes.version-4-1-11.time-bonus": "Adicionada a melhoria quântica repetível Bônus de tempo, a partir de 1.000 fragmentos quânticos. Seu multiplicador de IP cresce durante cada Infinito. Toque na melhoria para comparar o nível atual com o próximo.",
+  "wiki.patch-notes.version-4-2-7": "Versão 4.2.7",
+  "wiki.patch-notes.version-4-2-7.performance": "Melhorias de desempenho.",
   "wiki.patch-notes.version-4-2-6": "Versão 4.2.6",
   "wiki.patch-notes.version-4-2-6.unlock": "Desbloqueie a Transcendência da Realidade com Avocato por 1 ponto de Transcendência. Ela substitui as abas Realidade e Simulações por um painel de Realidade em Transcendência. Você pode desbloqueá-la antes ou depois de Descoberta.",
   "wiki.patch-notes.version-4-2-6.focus": "Colheita rende influência, Colapso rende matéria estranha e Compreensão rende pontos de habilidade da Realidade. As barras pausadas mantêm o progresso. Realidade Paralela ativa duas barras por vez. Ressonância Total ativa as três e dobra a velocidade da barra prioritária.",
@@ -2502,5 +2504,8 @@
   "wiki.topic-navigation": "Tópicos da Wiki",
   "wiki.topics": "Tópicos",
   "wiki.transcendence.overview": "Com <value>4e242 Bots</value>, Transcenda em Avocato para reiniciar as camadas anteriores e ganhar <value>um ponto de Transcendência</value>. Gaste um ponto em <value>Desbloquear Descoberta</value> para substituir Ciência e Pesquisa permanentemente. A Ciência e os níveis de pesquisa existentes não são transferidos.",
-  "wiki.transcendence.overview-title": "Além do enxame"
+  "wiki.transcendence.overview-title": "Além do enxame",
+  "settings.analytics.title": "Estatísticas de jogo",
+  "settings.analytics.description": "Compartilhe dados anônimos de marcos e desafios para ajudar a equilibrar o jogo. Nenhum dado pessoal é coletado.",
+  "settings.analytics.toggle": "Compartilhar estatísticas anônimas de jogo"
 }

@@ -17243,6 +17243,48 @@
       "value": "‬"
     }
   ],
+  "settings.analytics.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sɥɐɹǝ ɐuouʎɯons ɯıʅǝsʇouǝ ɐup ɔɥɐʅʅǝuƃǝ sʇɐʇs ʇo ɥǝʅd qɐʅɐuɔǝ ʇɥǝ ƃɐɯǝ. No dǝɹsouɐʅ pɐʇɐ ıs ɔoʅʅǝɔʇǝp."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "settings.analytics.title": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⅁ɐɯǝdʅɐʎ sʇɐʇs"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "settings.analytics.toggle": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sɥɐɹǝ ɐuouʎɯons ƃɐɯǝdʅɐʎ sʇɐʇs"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
   "settings.audio.description": [
     {
       "type": 0,
@@ -38214,6 +38256,34 @@
     {
       "type": 0,
       "value": "∩uʅoɔʞ ᴚǝɐʅıʇʎ ⊥ɹɐusɔǝupǝuɔǝ ɐʇ ∀ʌoɔɐʇo ɟoɹ 1 ⊥ɹɐusɔǝupǝuɔǝ Ԁoıuʇ. Iʇ ɹǝdʅɐɔǝs ʇɥǝ ᴚǝɐʅıʇʎ ɐup Sıɯnʅɐʇıous ʇɐqs ʍıʇɥ ɐ ᴚǝɐʅıʇʎ dɐuǝʅ ıu ⊥ɹɐusɔǝupǝuɔǝ. ⅄on ɔɐu nuʅoɔʞ ıʇ qǝɟoɹǝ oɹ ɐɟʇǝɹ ᗡısɔoʌǝɹʎ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ʌǝɹsıou 4.2.7"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7.performance": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԁǝɹɟoɹɯɐuɔǝ ıɯdɹoʌǝɯǝuʇs."
     },
     {
       "type": 0,

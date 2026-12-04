@@ -42,9 +42,10 @@
 .settings-surface__panel--navigation { order: 6; }
 .settings-surface__panel--save { order: 7; }
 .settings-surface__panel--visualization { order: 8; }
+.settings-surface__panel--analytics { order: 9; }
 .settings-surface__development-trigger,
-.settings-surface__panel--development { order: 9; }
-.settings-surface__status { order: 10; }
+.settings-surface__panel--development { order: 10; }
+.settings-surface__status { order: 11; }
 
 .settings-surface__panel--audio {
   align-items: start;
@@ -352,6 +353,7 @@
   .settings-surface__panel--navigation,
   .settings-surface__panel--save,
   .settings-surface__panel--visualization,
+  .settings-surface__panel--analytics,
   .settings-surface__panel--more,
   .settings-surface__panel--development,
   .settings-surface__development-trigger,
@@ -382,7 +384,8 @@
   }
 }
 
-.settings-surface__panel--visualization {
+.settings-surface__panel--visualization,
+.settings-surface__panel--analytics {
   grid-template-columns: minmax(0, 1fr) auto;
 }
 
@@ -879,7 +882,8 @@
     gap: 0.15rem;
   }
 
-  .settings-surface__panel--visualization {
+  .settings-surface__panel--visualization,
+  .settings-surface__panel--analytics {
     grid-template-columns: 1fr;
   }
 

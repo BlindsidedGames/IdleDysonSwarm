@@ -8755,6 +8755,24 @@
       "value": "Erfolge sind nicht verfügbar. Prüfe dein Spielkonto und deine Verbindung und versuche es erneut."
     }
   ],
+  "settings.analytics.description": [
+    {
+      "type": 0,
+      "value": "Teile anonyme Meilenstein- und Herausforderungsdaten, um das Balancing zu verbessern. Es werden keine persönlichen Daten erfasst."
+    }
+  ],
+  "settings.analytics.title": [
+    {
+      "type": 0,
+      "value": "Spielstatistiken"
+    }
+  ],
+  "settings.analytics.toggle": [
+    {
+      "type": 0,
+      "value": "Anonyme Spielstatistiken teilen"
+    }
+  ],
   "settings.audio.description": [
     {
       "type": 0,
@@ -18794,6 +18812,18 @@
     {
       "type": 0,
       "value": "Schalte Realitätstranszendenz bei Avocato für 1 Transzendenzpunkt frei. Sie ersetzt die Reiter Realität und Simulationen durch einen Realitätsbereich unter Transzendenz. Du kannst sie vor oder nach Entdeckung freischalten."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7": [
+    {
+      "type": 0,
+      "value": "Version 4.2.7"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7.performance": [
+    {
+      "type": 0,
+      "value": "Leistungsverbesserungen."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

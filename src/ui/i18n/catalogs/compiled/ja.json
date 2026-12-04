@@ -8755,6 +8755,24 @@
       "value": "実績を表示できません。ゲームアカウントと接続を確認して、もう一度お試しください。"
     }
   ],
+  "settings.analytics.description": [
+    {
+      "type": 0,
+      "value": "バランス調整のため、匿名のマイルストーンやチャレンジ統計を共有します。個人データは収集されません。"
+    }
+  ],
+  "settings.analytics.title": [
+    {
+      "type": 0,
+      "value": "プレイ統計"
+    }
+  ],
+  "settings.analytics.toggle": [
+    {
+      "type": 0,
+      "value": "匿名のプレイ統計を共有する"
+    }
+  ],
   "settings.audio.description": [
     {
       "type": 0,
@@ -18794,6 +18812,18 @@
     {
       "type": 0,
       "value": "アボカトで超越ポイントを1使うと、現実の超越を解放できます。現実とシミュレーションのタブは、超越タブ内の現実パネルに置き換わります。発見より先でも後でも解放できます。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7": [
+    {
+      "type": 0,
+      "value": "バージョン 4.2.7"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7.performance": [
+    {
+      "type": 0,
+      "value": "パフォーマンスを改善しました。"
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

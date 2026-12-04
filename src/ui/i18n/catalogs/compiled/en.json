@@ -8755,6 +8755,24 @@
       "value": "Achievements are unavailable. Check your game account and connection, then try again."
     }
   ],
+  "settings.analytics.description": [
+    {
+      "type": 0,
+      "value": "Share anonymous milestone and challenge stats to help balance the game. No personal data is collected."
+    }
+  ],
+  "settings.analytics.title": [
+    {
+      "type": 0,
+      "value": "Gameplay stats"
+    }
+  ],
+  "settings.analytics.toggle": [
+    {
+      "type": 0,
+      "value": "Share anonymous gameplay stats"
+    }
+  ],
   "settings.audio.description": [
     {
       "type": 0,
@@ -18794,6 +18812,18 @@
     {
       "type": 0,
       "value": "Unlock Reality Transcendence at Avocato for 1 Transcendence Point. It replaces the Reality and Simulations tabs with a Reality panel in Transcendence. You can unlock it before or after Discovery."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7": [
+    {
+      "type": 0,
+      "value": "Version 4.2.7"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7.performance": [
+    {
+      "type": 0,
+      "value": "Performance improvements."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

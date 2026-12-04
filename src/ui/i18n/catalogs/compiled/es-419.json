@@ -8755,6 +8755,24 @@
       "value": "Los logros no están disponibles. Revisa tu cuenta de juego y tu conexión e inténtalo de nuevo."
     }
   ],
+  "settings.analytics.description": [
+    {
+      "type": 0,
+      "value": "Comparte datos anónimos de hitos y desafíos para ayudar a equilibrar el juego. No se recopilan datos personales."
+    }
+  ],
+  "settings.analytics.title": [
+    {
+      "type": 0,
+      "value": "Estadísticas de juego"
+    }
+  ],
+  "settings.analytics.toggle": [
+    {
+      "type": 0,
+      "value": "Compartir estadísticas anónimas de juego"
+    }
+  ],
   "settings.audio.description": [
     {
       "type": 0,
@@ -18794,6 +18812,18 @@
     {
       "type": 0,
       "value": "Desbloquea la Trascendencia de la Realidad con Avocato por 1 punto de Trascendencia. Reemplaza las pestañas Realidad y Simulaciones por un panel de Realidad en Trascendencia. Puedes desbloquearla antes o después de Descubrimiento."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7": [
+    {
+      "type": 0,
+      "value": "Versión 4.2.7"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7.performance": [
+    {
+      "type": 0,
+      "value": "Mejoras de rendimiento."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

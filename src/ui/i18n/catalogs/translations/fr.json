@@ -2303,6 +2303,8 @@
   "wiki.patch-notes.version-4-1-11.save-tools": "Ajout d’horodatages facultatifs aux noms des sauvegardes exportées. Enregistrement natif et copier/coller des préréglages améliorés.",
   "wiki.patch-notes.version-4-1-11.stellar-benefits": "Les compétences Stellar conservent leurs bonus de production après fracturation et perdent leurs inconvénients. Descriptions, conditions d’activation et coûts en Bots mis à jour.",
   "wiki.patch-notes.version-4-1-11.time-bonus": "Ajout de l’amélioration quantique répétable Bonus de temps, dès 1 000 éclats quantiques. Son multiplicateur d’IP augmente pendant chaque Infini. Touchez l’amélioration pour comparer le niveau actuel au suivant.",
+  "wiki.patch-notes.version-4-2-7": "Version 4.2.7",
+  "wiki.patch-notes.version-4-2-7.performance": "Améliorations de performance.",
   "wiki.patch-notes.version-4-2-6": "Version 4.2.6",
   "wiki.patch-notes.version-4-2-6.unlock": "Débloquez la Transcendance de la Réalité chez Avocato pour 1 point de Transcendance. Elle remplace les onglets Réalité et Simulations par un panneau Réalité dans Transcendance. Vous pouvez la débloquer avant ou après la Découverte.",
   "wiki.patch-notes.version-4-2-6.focus": "Récolte rapporte de l’influence, Effondrement de la matière étrange et Compréhension des points de compétence de Réalité. Les barres en pause gardent leur progression. Réalité parallèle fait avancer deux barres à la fois. Résonance totale fait avancer les trois et double la vitesse de la barre prioritaire.",
@@ -2502,5 +2504,8 @@
   "wiki.topic-navigation": "Sujets du wiki",
   "wiki.topics": "Sujets",
   "wiki.transcendence.overview": "À <value>4e242 Bots</value>, Transcendez chez Avocato pour réinitialiser les couches précédentes et gagner <value>un point de Transcendance</value>. Dépensez un point pour <value>Débloquer Découverte</value> afin de remplacer définitivement Science et Recherche. La Science et les niveaux de recherche existants ne sont pas transférés.",
-  "wiki.transcendence.overview-title": "Au-delà de l’essaim"
+  "wiki.transcendence.overview-title": "Au-delà de l’essaim",
+  "settings.analytics.title": "Statistiques de jeu",
+  "settings.analytics.description": "Partagez des données anonymes sur les étapes et les défis pour aider à équilibrer le jeu. Aucune donnée personnelle n’est collectée.",
+  "settings.analytics.toggle": "Partager des statistiques de jeu anonymes"
 }

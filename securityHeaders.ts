@@ -7,7 +7,7 @@ export const HTML_CONTENT_SECURITY_POLICY = [
   "style-src 'self'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self' https://www.blindsidedgames.com/promotions/",
+  "connect-src 'self' https://www.blindsidedgames.com/promotions/ https://www.blindsidedgames.com/api/ids/analytics",
   "worker-src 'self'",
   "manifest-src 'self'",
   "media-src 'self'",

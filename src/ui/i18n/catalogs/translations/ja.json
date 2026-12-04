@@ -2303,6 +2303,8 @@
   "wiki.patch-notes.version-4-1-11.save-tools": "エクスポートしたセーブのファイル名に日時を付けるオプションを追加しました。アプリでのファイル保存とプリセットのコピー・貼り付けを改善しました。",
   "wiki.patch-notes.version-4-1-11.stellar-benefits": "Stellarスキルはフラクチャー後も生産ボーナスを維持し、デメリットがなくなります。説明、発動条件、Botコストを更新しました。",
   "wiki.patch-notes.version-4-1-11.time-bonus": "繰り返し購入できる量子アップグレード「時間ボーナス」を追加しました。初期価格は1,000量子シャードです。IP倍率は各無限の経過に応じて上昇します。タップすると現在と次のレベルを比較できます。",
+  "wiki.patch-notes.version-4-2-7": "バージョン 4.2.7",
+  "wiki.patch-notes.version-4-2-7.performance": "パフォーマンスを改善しました。",
   "wiki.patch-notes.version-4-2-6": "バージョン 4.2.6",
   "wiki.patch-notes.version-4-2-6.unlock": "アボカトで超越ポイントを1使うと、現実の超越を解放できます。現実とシミュレーションのタブは、超越タブ内の現実パネルに置き換わります。発見より先でも後でも解放できます。",
   "wiki.patch-notes.version-4-2-6.focus": "収穫で影響力、崩壊でストレンジマター、理解で現実のスキルポイントを獲得できます。一時停止したバーの進行度は保持されます。並行現実では2本のバーが同時に進みます。完全共鳴では3本すべてが進み、優先バーは2倍速になります。",
@@ -2502,5 +2504,8 @@
   "wiki.topic-navigation": "Wikiのトピック",
   "wiki.topics": "トピック",
   "wiki.transcendence.overview": "ボット数が<value>4e242ボット</value>に到達したらアボカトで超越し、以前のレイヤーをリセットして<value>超越ポイントを1</value>獲得できます。1ポイントで<value>発見を解放</value>すると、科学と研究が恒久的に置き換わります。既存の科学や研究レベルは引き継がれません。",
-  "wiki.transcendence.overview-title": "スウォームのその先へ"
+  "wiki.transcendence.overview-title": "スウォームのその先へ",
+  "settings.analytics.title": "プレイ統計",
+  "settings.analytics.description": "バランス調整のため、匿名のマイルストーンやチャレンジ統計を共有します。個人データは収集されません。",
+  "settings.analytics.toggle": "匿名のプレイ統計を共有する"
 }

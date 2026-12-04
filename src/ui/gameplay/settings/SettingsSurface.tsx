@@ -56,6 +56,7 @@ import { DiscordIcon } from '../../components/DiscordIcon'
 import { useDesktopInterfaceScale, MINIMUM_INTERFACE_SCALE, MAXIMUM_INTERFACE_SCALE } from '../../desktopPresentation'
 import { readBooleanPresentationPreference, writeBooleanPresentationPreference } from '../../presentationPreferences'
 import { SAVE_EXPORT_TIMESTAMP_KEY, canExportSaveFile } from '../../../platform/saveFileExport'
+import { readAnalyticsEnabled, writeAnalyticsEnabled } from '../../../telemetry/analytics'
 
 export interface SettingsSurfaceProps {
   readonly achievementProvider?: 'play-games' | 'game-center'
@@ -199,6 +200,7 @@ export function SettingsSurface({
     useState<ExportStatus>('idle')
   const { enabled: desktopPresentation, scale: interfaceScale, setScale: setInterfaceScale } = useDesktopInterfaceScale()
   const [timestampExports, setTimestampExports] = useState(() => readBooleanPresentationPreference(SAVE_EXPORT_TIMESTAMP_KEY))
+  const [analyticsEnabled, setAnalyticsEnabled] = useState(() => readAnalyticsEnabled())
   const [importText, setImportText] = useState('')
   const [importPreview, setImportPreview] =
     useState<UiRuntimeImportPreview | null>(null)
@@ -942,6 +944,25 @@ export function SettingsSurface({
                 }
               />
               <span>{intl.formatMessage(messages.visualizationToggle)}</span>
+            </label>
+          </section>
+        ) : null}
+        {!developmentOnly ? (
+          <section className="settings-surface__panel settings-surface__panel--analytics">
+            <div className="settings-surface__copy">
+              <h2>{intl.formatMessage(messages.analyticsTitle)}</h2>
+              <p>{intl.formatMessage(messages.analyticsDescription)}</p>
+            </div>
+            <label className="settings-surface__toggle">
+              <input
+                type="checkbox"
+                checked={analyticsEnabled}
+                onChange={(event) => {
+                  setAnalyticsEnabled(event.currentTarget.checked)
+                  writeAnalyticsEnabled(event.currentTarget.checked)
+                }}
+              />
+              <span>{intl.formatMessage(messages.analyticsToggle)}</span>
             </label>
           </section>
         ) : null}

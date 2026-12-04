@@ -113,6 +113,8 @@ export const wikiMessages = defineMessages({
   quantumAdvice: { id: 'wiki.quantum.advice', defaultMessage: '<value>Quantum</value> upgrades open new systems and permanent efficiencies. Review each prerequisite and preview before committing to a reset.', description: 'Web-appropriate Quantum Leap planning guidance based on Unity Wiki intent.' },
 
   patchNotesMostRecent: { id: 'wiki.patch-notes.most-recent', defaultMessage: 'Most Recent', description: 'Heading for the latest Wiki patch notes.' },
+  patchNotesVersion427: { id: 'wiki.patch-notes.version-4-2-7', defaultMessage: 'Version 4.2.7', description: 'Version 4.2.7 release notes.' },
+  patchNotesVersion427Performance: { id: 'wiki.patch-notes.version-4-2-7.performance', defaultMessage: 'Performance improvements.', description: 'Version 4.2.7 release notes.' },
   patchNotesVersion426: { id: 'wiki.patch-notes.version-4-2-6', defaultMessage: 'Version 4.2.6', description: 'Version 4.2.6 release notes.' },
   patchNotesVersion426Reality: { id: 'wiki.patch-notes.version-4-2-6.unlock', defaultMessage: 'Unlock Reality Transcendence at Avocato for 1 Transcendence Point. It replaces the Reality and Simulations tabs with a Reality panel in Transcendence. You can unlock it before or after Discovery.', description: 'Version 4.2.6 release notes.' },
   patchNotesVersion426Speed: { id: 'wiki.patch-notes.version-4-2-6.speed', defaultMessage: 'Start with 16 Reality Skill Points and 2× game speed. Time Dilation can raise game speed to 4×.', description: 'Version 4.2.6 release notes.' },

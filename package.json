@@ -78,7 +78,8 @@
     "native:steam:package:macos": "VITE_IDS_DESKTOP_DISTRIBUTION=steam npm run build:native && electron-builder --config hosts/electron/electron-builder.yml --mac --config.extraMetadata.idsDesktopDistribution=steam",
     "promotions:sync": "tsx scripts/sync-promotion-catalog.ts",
     "promotions:check": "tsx scripts/check-promotion-catalog.ts",
-    "verify:promotions:browser": "tsx scripts/verify-promotion-cache.ts"
+    "verify:promotions:browser": "tsx scripts/verify-promotion-cache.ts",
+    "analytics:report": "tsx scripts/ids-analytics-report.ts"
   },
   "dependencies": {
     "@capacitor/android": "8.5.1",

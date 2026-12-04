@@ -3977,6 +3977,18 @@
     "defaultMessage": "Achievements are unavailable. Check your game account and connection, then try again.",
     "description": "Native achievements could not open or sign-in was cancelled."
   },
+  "settings.analytics.description": {
+    "defaultMessage": "Share anonymous milestone and challenge stats to help balance the game. No personal data is collected.",
+    "description": "Explains anonymous gameplay stats sharing."
+  },
+  "settings.analytics.title": {
+    "defaultMessage": "Gameplay stats",
+    "description": "Heading for the optional anonymous gameplay stats preference."
+  },
+  "settings.analytics.toggle": {
+    "defaultMessage": "Share anonymous gameplay stats",
+    "description": "Checkbox enabling optional anonymous gameplay stats."
+  },
   "settings.audio.description": {
     "defaultMessage": "Adjust music and sound effects.",
     "description": "Explains the available audio controls."
@@ -9331,6 +9343,14 @@
   "wiki.patch-notes.version-4-2-6.unlock": {
     "defaultMessage": "Unlock Reality Transcendence at Avocato for 1 Transcendence Point. It replaces the Reality and Simulations tabs with a Reality panel in Transcendence. You can unlock it before or after Discovery.",
     "description": "Version 4.2.6 release notes."
+  },
+  "wiki.patch-notes.version-4-2-7": {
+    "defaultMessage": "Version 4.2.7",
+    "description": "Version 4.2.7 release notes."
+  },
+  "wiki.patch-notes.version-4-2-7.performance": {
+    "defaultMessage": "Performance improvements.",
+    "description": "Version 4.2.7 release notes."
   },
   "wiki.patch-notes.version-4.accessibility": {
     "defaultMessage": "Improved keyboard and screen-reader support, reduced-motion behavior, mobile text selection, text-field editing, focus handling, and rapid-touch protection.",

@@ -2303,6 +2303,8 @@
   "wiki.patch-notes.version-4-1-11.save-tools": "Agregamos fechas y horas opcionales a los nombres de archivos exportados. Mejoramos el guardado nativo y copiar/pegar configuraciones.",
   "wiki.patch-notes.version-4-1-11.stellar-benefits": "Las habilidades Stellar conservan sus bonificaciones de producción al fracturarse y pierden sus desventajas. Actualizamos descripciones, requisitos de activación y costos de Bots.",
   "wiki.patch-notes.version-4-1-11.time-bonus": "Se agregó la mejora cuántica repetible Bono de tiempo, desde 1,000 fragmentos cuánticos. Su multiplicador de IP crece durante cada Infinito. Toca la mejora para comparar el nivel actual con el siguiente.",
+  "wiki.patch-notes.version-4-2-7": "Versión 4.2.7",
+  "wiki.patch-notes.version-4-2-7.performance": "Mejoras de rendimiento.",
   "wiki.patch-notes.version-4-2-6": "Versión 4.2.6",
   "wiki.patch-notes.version-4-2-6.unlock": "Desbloquea la Trascendencia de la Realidad con Avocato por 1 punto de Trascendencia. Reemplaza las pestañas Realidad y Simulaciones por un panel de Realidad en Trascendencia. Puedes desbloquearla antes o después de Descubrimiento.",
   "wiki.patch-notes.version-4-2-6.focus": "Cosechar otorga influencia, Colapsar otorga materia extraña y Comprender otorga puntos de habilidad de Realidad. Las barras en pausa conservan su progreso. Realidad paralela activa dos barras a la vez. Resonancia total activa las tres y duplica la velocidad de la barra prioritaria.",
@@ -2502,5 +2504,8 @@
   "wiki.topic-navigation": "Temas de la Wiki",
   "wiki.topics": "Temas",
   "wiki.transcendence.overview": "Con <value>4e242 Bots</value>, Trascender en Avocato reinicia las capas anteriores y otorga <value>un punto de Trascendencia</value>. Gasta un punto en <value>Desbloquear Descubrimiento</value> para reemplazar permanentemente Ciencia e Investigación. La Ciencia y los niveles de investigación existentes no se transfieren.",
-  "wiki.transcendence.overview-title": "Más allá del enjambre"
+  "wiki.transcendence.overview-title": "Más allá del enjambre",
+  "settings.analytics.title": "Estadísticas de juego",
+  "settings.analytics.description": "Comparte datos anónimos de hitos y desafíos para ayudar a equilibrar el juego. No se recopilan datos personales.",
+  "settings.analytics.toggle": "Compartir estadísticas anónimas de juego"
 }

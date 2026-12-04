@@ -8755,6 +8755,24 @@
       "value": "As conquistas estão indisponíveis. Verifique sua conta de jogo e sua conexão e tente novamente."
     }
   ],
+  "settings.analytics.description": [
+    {
+      "type": 0,
+      "value": "Compartilhe dados anônimos de marcos e desafios para ajudar a equilibrar o jogo. Nenhum dado pessoal é coletado."
+    }
+  ],
+  "settings.analytics.title": [
+    {
+      "type": 0,
+      "value": "Estatísticas de jogo"
+    }
+  ],
+  "settings.analytics.toggle": [
+    {
+      "type": 0,
+      "value": "Compartilhar estatísticas anônimas de jogo"
+    }
+  ],
   "settings.audio.description": [
     {
       "type": 0,
@@ -18794,6 +18812,18 @@
     {
       "type": 0,
       "value": "Desbloqueie a Transcendência da Realidade com Avocato por 1 ponto de Transcendência. Ela substitui as abas Realidade e Simulações por um painel de Realidade em Transcendência. Você pode desbloqueá-la antes ou depois de Descoberta."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7": [
+    {
+      "type": 0,
+      "value": "Versão 4.2.7"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-7.performance": [
+    {
+      "type": 0,
+      "value": "Melhorias de desempenho."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

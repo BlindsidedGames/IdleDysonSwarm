@@ -1,4 +1,5 @@
 import { activeGameSpeed, realTimeRate } from '../effectiveSpeed'
+import { createGameplayAnalyticsReporter, resolveAnalyticsPlatform } from '../../../telemetry/analytics'
 import { TabPresetQuickActions } from '../skills/TabPresetQuickActions'
 import { RealityTranscendencePanel } from '../discovery/RealityTranscendencePanel'
 import { DiscoverySurface } from '../discovery/DiscoverySurface'
@@ -669,9 +670,44 @@ function ReadyDysonSliceContent({
   const storeVisible =
     releasePlatformServices !== undefined
   const gameplay = snapshot.gameplay
+  const gameplayRef = useRef(gameplay)
+  gameplayRef.current = gameplay
+  const analyticsPlatform = resolveAnalyticsPlatform(releaseFooter)
+  const analyticsVersion = releaseFooter?.version ?? '0.0.0'
+  const analyticsRef = useRef<ReturnType<typeof createGameplayAnalyticsReporter> | null>(null)
+  useEffect(() => {
+    const reporter = createGameplayAnalyticsReporter({
+      platform: analyticsPlatform,
+      appVersion: analyticsVersion,
+    })
+    analyticsRef.current = reporter
+    reporter.observeSnapshot(gameplayRef.current)
+    return () => {
+      reporter.dispose()
+      if (analyticsRef.current === reporter) analyticsRef.current = null
+    }
+  }, [analyticsPlatform, analyticsVersion])
+  useEffect(() => {
+    analyticsRef.current?.observeSnapshot(gameplayRef.current)
+  }, [
+    gameplay.progression.dyson.goalStage,
+    gameplay.progression.statistics.speedruns?.milestones,
+    gameplay.progression.challenges?.completionSeconds,
+  ])
+  const trackedDispatchPlayer = useCallback<typeof unconfirmedDispatchPlayer>(
+    async (command) => {
+      const before = gameplayRef.current
+      const result = await unconfirmedDispatchPlayer(command)
+      if (result.status === 'accepted') {
+        analyticsRef.current?.recordCommand(command, before)
+      }
+      return result
+    },
+    [unconfirmedDispatchPlayer],
+  )
   const gameSpeed = activeGameSpeed(gameplay.resources.time, gameplay.progression.timeline, gameplay.progression.realityTranscendence)
   const dispatchPlayer = useConfirmedTabPresetDispatch({
-    dispatchPlayer: unconfirmedDispatchPlayer,
+    dispatchPlayer: trackedDispatchPlayer,
     autoAssignNonRefundable: gameplay.progression.skills.autoAssignNonRefundable,
     presets: gameplay.progression.skills.presets,
     catalog: gameplay.previews.skills,
