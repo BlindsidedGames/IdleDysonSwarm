@@ -20,6 +20,7 @@ coverage/
 *.local
 output/
 release/
+!scripts/release/
 reports/initial-request-bundle/
 reports/bundle-composition/*.html
 test/private-fixtures/

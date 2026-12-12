@@ -1,5 +1,7 @@
 # Local release workflow
 
+For **deploy to internal**, use the [three-platform runbook](internal-release.md).
+
 Idle Dyson Swarm releases are built and signed on the release Mac. GitHub
 Actions runs shared, credential-free verification on pushes to `main` and pull
 requests. Android host assembly and iOS simulator compilation run only in the

@@ -41,6 +41,8 @@
 
 ## Deployment shorthand
 
+Use the [internal release runbook](docs/platform/internal-release.md) for staging, retries and verification.
+
 - When Matthew says **“deploy to internal”**, deploy the current changes to all
   three destinations: upload and release to **Google Play internal testing**;
   upload to **App Store Connect** and make the build available to **Internal
