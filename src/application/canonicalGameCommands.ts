@@ -4,7 +4,7 @@ import { AVOCADO_MEDITATION_SKILL_POINT_REWARD } from '../simulation/avocadoMedi
 import { purchaseDiscovery, type DiscoveryPurchase } from '../simulation/discovery'
 import { isOfflineBoostAutoResume, isOfflineBoostMultiplier, offlineBoost, resumeOfflineBoost, withOfflineBoost, type OfflineBoostAutoResume } from '../simulation/offlineBoost'
 import { clearSpeedrunBest, SPEEDRUN_MILESTONES, type SpeedrunMilestoneId } from '../simulation/speedrunStatistics'
-import { isBlankSlateActive } from '../simulation/infinityChallenges'
+import { isPresentDayActive, isBlankSlateActive } from '../simulation/infinityChallenges'
 import { isFinitePositiveNumber } from '../core/finiteNonNegativeNumber'
 import { formatUnknownError as errorDetail } from '../core/unknownError'
 import { BOT_BOOST_DURATION_MS, botBoostRemaining, canClaimBotBoost } from '../simulation/botBoost'
@@ -371,6 +371,7 @@ export type CanonicalGameCommandCode =
   | 'OFFLINE-BOOST-INVALID-MULTIPLIER'
   | 'OFFLINE-BOOST-INVALID-ENABLED'
   | 'OFFLINE-BOOST-UNAVAILABLE'
+  | 'time:challenge-active'
   | 'offline-boost:updated'
   | 'offline-resume:updated'
   | 'OFFLINE-RESUME-INVALID'
@@ -896,6 +897,11 @@ export function routeCanonicalGameCommand(
   const carriers =
     options.runtimeCarriers ?? EMPTY_RUNTIME_CARRIERS
 
+  if (isPresentDayActive(state) && (command.kind === 'time.upgrade-stored-capacity' ||
+      command.kind === 'time.request-stored-time-spend' ||
+      (command.kind === 'time.set-offline-boost-multiplier' && command.multiplier > 1))) {
+    return rejectDomain(state, carriers, 'time:challenge-active', command.kind, 'Present Day prevents spending Offline Time.')
+  }
   if (isBlankSlateActive(state) && command.kind.startsWith('skill.') && command.kind !== 'skill.galvanize') {
     return rejectDomain(state, carriers, 'skill:challenge-active', 'skills', 'Skills are disabled during Blank Slate.')
   }

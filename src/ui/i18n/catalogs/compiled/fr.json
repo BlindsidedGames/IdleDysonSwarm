@@ -591,6 +591,12 @@
       "value": "Nécessite Travail manuel fracturé."
     }
   ],
+  "challenges.minimalist": [
+    {
+      "type": 0,
+      "value": "Minimaliste"
+    }
+  ],
   "challenges.noScience": [
     {
       "type": 0,
@@ -639,6 +645,12 @@
     {
       "type": 0,
       "value": "Les débuts"
+    }
+  ],
+  "challenges.presentDay": [
+    {
+      "type": 0,
+      "value": "Temps présent"
     }
   ],
   "challenges.quantumAbandonRestart": [
@@ -745,10 +757,22 @@
       "value": "Aucun achat d’installation ni Bricolage. Vous commencez avec 1 Chaîne d’assemblage ; la génération passive reste active."
     }
   ],
+  "challenges.rule.minimalist": [
+    {
+      "type": 0,
+      "value": "Assignez jusqu’à 5 compétences à la fois. Les compétences fracturées ne comptent pas. Remboursements autorisés."
+    }
+  ],
   "challenges.rule.noScience": [
     {
       "type": 0,
       "value": "Science et Recherche désactivées."
+    }
+  ],
+  "challenges.rule.presentDay": [
+    {
+      "type": 0,
+      "value": "Ne dépensez pas de Temps hors ligne."
     }
   ],
   "challenges.rule.shortCircuit": [
@@ -11437,6 +11461,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "skills.minimalist-limit": [
+    {
+      "type": 0,
+      "value": "Cela dépasserait la limite de 5 compétences non fracturées du défi Minimaliste."
     }
   ],
   "skills.missing-requirements": [

@@ -3016,6 +3016,8 @@ function selectSkillPreviewDependencies(
       state.challenges?.galvanizers ?? 0n,
       state.challenges?.blankSlateCompleted,
       state.challenges?.trialAndErrorCompleted,
+      state.challenges?.presentDayCompleted,
+      state.challenges?.minimalistCompleted,
       state.challenges?.noScienceCompleted,
       ...(state.challenges?.completedQuantumChallenges ?? []),
       ...(state.challenges?.galvanizedSkillIds ?? []),

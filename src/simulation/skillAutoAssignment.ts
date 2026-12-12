@@ -17,12 +17,14 @@ export function planSkillAutoAssignment(
   initialPoints: bigint,
   assignNonRefundable: boolean,
   eligible: (id: string) => boolean,
+  availableSlots = Infinity,
 ) {
   const owned = new Set(initialOwned)
   let points = initialPoints
   let fragmentsGranted = 0n
   const assignedIds: string[] = []
   for (const id of resolveSkillPurchaseOrder(priority, owned, rules)) {
+    if (assignedIds.length >= availableSlots) break
     const rule = rules.get(id)
     if (rule === undefined || owned.has(id) || !eligible(id) ||
       rule.exclusiveWith.some(other => owned.has(other)) ||

@@ -591,6 +591,12 @@
       "value": "Requires Fractured Manual Labour."
     }
   ],
+  "challenges.minimalist": [
+    {
+      "type": 0,
+      "value": "Minimalist"
+    }
+  ],
   "challenges.noScience": [
     {
       "type": 0,
@@ -639,6 +645,12 @@
     {
       "type": 0,
       "value": "Beginnings"
+    }
+  ],
+  "challenges.presentDay": [
+    {
+      "type": 0,
+      "value": "Present Day"
     }
   ],
   "challenges.quantumAbandonRestart": [
@@ -745,10 +757,22 @@
       "value": "No facility purchases or Tinkering. Start with 1 Assembly Line; passive generation remains active."
     }
   ],
+  "challenges.rule.minimalist": [
+    {
+      "type": 0,
+      "value": "Assign up to 5 skills at a time. Fractured skills are exempt. Refunds allowed."
+    }
+  ],
   "challenges.rule.noScience": [
     {
       "type": 0,
       "value": "Science and Research disabled."
+    }
+  ],
+  "challenges.rule.presentDay": [
+    {
+      "type": 0,
+      "value": "Spend no Offline Time."
     }
   ],
   "challenges.rule.shortCircuit": [
@@ -11437,6 +11461,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "skills.minimalist-limit": [
+    {
+      "type": 0,
+      "value": "This would exceed the Minimalist limit of 5 non-fractured skills."
     }
   ],
   "skills.missing-requirements": [

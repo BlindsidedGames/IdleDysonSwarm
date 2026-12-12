@@ -21,8 +21,33 @@ export function isBlankSlateActive(state: Readonly<CanonicalGameStateV1>): boole
 }
 
 export function isTrialAndErrorActive(state: Readonly<CanonicalGameStateV1>): boolean { return state.challenges?.active === 'trial-and-error' }
-export function isInfinityChallengeActive(state: Readonly<CanonicalGameStateV1>): boolean { return state.challenges?.active === 'blank-slate' || state.challenges?.active === 'trial-and-error' }
-export function hasCompletedInfinityChallenge(state: Readonly<CanonicalGameStateV1>): boolean { return state.challenges?.openingCompleted === true || state.challenges?.blankSlateCompleted === true || state.challenges?.trialAndErrorCompleted === true || state.challenges?.noScienceCompleted === true || (state.challenges?.completedQuantumChallenges?.length ?? 0) > 0 }
+export const completionKeys = {
+  'blank-slate': 'blankSlateCompleted',
+  'trial-and-error': 'trialAndErrorCompleted',
+  'present-day': 'presentDayCompleted',
+  minimalist: 'minimalistCompleted',
+} as const satisfies Record<Exclude<ChallengeId, QuantumChallengeId>, keyof InfinityChallengeState>
+export const INFINITY_CHALLENGE_IDS = Object.keys(completionKeys) as (keyof typeof completionKeys)[]
+
+export function isInfinityChallengeActive(state: Readonly<CanonicalGameStateV1>): boolean {
+  return INFINITY_CHALLENGE_IDS.some(id => id === state.challenges?.active)
+}
+
+export function hasCompletedInfinityChallenge(state: Pick<CanonicalGameStateV1, 'challenges'>): boolean {
+  const progress = state.challenges
+  return !!progress && (progress.openingCompleted === true || INFINITY_CHALLENGE_IDS.some(id => challengeCompleted(progress, id)) ||
+    progress.noScienceCompleted === true || !!progress.completedQuantumChallenges?.length)
+}
+
+export function remainingSkillSlots(state: Readonly<CanonicalGameStateV1>): number {
+  if (state.challenges?.active !== 'minimalist') return Infinity
+  const permanent = state.challenges.galvanizedSkillIds ?? []
+  return 5 - Object.entries(state.skills.byId).filter(([id, skill]) => skill.owned && !permanent.includes(id)).length
+}
+
+export function isPresentDayActive(state: Pick<CanonicalGameStateV1, 'challenges'>): boolean {
+  return state.challenges?.active === 'present-day'
+}
 
 /** An Infinity challenge always ends at the ordinary Infinity boundary. */
 export function isBreakInfinityEnabled(state: Readonly<CanonicalGameStateV1>): boolean {
@@ -36,7 +61,7 @@ export function validateInfinityChallenges(value: unknown): string | null {
   if (c.realitySkillPointsEnabled !== undefined && typeof c.realitySkillPointsEnabled !== 'boolean') return 'Invalid challenge Skill Point credit.'
   if ((c.openingCompleted !== undefined && typeof c.openingCompleted !== 'boolean') ||
       (c.openingCatalystAwarded !== undefined && (typeof c.openingCatalystAwarded !== 'boolean' || (c.openingCatalystAwarded && c.openingCompleted !== true)))) return 'Invalid Beginnings challenge progress.'
-  if ((c.noScienceCompleted !== undefined && typeof c.noScienceCompleted !== 'boolean') || (c.trialAndErrorCompleted !== undefined && typeof c.trialAndErrorCompleted !== 'boolean') || typeof c.unlocked !== 'boolean' || typeof c.blankSlateCompleted !== 'boolean' ||
+  if ((c.noScienceCompleted !== undefined && typeof c.noScienceCompleted !== 'boolean') || Object.values(completionKeys).some(key => c[key] !== undefined && typeof c[key] !== 'boolean') || typeof c.unlocked !== 'boolean' || typeof c.blankSlateCompleted !== 'boolean' ||
       typeof c.hasEarnedGalvanizer !== 'boolean' || (c.active !== null && !isChallengeId(c.active)) ||
       typeof c.galvanizers !== 'bigint' || c.galvanizers < 0n || c.galvanizers > 9_223_372_036_854_775_807n ||
       (c.active !== null && !c.unlocked)) return 'Invalid Infinity challenge progress or galvanizer balance.'
@@ -52,7 +77,7 @@ export function validateInfinityChallenges(value: unknown): string | null {
     const ids = c.galvanizedSkillIds
     const valid = new Set(getGameAssetsByKind(SKILL_DEFINITION_ASSET_KIND).map((asset) => asset.id))
     if (!Array.isArray(ids) || ids.some((id) => typeof id !== 'string' || !valid.has(id)) ||
-        new Set(ids).size !== ids.length || (ids.length > 0 && c.openingCompleted !== true && c.blankSlateCompleted !== true && c.trialAndErrorCompleted !== true && c.noScienceCompleted !== true && !(Array.isArray(c.completedQuantumChallenges) && c.completedQuantumChallenges.length > 0))) {
+        new Set(ids).size !== ids.length || (ids.length > 0 && !hasCompletedInfinityChallenge({ challenges: c as unknown as InfinityChallengeState }))) {
       return 'Invalid galvanized skill ownership.'
     }
   }
@@ -72,14 +97,13 @@ export function isQuantumChallenge(id: unknown): id is QuantumChallengeId {
   return QUANTUM_CHALLENGE_IDS.some(candidate => candidate === id)
 }
 export function isChallengeId(id: unknown): id is ChallengeId {
-  return id === 'blank-slate' || id === 'trial-and-error' || isQuantumChallenge(id)
+  return INFINITY_CHALLENGE_IDS.some(candidate => candidate === id) || isQuantumChallenge(id)
 }
 export function isQuantumChallengeActive(state: Pick<CanonicalGameStateV1, 'challenges'>): boolean {
   return isQuantumChallenge(state.challenges?.active)
 }
 export function challengeCompleted(progress: Readonly<InfinityChallengeState>, id: ChallengeId): boolean {
-  if (id === 'blank-slate') return progress.blankSlateCompleted
-  if (id === 'trial-and-error') return progress.trialAndErrorCompleted === true
+  if (!isQuantumChallenge(id)) return progress[completionKeys[id]] === true
   return (id === 'no-science' && progress.noScienceCompleted === true) || progress.completedQuantumChallenges?.includes(id) === true
 }
 export function effectiveDivisions(state: Pick<CanonicalGameStateV1, 'challenges' | 'quantum'>): bigint {

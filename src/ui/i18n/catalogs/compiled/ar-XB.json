@@ -1279,6 +1279,20 @@
       "value": "‬"
     }
   ],
+  "challenges.minimalist": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Wıuıɯɐʅısʇ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
   "challenges.noScience": [
     {
       "type": 0,
@@ -1379,6 +1393,20 @@
     {
       "type": 0,
       "value": "Ԑǝƃıuuıuƃs"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.presentDay": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԁɹǝsǝuʇ ᗡɐʎ"
     },
     {
       "type": 0,
@@ -1617,6 +1645,20 @@
       "value": "‬"
     }
   ],
+  "challenges.rule.minimalist": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ssıƃu nd ʇo 5 sʞıʅʅs ɐʇ ɐ ʇıɯǝ. Ⅎɹɐɔʇnɹǝp sʞıʅʅs ɐɹǝ ǝxǝɯdʇ. ᴚǝɟnups ɐʅʅoʍǝp."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
   "challenges.rule.noScience": [
     {
       "type": 0,
@@ -1625,6 +1667,20 @@
     {
       "type": 0,
       "value": "Sɔıǝuɔǝ ɐup ᴚǝsǝɐɹɔɥ pısɐqʅǝp."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.rule.presentDay": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sdǝup uo Oɟɟʅıuǝ ⊥ıɯǝ."
     },
     {
       "type": 0,
@@ -22753,6 +22809,20 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.minimalist-limit": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⊥ɥıs ʍonʅp ǝxɔǝǝp ʇɥǝ Wıuıɯɐʅısʇ ʅıɯıʇ oɟ 5 uou-ɟɹɐɔʇnɹǝp sʞıʅʅs."
     },
     {
       "type": 0,

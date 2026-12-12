@@ -304,6 +304,9 @@
   "challenges.manualLabourRequired": {
     "defaultMessage": "Requires Fractured Manual Labour."
   },
+  "challenges.minimalist": {
+    "defaultMessage": "Minimalist"
+  },
   "challenges.noScience": {
     "defaultMessage": "No Science"
   },
@@ -324,6 +327,9 @@
   },
   "challenges.opening.title": {
     "defaultMessage": "Beginnings"
+  },
+  "challenges.presentDay": {
+    "defaultMessage": "Present Day"
   },
   "challenges.quantumAbandonRestart": {
     "defaultMessage": "This starts a fresh normal Quantum run without awarding Quantum Shards. Division, Quantum Double IP and Quantum Entanglement become active again. Reality progress and later layers are kept."
@@ -373,8 +379,14 @@
   "challenges.rule.handsOff": {
     "defaultMessage": "No facility purchases or Tinkering. Start with 1 Assembly Line; passive generation remains active."
   },
+  "challenges.rule.minimalist": {
+    "defaultMessage": "Assign up to 5 skills at a time. Fractured skills are exempt. Refunds allowed."
+  },
   "challenges.rule.noScience": {
     "defaultMessage": "Science and Research disabled."
+  },
+  "challenges.rule.presentDay": {
+    "defaultMessage": "Spend no Offline Time."
   },
   "challenges.rule.shortCircuit": {
     "defaultMessage": "Panel lifetime fixed at 2 seconds."
@@ -5371,6 +5383,10 @@
   "skills.matches": {
     "defaultMessage": "{count, plural, one {# match} other {# matches}}",
     "description": "Number of skill-tree search results."
+  },
+  "skills.minimalist-limit": {
+    "defaultMessage": "This would exceed the Minimalist limit of 5 non-fractured skills.",
+    "description": "Why the skill and its prerequisites cannot be assigned during Minimalist."
   },
   "skills.missing-requirements": {
     "defaultMessage": "Missing: {names}",

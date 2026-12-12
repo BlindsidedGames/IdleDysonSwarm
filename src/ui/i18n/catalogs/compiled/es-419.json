@@ -591,6 +591,12 @@
       "value": "Requiere Trabajo manual fracturado."
     }
   ],
+  "challenges.minimalist": [
+    {
+      "type": 0,
+      "value": "Minimalista"
+    }
+  ],
   "challenges.noScience": [
     {
       "type": 0,
@@ -639,6 +645,12 @@
     {
       "type": 0,
       "value": "Comienzos"
+    }
+  ],
+  "challenges.presentDay": [
+    {
+      "type": 0,
+      "value": "Presente"
     }
   ],
   "challenges.quantumAbandonRestart": [
@@ -745,10 +757,22 @@
       "value": "Sin compras de instalaciones ni Experimentar. Empiezas con 1 Línea de montaje; la generación pasiva sigue activa."
     }
   ],
+  "challenges.rule.minimalist": [
+    {
+      "type": 0,
+      "value": "Asigna hasta 5 habilidades a la vez. Las fracturadas no cuentan. Se permiten reembolsos."
+    }
+  ],
   "challenges.rule.noScience": [
     {
       "type": 0,
       "value": "Ciencia e Investigación desactivadas."
+    }
+  ],
+  "challenges.rule.presentDay": [
+    {
+      "type": 0,
+      "value": "No gastes Tiempo sin conexión."
     }
   ],
   "challenges.rule.shortCircuit": [
@@ -11437,6 +11461,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "skills.minimalist-limit": [
+    {
+      "type": 0,
+      "value": "Superarías el límite de 5 habilidades sin fracturar de Minimalista."
     }
   ],
   "skills.missing-requirements": [

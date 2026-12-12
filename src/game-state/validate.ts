@@ -7,7 +7,7 @@ import { validateCompletedTinkers } from '../simulation/tinkerGoalProgress'
 import { validateSpeedrunStatistics } from '../simulation/speedrunStatistics'
 import { isSubskill, isSubskillUnlocked } from '../simulation/skillSubskills'
 import { isGalvanized, validateGalvanizedSkills } from '../simulation/galvanization'
-import { validateInfinityChallenges } from '../simulation/infinityChallenges'
+import { remainingSkillSlots, isPresentDayActive, validateInfinityChallenges } from '../simulation/infinityChallenges'
 import {
   isNonNegativeInteger,
   isSafeNonNegativeInteger,
@@ -56,6 +56,10 @@ export function validateCanonicalGameState(
   }
   if (state.challenges?.active === 'blank-slate' && Object.entries(state.skills.byId).some(([id, skill]) => skill.owned && !isGalvanized(state, id))) {
     errors.push('Blank Slate cannot contain ordinary assigned skills.')
+  }
+  if (remainingSkillSlots(state) < 0) errors.push('Minimalist exceeds five non-fractured skills.')
+  if (isPresentDayActive(state) && (state.infinity.storedTimeUsedThisCycleSeconds > 0 || (state.timeline.offlineBoost?.multiplier ?? 1) > 1)) {
+    errors.push('Present Day cannot use Offline Time.')
   }
   const overflowPoints = state.avocado.overflowPoints
   if (overflowPoints !== undefined &&

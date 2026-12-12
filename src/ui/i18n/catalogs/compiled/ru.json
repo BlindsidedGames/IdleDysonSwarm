@@ -591,6 +591,12 @@
       "value": "Требуется расколотый Ручной труд."
     }
   ],
+  "challenges.minimalist": [
+    {
+      "type": 0,
+      "value": "Минималист"
+    }
+  ],
   "challenges.noScience": [
     {
       "type": 0,
@@ -639,6 +645,12 @@
     {
       "type": 0,
       "value": "Начало"
+    }
+  ],
+  "challenges.presentDay": [
+    {
+      "type": 0,
+      "value": "Настоящее время"
     }
   ],
   "challenges.quantumAbandonRestart": [
@@ -745,10 +757,22 @@
       "value": "Нельзя покупать сооружения или использовать Tinker. Вы начинаете с 1 сборочной линией; пассивное создание остаётся активным."
     }
   ],
+  "challenges.rule.minimalist": [
+    {
+      "type": 0,
+      "value": "Назначайте до 5 навыков одновременно. Расколотые навыки не учитываются. Возврат очков разрешён."
+    }
+  ],
   "challenges.rule.noScience": [
     {
       "type": 0,
       "value": "Наука и исследования отключены."
+    }
+  ],
+  "challenges.rule.presentDay": [
+    {
+      "type": 0,
+      "value": "Не тратьте Время вне игры."
     }
   ],
   "challenges.rule.shortCircuit": [
@@ -11437,6 +11461,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "skills.minimalist-limit": [
+    {
+      "type": 0,
+      "value": "Будет превышен лимит испытания «Минималист» в 5 нерасколотых навыков."
     }
   ],
   "skills.missing-requirements": [

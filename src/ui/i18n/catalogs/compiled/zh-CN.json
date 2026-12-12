@@ -591,6 +591,12 @@
       "value": "需要已裂变的手动劳动。"
     }
   ],
+  "challenges.minimalist": [
+    {
+      "type": 0,
+      "value": "极简主义者"
+    }
+  ],
   "challenges.noScience": [
     {
       "type": 0,
@@ -639,6 +645,12 @@
     {
       "type": 0,
       "value": "起步"
+    }
+  ],
+  "challenges.presentDay": [
+    {
+      "type": 0,
+      "value": "活在当下"
     }
   ],
   "challenges.quantumAbandonRestart": [
@@ -745,10 +757,22 @@
       "value": "不能购买设施或进行手工组装。开始时拥有1条装配线；被动生成仍然生效。"
     }
   ],
+  "challenges.rule.minimalist": [
+    {
+      "type": 0,
+      "value": "同时最多分配5个技能。断裂技能不计入上限。允许退款和重新分配。"
+    }
+  ],
   "challenges.rule.noScience": [
     {
       "type": 0,
       "value": "禁用科学和研究。"
+    }
+  ],
+  "challenges.rule.presentDay": [
+    {
+      "type": 0,
+      "value": "不消耗离线时间。"
     }
   ],
   "challenges.rule.shortCircuit": [
@@ -11437,6 +11461,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "skills.minimalist-limit": [
+    {
+      "type": 0,
+      "value": "这会超过极简主义者挑战的上限（5个未断裂技能）。"
     }
   ],
   "skills.missing-requirements": [

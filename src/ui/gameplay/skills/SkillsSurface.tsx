@@ -1843,6 +1843,8 @@ function SkillDetails({
     ids
       .map((id) => nodeById.get(id)?.displayName ?? id)
       .join(', ')
+  const limitMessageId = useId()
+  const exceedsLimit = preview.purchase.code === 'SKILL-MINIMALIST-LIMIT'
   const canPurchase =
     commandAvailability.purchase && preview.purchase.eligible
   const canRefund = commandAvailability.refund && preview.refund.eligible
@@ -2051,6 +2053,7 @@ function SkillDetails({
             <Button
               variant={preview.owned ? 'danger' : 'primary'}
               className="skill-details__point-action"
+              aria-describedby={exceedsLimit ? limitMessageId : undefined}
               aria-label={intl.formatMessage(
                 preview.owned ? messages.refundPointAction : messages.purchasePointAction,
                 { value: formatWholeGameNumber(locale, preview.owned ? preview.refund.pointsReturned : preview.purchase.pointsRequired) },
@@ -2073,6 +2076,11 @@ function SkillDetails({
                 })}</small>
               </span>
             </Button>
+          )}
+          {exceedsLimit && (
+            <StatusFeedback tone="warning">
+              <span id={limitMessageId}>{intl.formatMessage(messages.minimalistLimit)}</span>
+            </StatusFeedback>
           )}
           {queuePreview && (
             <div

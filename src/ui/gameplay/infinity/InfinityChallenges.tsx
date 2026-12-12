@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { useIntl } from 'react-intl'
 import type { ChallengeId, InfinityChallengeState } from '../../../game-state/types'
 import type { CanonicalPlayerCommand } from '../../../application/canonicalPlayerCommands'
-import { QUANTUM_CHALLENGE_IDS, isQuantumChallenge, challengeCompleted } from '../../../simulation/infinityChallenges'
+import { INFINITY_CHALLENGE_IDS, QUANTUM_CHALLENGE_IDS, isQuantumChallenge, challengeCompleted } from '../../../simulation/infinityChallenges'
 import { formatGameDuration, formatWholeGameNumber } from '../../i18n/formatters'
 import { resolveLocale } from '../../i18n/localeRegistry'
 import { readBooleanPresentationPreference, writeBooleanPresentationPreference } from '../../presentationPreferences'
@@ -14,10 +14,12 @@ import { challengePresentation } from './challengePresentation'
 import './infinity.css'
 
 const HIDE_COMPLETED_KEY = 'idle-dyson-swarm.challenges.hide-completed.v1'
-const CHALLENGE_IDS: readonly ChallengeId[] = ['blank-slate', 'trial-and-error', ...QUANTUM_CHALLENGE_IDS]
+const CHALLENGE_IDS: readonly ChallengeId[] = [...INFINITY_CHALLENGE_IDS, ...QUANTUM_CHALLENGE_IDS]
 const restrictionMessages = {
   'blank-slate': messages.ruleBlankSlate,
   'trial-and-error': messages.ruleTrial,
+  'present-day': messages.rulePresentDay,
+  minimalist: messages.ruleMinimalist,
   'no-science': messages.ruleNoScience,
   'short-circuit': messages.ruleShortCircuit,
   grounded: messages.ruleGrounded,

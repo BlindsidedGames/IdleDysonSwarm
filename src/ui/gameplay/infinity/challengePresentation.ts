@@ -5,6 +5,8 @@ import { challengeMessages as messages } from './challengeMessages'
 export const challengePresentation = {
   'blank-slate': { name: messages.blankSlate, description: messages.description },
   'trial-and-error': { name: messages.trialAndError, description: messages.trialDescription },
+  'present-day': { name: messages.presentDay, description: messages.rulePresentDay },
+  minimalist: { name: messages.minimalist, description: messages.ruleMinimalist },
   'no-science': { name: messages.noScience, description: messages.noScienceDescription },
   'short-circuit': { name: messages.shortCircuit, description: messages.shortCircuitDescription },
   'grounded': { name: messages.grounded, description: messages.groundedDescription },

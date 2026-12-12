@@ -591,6 +591,12 @@
       "value": "Erfordert frakturierte Manuelle Arbeit."
     }
   ],
+  "challenges.minimalist": [
+    {
+      "type": 0,
+      "value": "Minimalist"
+    }
+  ],
   "challenges.noScience": [
     {
       "type": 0,
@@ -639,6 +645,12 @@
     {
       "type": 0,
       "value": "Anfänge"
+    }
+  ],
+  "challenges.presentDay": [
+    {
+      "type": 0,
+      "value": "Gegenwart"
     }
   ],
   "challenges.quantumAbandonRestart": [
@@ -745,10 +757,22 @@
       "value": "Keine Anlagenkäufe und kein Basteln. Du startest mit 1 Fließband; passive Erzeugung bleibt aktiv."
     }
   ],
+  "challenges.rule.minimalist": [
+    {
+      "type": 0,
+      "value": "Bis zu 5 Skills gleichzeitig. Frakturierte Skills zählen nicht. Rückerstattungen sind erlaubt."
+    }
+  ],
   "challenges.rule.noScience": [
     {
       "type": 0,
       "value": "Wissenschaft und Forschung deaktiviert."
+    }
+  ],
+  "challenges.rule.presentDay": [
+    {
+      "type": 0,
+      "value": "Keine Offline-Zeit ausgeben."
     }
   ],
   "challenges.rule.shortCircuit": [
@@ -11437,6 +11461,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "skills.minimalist-limit": [
+    {
+      "type": 0,
+      "value": "Das würde das Minimalist-Limit von 5 nicht frakturierten Skills überschreiten."
     }
   ],
   "skills.missing-requirements": [

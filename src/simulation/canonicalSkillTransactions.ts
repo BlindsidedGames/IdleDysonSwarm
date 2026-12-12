@@ -3,7 +3,7 @@ import { initializeSrsHotStart } from './srsAugments'
 import { purityBodyMultiplier, purityMindMultiplier, purityEssenceMultiplier as essenceMultiplier } from './purityMultipliers'
 import { isSubskill, isSubskillUnlocked } from './skillSubskills'
 import { isGalvanized, galvanizationDefinition } from './galvanization'
-import { infinityChallenges, hasCompletedInfinityChallenge, isBlankSlateActive } from './infinityChallenges'
+import { remainingSkillSlots, infinityChallenges, hasCompletedInfinityChallenge, isBlankSlateActive } from './infinityChallenges'
 import { planSkillAutoAssignment } from './skillAutoAssignment'
 import { isSafeNonNegativeInteger } from '../core/finiteNonNegativeNumber'
 import { SKILL_DEFINITION_ASSETS } from './skillDefinitions'
@@ -590,6 +590,15 @@ function planPurchaseWithDefinitions(
   if (!visit(skillId)) {
     return failure!
   }
+  if (affectedSkillIds.length > remainingSkillSlots(state)) {
+    return {
+      eligible: false,
+      code: 'SKILL-MINIMALIST-LIMIT',
+      affectedSkillIds,
+      pointsRequired,
+      reason: 'This assignment would exceed the Minimalist limit of five non-fractured skills.',
+    }
+  }
   if (state.skills.points < pointsRequired) {
     return {
       eligible: false,
@@ -782,7 +791,7 @@ export function runCanonicalSkillAutoAssignment(
   const assignment = planSkillAutoAssignment(state.skills.activeAutoAssignment, definitions,
     new Set(Object.keys(byId).filter(id => byId[id]?.owned === true)),
     state.skills.points, state.skills.autoAssignNonRefundable,
-    id => isUnlocked(definitions.get(id)!, state))
+    id => isUnlocked(definitions.get(id)!, state), remainingSkillSlots(state))
   const points = assignment.points
   const fragments = state.skills.fragments + assignment.fragmentsGranted
   const affected = assignment.assignedIds

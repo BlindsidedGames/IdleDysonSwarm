@@ -1,3 +1,4 @@
+import { isPresentDayActive } from './infinityChallenges'
 import type { CanonicalGameStateV1, TimelineState } from '../game-state/types'
 import { settleContinuousDebit } from './conservativeSettlement'
 
@@ -44,7 +45,7 @@ export function planOfflineBoost(timeline: Readonly<Pick<TimelineState, 'storedT
 /** A different speed starts a new observed-rate session, without rewriting calibration. */
 export function resumeOfflineBoost(state: CanonicalGameStateV1, allowed = true): CanonicalGameStateV1 {
   const mode = state.timeline.offlineBoostAutoResume ?? 'off'
-  if (!allowed || mode === 'off' || state.timeline.storedTimeAvailableSeconds <= 0) return pauseOfflineBoost(state)
+  if (!allowed || isPresentDayActive(state) || mode === 'off' || state.timeline.storedTimeAvailableSeconds <= 0) return pauseOfflineBoost(state)
   const maximum = maximumOfflineBoostMultiplier()
   const multiplier = mode === 'max' ? maximum : Math.min(maximum, state.timeline.offlineBoostResumeMultiplier ?? 1)
   return withOfflineBoost(state, { multiplier }, false)

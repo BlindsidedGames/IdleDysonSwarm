@@ -591,6 +591,12 @@
       "value": "破砕済みの手作業が必要。"
     }
   ],
+  "challenges.minimalist": [
+    {
+      "type": 0,
+      "value": "ミニマリスト"
+    }
+  ],
   "challenges.noScience": [
     {
       "type": 0,
@@ -639,6 +645,12 @@
     {
       "type": 0,
       "value": "はじまり"
+    }
+  ],
+  "challenges.presentDay": [
+    {
+      "type": 0,
+      "value": "今この時"
     }
   ],
   "challenges.quantumAbandonRestart": [
@@ -745,10 +757,22 @@
       "value": "施設の購入・工作は不可。組立ライン1本で開始し、施設の自動生成は有効。"
     }
   ],
+  "challenges.rule.minimalist": [
+    {
+      "type": 0,
+      "value": "同時に割り当てられるスキルは5個まで。断裂済みのスキルは対象外。払い戻し可能。"
+    }
+  ],
   "challenges.rule.noScience": [
     {
       "type": 0,
       "value": "サイエンスと研究が無効。"
+    }
+  ],
+  "challenges.rule.presentDay": [
+    {
+      "type": 0,
+      "value": "オフライン時間を消費しない。"
     }
   ],
   "challenges.rule.shortCircuit": [
@@ -11437,6 +11461,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "skills.minimalist-limit": [
+    {
+      "type": 0,
+      "value": "ミニマリストの上限（未断裂スキル5個）を超えます。"
     }
   ],
   "skills.missing-requirements": [

@@ -1,5 +1,5 @@
 import { initializeSwarmGrants, swarmGrantsAfterInfinity } from './swarmAugments'
-import { challengeFacilities, effectiveDivisions, infinityChallenges, isInfinityChallengeActive, isBlankSlateActive } from './infinityChallenges'
+import { remainingSkillSlots, completionKeys, isQuantumChallenge, challengeFacilities, effectiveDivisions, infinityChallenges, isInfinityChallengeActive, isBlankSlateActive } from './infinityChallenges'
 import { hasCompletedQuantum } from './quantumMilestone'
 import { resetSrsAugments } from './srsAugments'
 import { MANUAL_LABOUR_AUGMENTS, SUBSKILL_ASSETS, isSubskill, isSubskillUnlocked } from './skillSubskills'
@@ -155,8 +155,8 @@ export function applyCanonicalInfinityReset(
   if (!rulesResult.ok) return failed(state, rulesResult.issues)
 
   const challenge = infinityChallenges(state)
-  const completionKey = challenge.active === 'trial-and-error' ? 'trialAndErrorCompleted' : 'blankSlateCompleted'
-  const challengeWon = !request.restartOnly && isInfinityChallengeActive(state) &&
+  const completionKey = challenge.active && !isQuantumChallenge(challenge.active) ? completionKeys[challenge.active] : null
+  const challengeWon = !request.restartOnly && completionKey !== null &&
     !request.breakInfinity && state.dyson.bots >= ordinaryInfinityBotThreshold(effectiveDivisions(state))
   if (!request.restartOnly && isInfinityChallengeActive(state) && !challengeWon) {
     return failed(state, [{ code: 'INFINITY_RESET_REQUEST_INVALID', path: 'request', detail: 'The challenge requires the ordinary Infinity boundary.' }])
@@ -197,7 +197,7 @@ export function applyCanonicalInfinityReset(
     initialSkillPoints,
     state.skills.autoAssignNonRefundable,
     request.restartOnly && isBlankSlateActive(state) ? [] : rulesResult.rules,
-    state,
+    { ...state, challenges: nextChallenges },
   )
   const resetSkillStates = materializeResetSkillStates(
     state.skills.byId,
@@ -615,7 +615,7 @@ function applyAutoAssignment(
       const rule = rulesById.get(id)!
       return rule.valid && id.length > 0 && isRuleUnlocked(rule, state) &&
         (!isSubskill(id) || isSubskillUnlocked(state, id))
-    })
+    }, remainingSkillSlots({ ...state, skills: { ...state.skills, byId } }))
   for (const id of assignment.assignedIds) byId[id] = {
     owned: true,
     // These levels count completed work, rather than an assigned skill level.

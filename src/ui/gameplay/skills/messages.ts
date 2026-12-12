@@ -220,6 +220,11 @@ export const skillMessages = defineMessages({
     defaultMessage: 'Owned',
     description: 'Status indicating that the player has assigned a skill.',
   },
+  minimalistLimit: {
+    id: 'skills.minimalist-limit',
+    defaultMessage: 'This would exceed the Minimalist limit of 5 non-fractured skills.',
+    description: 'Why the skill and its prerequisites cannot be assigned during Minimalist.',
+  },
   queued: {
     id: 'skills.queued',
     defaultMessage: 'Queued for automatic assignment',

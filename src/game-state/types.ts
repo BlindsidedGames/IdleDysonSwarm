@@ -577,7 +577,7 @@ export interface SimulationStatisticsState {
 }
 
 export type QuantumChallengeId = 'no-science' | 'short-circuit' | 'grounded' | 'built-by-hand' | 'hands-off' | 'commitment-issues' | 'supply-shortage'
-export type ChallengeId = 'blank-slate' | 'trial-and-error' | QuantumChallengeId
+export type ChallengeId = 'blank-slate' | 'trial-and-error' | 'present-day' | 'minimalist' | QuantumChallengeId
 
 export interface InfinityChallengeState {
   /** Marks runs that already include Reality's points, preventing repeat upgrade credit. */
@@ -590,6 +590,8 @@ export interface InfinityChallengeState {
   readonly completedQuantumChallenges?: readonly QuantumChallengeId[]
   readonly completionSeconds?: Readonly<Partial<Record<ChallengeId, number>>>
   readonly noScienceCompleted?: boolean
+  readonly presentDayCompleted?: boolean
+  readonly minimalistCompleted?: boolean
   readonly trialAndErrorCompleted?: boolean
   readonly blankSlateCompleted: boolean
   readonly galvanizers: bigint

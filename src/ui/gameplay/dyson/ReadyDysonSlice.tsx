@@ -2081,11 +2081,11 @@ function ReadyDysonSliceContent({
                                         }
                                         commandAvailability={{
                                           upgradeStoredCapacity:
-                                            gameplay.commands.byKind[
+                                            gameplay.progression.challenges?.active !== 'present-day' && gameplay.commands.byKind[
                                               'time.upgrade-stored-capacity'
                                             ].routeAvailable,
                                           setOfflineBoost:
-                                            gameplay.commands.byKind['time.set-offline-boost-multiplier'].routeAvailable,
+                                            gameplay.progression.challenges?.active !== 'present-day' && gameplay.commands.byKind['time.set-offline-boost-multiplier'].routeAvailable,
                                           setAutoResume:
                                             gameplay.commands.byKind['time.set-offline-auto-resume'].routeAvailable,
                                         }}
