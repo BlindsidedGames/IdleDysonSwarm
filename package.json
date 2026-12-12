@@ -11,6 +11,8 @@
     "native:release:sync": "tsx scripts/sync-native-release.ts",
     "release:local": "tsx scripts/run-local-release.ts",
     "release:internal": "node scripts/release/internal-stores.mjs",
+    "release:notes": "tsx scripts/check-release-notes.ts",
+    "prebuild:native": "npm run release:notes",
     "native:branding:sync": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate-native-branding.ps1",
     "build:native": "npm run native:release:sync && tsc -b && vite build --mode native",
     "native:capacitor:sync": "npm run build:native && npm --prefix hosts/capacitor run sync",

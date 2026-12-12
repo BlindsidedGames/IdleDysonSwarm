@@ -51,6 +51,25 @@ replace, commit, or upload the private keystore. The historical JKS format and
 SHA-1 certificate signature are compatibility properties of the established
 upload identity, not reasons to rotate it during an ordinary release.
 
+## Required patch notes
+
+1. Before freezing a candidate, compare the changes since the last public
+   release with **Wiki → Patch Notes**. In `src/ui/gameplay/wiki/messages.ts`,
+   prepend the marketing version and player-facing bullets to `recentPatchNotes`.
+   Use IDs like `wiki.patch-notes.version-4-2-8` and its `.challenges` suffix.
+   For another build of the same version, update its entry with any late fixes.
+2. Translate the heading and bullets in all production languages. Run
+   `npm run i18n:check` and `npm run release:notes`. Commit the source and
+   generated catalogs with the candidate. The release check compares the first
+   Wiki entry with the host version and the compiled text in every language.
+3. Open the running game and verify the version appears first under Most Recent,
+   with readable bullets on desktop and a narrow phone in a long locale.
+   Record the check against the candidate commit. A version match alone cannot
+   detect a missing last-minute fix.
+4. Before public promotion, verify that evidence against the exact tested
+   build. Check Apple and Play notes separately and report the status of any
+   Steam announcement. Publishing an announcement requires explicit approval.
+
 ## Prepare a release locally
 
 Start from a clean checkout at the exact commit intended for release:

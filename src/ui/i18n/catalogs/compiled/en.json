@@ -18874,6 +18874,30 @@
       "value": "Performance improvements."
     }
   ],
+  "wiki.patch-notes.version-4-2-8": [
+    {
+      "type": 0,
+      "value": "Version 4.2.8"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.challenges": [
+    {
+      "type": 0,
+      "value": "Added two Infinity Challenges, Present Day and Minimalist."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.manual": [
+    {
+      "type": 0,
+      "value": "The Manual Labour bar now stays solid during fast repeats."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.offline": [
+    {
+      "type": 0,
+      "value": "Redesigned the Offline Time screen."
+    }
+  ],
   "wiki.patch-notes.version-4.accessibility": [
     {
       "type": 0,

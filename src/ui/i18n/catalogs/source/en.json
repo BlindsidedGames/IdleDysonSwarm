@@ -9377,6 +9377,22 @@
     "defaultMessage": "Performance improvements.",
     "description": "Version 4.2.7 release notes."
   },
+  "wiki.patch-notes.version-4-2-8": {
+    "defaultMessage": "Version 4.2.8",
+    "description": "Version 4.2.8 release notes."
+  },
+  "wiki.patch-notes.version-4-2-8.challenges": {
+    "defaultMessage": "Added two Infinity Challenges, Present Day and Minimalist.",
+    "description": "Version 4.2.8 release notes."
+  },
+  "wiki.patch-notes.version-4-2-8.manual": {
+    "defaultMessage": "The Manual Labour bar now stays solid during fast repeats.",
+    "description": "Version 4.2.8 release notes."
+  },
+  "wiki.patch-notes.version-4-2-8.offline": {
+    "defaultMessage": "Redesigned the Offline Time screen.",
+    "description": "Version 4.2.8 release notes."
+  },
   "wiki.patch-notes.version-4.accessibility": {
     "defaultMessage": "Improved keyboard and screen-reader support, reduced-motion behavior, mobile text selection, text-field editing, focus handling, and rapid-touch protection.",
     "description": "Version 4 release note for accessibility and input support."

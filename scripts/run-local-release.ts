@@ -107,6 +107,7 @@ export async function runLocalRelease(options: LocalReleaseOptions): Promise<voi
   const sourceDateEpoch = Number(git('show', '-s', '--format=%ct', 'HEAD'))
 
   if (options.cleanInstall) run('npm', ['ci'])
+  run('npm', ['run', 'release:notes'])
   await syncNativeRelease(metadata.releaseCandidateId)
   run('npm', ['run', 'test:save-safety'])
   run('npm', ['run', 'lint'])

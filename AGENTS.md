@@ -41,6 +41,10 @@
 
 ## Deployment shorthand
 
+Every release requires current, translated in-game Wiki patch notes. Follow the
+[patch notes checklist](docs/platform/release-candidate-workflow.md#required-patch-notes)
+before packaging and again before promotion. Store notes do not satisfy this requirement.
+
 Use the [internal release runbook](docs/platform/internal-release.md) for staging, retries and verification.
 
 - When Matthew says **“deploy to internal”**, deploy the current changes to all

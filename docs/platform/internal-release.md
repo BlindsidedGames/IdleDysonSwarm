@@ -6,6 +6,9 @@ or external testing. Stop at preparation if release authorization is pending.
 
 ## Prepare once
 
+Complete the [required Wiki patch notes checklist](release-candidate-workflow.md#required-patch-notes)
+for every candidate, including replacement builds. Recheck late fixes before upload.
+
 Use a fresh candidate ID in `hosts/native-release.json`, sync versions with
 `npm run native:release:sync` and commit the reviewed release. Use the same
 clean commit on Windows and the signed-in release Mac. Fast-forward only.

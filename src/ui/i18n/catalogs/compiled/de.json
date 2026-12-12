@@ -18874,6 +18874,30 @@
       "value": "Leistungsverbesserungen."
     }
   ],
+  "wiki.patch-notes.version-4-2-8": [
+    {
+      "type": 0,
+      "value": "Version 4.2.8"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.challenges": [
+    {
+      "type": 0,
+      "value": "Zwei neue Unendlichkeitsherausforderungen sind verfügbar, Gegenwart und Minimalist."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.manual": [
+    {
+      "type": 0,
+      "value": "Der Balken für Manuelle Arbeit bleibt bei schnellen Wiederholungen gefüllt."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.offline": [
+    {
+      "type": 0,
+      "value": "Die Ansicht für Offline-Zeit wurde überarbeitet."
+    }
+  ],
   "wiki.patch-notes.version-4.accessibility": [
     {
       "type": 0,

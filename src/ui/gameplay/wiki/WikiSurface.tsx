@@ -5,7 +5,7 @@ import { useIntl, type IntlShape, type MessageDescriptor } from 'react-intl'
 import { formatGameNumber } from '../../i18n/formatters'
 import type { EnabledLocale } from '../../i18n/localeRegistry'
 import { SECRET_REVEAL_ORDER } from '../secretRevealOrder'
-import { wikiMessages as messages } from './messages'
+import { recentPatchNotes, wikiMessages as messages } from './messages'
 import {
   WIKI_LORE_SECTIONS,
   WIKI_PATCH_NOTES,
@@ -498,10 +498,14 @@ function PatchNotesArticle() {
       <div className="wiki-surface__long-form-list">
         <section className="wiki-surface__section">
           <h3>{intl.formatMessage(messages.patchNotesMostRecent)}</h3>
-          <h4>{intl.formatMessage(messages.patchNotesVersion427)}</h4>
-          <ul className="wiki-surface__patch-note-list">
-            <li>{intl.formatMessage(messages.patchNotesVersion427Performance)}</li>
-          </ul>
+          {recentPatchNotes.map(({ heading, bullets }) => (
+            <Fragment key={heading.id}>
+              <h4>{intl.formatMessage(heading)}</h4>
+              <ul className="wiki-surface__patch-note-list">
+                {bullets.map(note => <li key={note.id}>{intl.formatMessage(note)}</li>)}
+              </ul>
+            </Fragment>
+          ))}
           <h4>{intl.formatMessage(messages.patchNotesVersion426)}</h4>
           <ul className="wiki-surface__patch-note-list">
             <li>{intl.formatMessage(messages.patchNotesVersion426Reality)}</li>
