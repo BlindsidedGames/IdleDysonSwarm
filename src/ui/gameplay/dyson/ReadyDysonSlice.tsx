@@ -2304,6 +2304,7 @@ function ReadyDysonSliceContent({
                 <TinkerSurface
                   gameSpeed={gameSpeed}
                   facts={tinker.value}
+                  solidProgressThresholdPerSecond={tinker.solidProgressThresholdPerSecond}
                   storedTime={storedTime}
                   dispatch={dispatchPlayer}
                 />

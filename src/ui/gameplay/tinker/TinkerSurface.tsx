@@ -1,4 +1,5 @@
 import { realTimeRate, realTimeDuration } from '../effectiveSpeed'
+import { CANONICAL_DYSON_PRESENTATION_TUNING } from '../../../simulation/canonicalDysonDerivation'
 import { manualFacilityPresentation } from '../skills/manualFacilityMessages'
 import { basicFacilityMessages as facilityMessages } from '../facilities/messages'
 import {
@@ -39,6 +40,7 @@ type ReadyTinker = Extract<
 export type TinkerFacts = ReadyTinker['value']
 
 export interface TinkerSurfaceProps {
+  readonly solidProgressThresholdPerSecond?: number
   readonly gameSpeed?: number
   readonly facts: TinkerFacts
   readonly storedTime?: UiRuntimeStoredTimeControls
@@ -51,6 +53,7 @@ const NO_JOB_SUBSCRIPTION = () => undefined
 const IDLE = () => false
 
 export function TinkerSurface({
+  solidProgressThresholdPerSecond = CANONICAL_DYSON_PRESENTATION_TUNING.solidProgressThresholdPerSecond,
   gameSpeed = 1,
   facts,
   storedTime,
@@ -95,7 +98,13 @@ export function TinkerSurface({
     onDispatchFailure: () => setFailure('runtime'),
   })
   const visualElapsedSeconds = facts.runtime.elapsedSeconds
-  const normalizedProgress = facts.runtime.cooldownSeconds > 0
+  const cyclesPerSecond = facts.runtime.cooldownSeconds > 0
+    ? realTimeRate(1 / facts.runtime.cooldownSeconds, gameSpeed)
+    : 0
+  // Keep fast repeats steady even when reduced motion disables interpolation.
+  const solid = facts.runtime.running && facts.runtime.repeat &&
+    cyclesPerSecond >= solidProgressThresholdPerSecond
+  const normalizedProgress = solid ? 1 : facts.runtime.cooldownSeconds > 0
     ? Math.min(
         1,
         Math.max(
@@ -108,15 +117,12 @@ export function TinkerSurface({
   const reducedMotion = usePrefersReducedMotion()
   useForwardProgressAnimation(progressFillRef, {
     canonicalProgress: normalizedProgress,
-    normalizedRatePerSecond:
-      facts.runtime.cooldownSeconds > 0
-        ? realTimeRate(1 / facts.runtime.cooldownSeconds, gameSpeed)
-        : 0,
-    active: facts.runtime.running,
+    normalizedRatePerSecond: cyclesPerSecond,
+    active: facts.runtime.running && !solid,
     wraps: facts.runtime.repeat,
     reducedMotion,
   })
-  const seconds = facts.runtime.running
+  const seconds = facts.runtime.running && !solid
     ? Math.max(
         0,
         facts.runtime.cooldownSeconds - visualElapsedSeconds,
@@ -220,7 +226,7 @@ export function TinkerSurface({
           </span>
         )}
         <span className="tinker-surface__progress-row">
-          <span className="tinker-surface__progress-track">
+          <span className="tinker-surface__progress-track" data-solid={solid}>
             <progress
               className="tinker-surface__progress"
               aria-label={intl.formatMessage(tinkerMessages.progress)}

@@ -186,6 +186,11 @@
   white-space: nowrap;
 }
 
+.tinker-surface__progress-track[data-solid='true'] .tinker-surface__hold-label {
+  color: #171418;
+  text-shadow: none;
+}
+
 .tinker-surface__failure {
   display: grid;
   gap: var(--space-1);

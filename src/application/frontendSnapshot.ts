@@ -944,6 +944,7 @@ export type FrontendTinkerRuntimeFacts =
   | {
       readonly status: 'ready'
       readonly value: CanonicalTinkerUiFacts
+      readonly solidProgressThresholdPerSecond?: number
     }
   | {
       readonly status: 'unavailable'
@@ -2403,6 +2404,8 @@ function selectRuntimeFacts(
       derived.dyson.status === 'ready'
         ? {
             status: 'ready',
+            solidProgressThresholdPerSecond:
+              context.dysonPresentationTuning?.solidProgressThresholdPerSecond,
             value: selectCanonicalTinkerUiFacts(
               state,
               context.tinker,
