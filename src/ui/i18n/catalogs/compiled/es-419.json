@@ -18874,6 +18874,30 @@
       "value": "Mejoras de rendimiento."
     }
   ],
+  "wiki.patch-notes.version-4-2-8": [
+    {
+      "type": 0,
+      "value": "Versión 4.2.8"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.challenges": [
+    {
+      "type": 0,
+      "value": "Añadimos dos Desafíos de Infinito, Presente y Minimalista."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.manual": [
+    {
+      "type": 0,
+      "value": "La barra de Trabajo manual se mantiene llena durante las repeticiones rápidas."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.offline": [
+    {
+      "type": 0,
+      "value": "Rediseñamos la pantalla de Tiempo sin conexión."
+    }
+  ],
   "wiki.patch-notes.version-4.accessibility": [
     {
       "type": 0,

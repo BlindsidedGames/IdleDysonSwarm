@@ -18874,6 +18874,30 @@
       "value": "性能优化。"
     }
   ],
+  "wiki.patch-notes.version-4-2-8": [
+    {
+      "type": 0,
+      "value": "版本 4.2.8"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.challenges": [
+    {
+      "type": 0,
+      "value": "新增“活在当下”和“极简主义者”两项无限挑战。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.manual": [
+    {
+      "type": 0,
+      "value": "快速重复手动劳动时，进度条会保持满格。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.offline": [
+    {
+      "type": 0,
+      "value": "重新设计了离线时间界面。"
+    }
+  ],
   "wiki.patch-notes.version-4.accessibility": [
     {
       "type": 0,

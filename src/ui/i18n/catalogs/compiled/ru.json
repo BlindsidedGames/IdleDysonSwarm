@@ -18874,6 +18874,30 @@
       "value": "Улучшения производительности."
     }
   ],
+  "wiki.patch-notes.version-4-2-8": [
+    {
+      "type": 0,
+      "value": "Версия 4.2.8"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.challenges": [
+    {
+      "type": 0,
+      "value": "Добавлены два испытания Бесконечности — «Настоящее время» и «Минималист»."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.manual": [
+    {
+      "type": 0,
+      "value": "При быстром повторении полоса «Ручной труд» остаётся заполненной."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.offline": [
+    {
+      "type": 0,
+      "value": "Обновлён экран «Время вне игры»."
+    }
+  ],
   "wiki.patch-notes.version-4.accessibility": [
     {
       "type": 0,

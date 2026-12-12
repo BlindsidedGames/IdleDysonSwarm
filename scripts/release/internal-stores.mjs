@@ -124,5 +124,8 @@ async function google() {
 }
 
 assert(['check','play','testflight'].includes(action) && (!flag || (flag==='--internal' && action!=='check')), 'Use check, play or testflight [--internal]')
+if (action === 'check' || flag === '--internal') {
+  execFileSync(process.execPath, ['--import', 'tsx', 'scripts/check-release-notes.ts'], {stdio:'inherit'})
+}
 if (action!=='play') await apple()
 if (action!=='testflight') await google()

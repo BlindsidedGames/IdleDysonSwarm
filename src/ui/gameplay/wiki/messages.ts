@@ -113,6 +113,10 @@ export const wikiMessages = defineMessages({
   quantumAdvice: { id: 'wiki.quantum.advice', defaultMessage: '<value>Quantum</value> upgrades open new systems and permanent efficiencies. Review each prerequisite and preview before committing to a reset.', description: 'Web-appropriate Quantum Leap planning guidance based on Unity Wiki intent.' },
 
   patchNotesMostRecent: { id: 'wiki.patch-notes.most-recent', defaultMessage: 'Most Recent', description: 'Heading for the latest Wiki patch notes.' },
+  patchNotesVersion428: { id: 'wiki.patch-notes.version-4-2-8', defaultMessage: 'Version 4.2.8', description: 'Version 4.2.8 release notes.' },
+  patchNotesVersion428Challenges: { id: 'wiki.patch-notes.version-4-2-8.challenges', defaultMessage: 'Added two Infinity Challenges, Present Day and Minimalist.', description: 'Version 4.2.8 release notes.' },
+  patchNotesVersion428Offline: { id: 'wiki.patch-notes.version-4-2-8.offline', defaultMessage: 'Redesigned the Offline Time screen.', description: 'Version 4.2.8 release notes.' },
+  patchNotesVersion428Manual: { id: 'wiki.patch-notes.version-4-2-8.manual', defaultMessage: 'The Manual Labour bar now stays solid during fast repeats.', description: 'Version 4.2.8 release notes.' },
   patchNotesVersion427: { id: 'wiki.patch-notes.version-4-2-7', defaultMessage: 'Version 4.2.7', description: 'Version 4.2.7 release notes.' },
   patchNotesVersion427Performance: { id: 'wiki.patch-notes.version-4-2-7.performance', defaultMessage: 'Performance improvements.', description: 'Version 4.2.7 release notes.' },
   patchNotesVersion426: { id: 'wiki.patch-notes.version-4-2-6', defaultMessage: 'Version 4.2.6', description: 'Version 4.2.6 release notes.' },
@@ -322,3 +326,19 @@ export const wikiMessages = defineMessages({
   serverMultiplier: { id: 'wiki.secrets.effect.server-multiplier', defaultMessage: 'Server multiplier', description: 'Secret effect label.' },
   planetMultiplier: { id: 'wiki.secrets.effect.planet-multiplier', defaultMessage: 'Planet multiplier', description: 'Secret effect label.' },
 } as const satisfies Record<string, MessageDescriptor>)
+
+// Newest first. Release validation reads the same entries as the Wiki.
+export const recentPatchNotes = [
+  {
+    heading: wikiMessages.patchNotesVersion428,
+    bullets: [
+      wikiMessages.patchNotesVersion428Challenges,
+      wikiMessages.patchNotesVersion428Offline,
+      wikiMessages.patchNotesVersion428Manual,
+    ],
+  },
+  {
+    heading: wikiMessages.patchNotesVersion427,
+    bullets: [wikiMessages.patchNotesVersion427Performance],
+  },
+] as const
