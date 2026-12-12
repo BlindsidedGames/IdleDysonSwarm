@@ -960,6 +960,11 @@ function ReadyDysonSliceContent({
   const storyActive = route === 'story'
   const wikiActive = route === 'wiki'
   const offlineTimeActive = route === 'offline-time'
+  const presentDayInHeader = offlineTimeActive && activeChallenge === 'present-day'
+  const openActiveChallenge = () => {
+    setChallengeFocusRequest(request => request + 1)
+    navigateTo('challenges')
+  }
   const statisticsActive = route === 'statistics'
   const storeActive = route === 'store'
   const debugActive = route === 'debug'
@@ -2073,6 +2078,7 @@ function ReadyDysonSliceContent({
                                       }
                                     >
                                       <OfflineTimeSurface
+                                        onOpenPresentDay={presentDayInHeader ? openActiveChallenge : undefined}
                                         locale={locale}
                                         resources={gameplay.resources.time}
                                         previews={gameplay.previews.time}
@@ -2204,7 +2210,7 @@ function ReadyDysonSliceContent({
             : undefined
       }
       persistentNotice={
-        showOverflowNotice || activeChallenge != null ? (
+        showOverflowNotice || (activeChallenge != null && !presentDayInHeader) ? (
           <>
             {showOverflowNotice ? (
               <div className="dyson-overflow-notice" role="status">
@@ -2214,13 +2220,10 @@ function ReadyDysonSliceContent({
                 </button>
               </div>
             ) : null}
-            {activeChallenge != null ? (
+            {activeChallenge != null && !presentDayInHeader ? (
               <ActiveChallengeMarker
                 challengeId={activeChallenge}
-                onOpen={() => {
-                  setChallengeFocusRequest(request => request + 1)
-                  navigateTo('challenges')
-                }}
+                onOpen={openActiveChallenge}
               />
             ) : null}
           </>

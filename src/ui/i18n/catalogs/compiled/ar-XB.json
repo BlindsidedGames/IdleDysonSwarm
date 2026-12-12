@@ -10892,7 +10892,7 @@
     },
     {
       "type": 0,
-      "value": "∀nʇoɯɐʇıou"
+      "value": "∀nʇo ᴚǝsnɯǝ"
     },
     {
       "type": 0,
@@ -10994,7 +10994,7 @@
     },
     {
       "type": 0,
-      "value": "∩sǝ ʍɥıʅǝ ɹnuuıuƃ"
+      "value": "⊥ıɯǝ nsǝp"
     },
     {
       "type": 0,
@@ -11008,7 +11008,7 @@
     },
     {
       "type": 0,
-      "value": "Ԑoosʇ pnɹɐʇıou"
+      "value": "Ԑoosʇ ʅɐsʇs"
     },
     {
       "type": 0,
@@ -11367,6 +11367,20 @@
       "value": "‬"
     }
   ],
+  "offline-time.empty": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ǝɯdʇʎ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
   "offline-time.error-code": [
     {
       "type": 0,
@@ -11509,6 +11523,20 @@
     {
       "type": 0,
       "value": "Ԁɹǝdɐɹıuƃ sıɯnʅɐʇıou…"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "offline-time.present-day-active": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԁɹǝsǝuʇ ᗡɐʎ ɐɔʇıʌǝ"
     },
     {
       "type": 0,
@@ -12025,6 +12053,20 @@
     {
       "type": 0,
       "value": "⊥ıɯǝ sıɯnʅɐʇǝp"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "offline-time.unavailable": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∩uɐʌɐıʅɐqʅǝ"
     },
     {
       "type": 0,

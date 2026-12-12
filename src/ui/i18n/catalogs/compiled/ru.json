@@ -5688,7 +5688,7 @@
   "offline-time.auto-resume": [
     {
       "type": 0,
-      "value": "При возвращении"
+      "value": "Автовозобновление"
     }
   ],
   "offline-time.auto-resume-last": [
@@ -5734,13 +5734,13 @@
   "offline-time.boost-drain-label": [
     {
       "type": 0,
-      "value": "Расход при ускорении"
+      "value": "Расход времени"
     }
   ],
   "offline-time.boost-duration-label": [
     {
       "type": 0,
-      "value": "Длительность ускорения"
+      "value": "Хватит на"
     }
   ],
   "offline-time.boost-explanation": [
@@ -5903,6 +5903,12 @@
       "value": "Заполните хранилище офлайн-времени, чтобы удвоить его ёмкость."
     }
   ],
+  "offline-time.empty": [
+    {
+      "type": 0,
+      "value": "Пусто"
+    }
+  ],
   "offline-time.error-code": [
     {
       "type": 0,
@@ -5969,6 +5975,12 @@
     {
       "type": 0,
       "value": "Подготовка симуляции…"
+    }
+  ],
+  "offline-time.present-day-active": [
+    {
+      "type": 0,
+      "value": "«Настоящее время» активно"
     }
   ],
   "offline-time.processing": [
@@ -6213,6 +6225,12 @@
     {
       "type": 0,
       "value": "Смоделированное время"
+    }
+  ],
+  "offline-time.unavailable": [
+    {
+      "type": 0,
+      "value": "Недоступно"
     }
   ],
   "pwa.update.accept": [

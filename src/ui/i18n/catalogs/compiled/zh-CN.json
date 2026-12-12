@@ -5688,7 +5688,7 @@
   "offline-time.auto-resume": [
     {
       "type": 0,
-      "value": "返回时"
+      "value": "自动恢复"
     }
   ],
   "offline-time.auto-resume-last": [
@@ -5734,13 +5734,13 @@
   "offline-time.boost-drain-label": [
     {
       "type": 0,
-      "value": "加速时消耗"
+      "value": "时间消耗"
     }
   ],
   "offline-time.boost-duration-label": [
     {
       "type": 0,
-      "value": "加速时长"
+      "value": "加速剩余时间"
     }
   ],
   "offline-time.boost-explanation": [
@@ -5903,6 +5903,12 @@
       "value": "填满离线时间存储即可将容量翻倍。"
     }
   ],
+  "offline-time.empty": [
+    {
+      "type": 0,
+      "value": "已用完"
+    }
+  ],
   "offline-time.error-code": [
     {
       "type": 0,
@@ -5969,6 +5975,12 @@
     {
       "type": 0,
       "value": "正在准备模拟…"
+    }
+  ],
+  "offline-time.present-day-active": [
+    {
+      "type": 0,
+      "value": "活在当下进行中"
     }
   ],
   "offline-time.processing": [
@@ -6213,6 +6225,12 @@
     {
       "type": 0,
       "value": "已模拟时间"
+    }
+  ],
+  "offline-time.unavailable": [
+    {
+      "type": 0,
+      "value": "不可用"
     }
   ],
   "pwa.update.accept": [

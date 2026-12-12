@@ -5688,7 +5688,7 @@
   "offline-time.auto-resume": [
     {
       "type": 0,
-      "value": "Ao voltar"
+      "value": "Retomada automática"
     }
   ],
   "offline-time.auto-resume-last": [
@@ -5734,7 +5734,7 @@
   "offline-time.boost-drain-label": [
     {
       "type": 0,
-      "value": "Uso durante o impulso"
+      "value": "Tempo usado"
     }
   ],
   "offline-time.boost-duration-label": [
@@ -5903,6 +5903,12 @@
       "value": "Encha seu armazenamento de tempo offline para dobrar a capacidade."
     }
   ],
+  "offline-time.empty": [
+    {
+      "type": 0,
+      "value": "Vazio"
+    }
+  ],
   "offline-time.error-code": [
     {
       "type": 0,
@@ -5969,6 +5975,12 @@
     {
       "type": 0,
       "value": "Preparando a simulação…"
+    }
+  ],
+  "offline-time.present-day-active": [
+    {
+      "type": 0,
+      "value": "Presente ativo"
     }
   ],
   "offline-time.processing": [
@@ -6213,6 +6225,12 @@
     {
       "type": 0,
       "value": "Tempo simulado"
+    }
+  ],
+  "offline-time.unavailable": [
+    {
+      "type": 0,
+      "value": "Indisponível"
     }
   ],
   "pwa.update.accept": [

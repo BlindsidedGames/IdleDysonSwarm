@@ -5688,19 +5688,19 @@
   "offline-time.auto-resume": [
     {
       "type": 0,
-      "value": "Bei Rückkehr"
+      "value": "Automatisch fortsetzen"
     }
   ],
   "offline-time.auto-resume-last": [
     {
       "type": 0,
-      "value": "Letzte Geschwindigkeit"
+      "value": "Letztes Tempo"
     }
   ],
   "offline-time.auto-resume-max": [
     {
       "type": 0,
-      "value": "Maximale Geschwindigkeit"
+      "value": "Max. Tempo"
     }
   ],
   "offline-time.auto-resume-off": [
@@ -5734,7 +5734,7 @@
   "offline-time.boost-drain-label": [
     {
       "type": 0,
-      "value": "Bei aktivem Boost"
+      "value": "Verbrauch"
     }
   ],
   "offline-time.boost-duration-label": [
@@ -5903,6 +5903,12 @@
       "value": "Fülle deinen Offline-Zeitspeicher, um seine Kapazität zu verdoppeln."
     }
   ],
+  "offline-time.empty": [
+    {
+      "type": 0,
+      "value": "Leer"
+    }
+  ],
   "offline-time.error-code": [
     {
       "type": 0,
@@ -5969,6 +5975,12 @@
     {
       "type": 0,
       "value": "Simulation wird vorbereitet…"
+    }
+  ],
+  "offline-time.present-day-active": [
+    {
+      "type": 0,
+      "value": "Gegenwart aktiv"
     }
   ],
   "offline-time.processing": [
@@ -6213,6 +6225,12 @@
     {
       "type": 0,
       "value": "Simulierte Zeit"
+    }
+  ],
+  "offline-time.unavailable": [
+    {
+      "type": 0,
+      "value": "Nicht verfügbar"
     }
   ],
   "pwa.update.accept": [

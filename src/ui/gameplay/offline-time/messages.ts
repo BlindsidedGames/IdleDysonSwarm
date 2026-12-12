@@ -1,7 +1,7 @@
 import { defineMessages } from 'react-intl'
 
 export const offlineTimeMessages = defineMessages({
-  autoResume: { id: 'offline-time.auto-resume', defaultMessage: 'Automation' },
+  autoResume: { id: 'offline-time.auto-resume', defaultMessage: 'Auto Resume' },
   autoResumeOff: { id: 'offline-time.auto-resume-off', defaultMessage: 'Off' },
   autoResumeLast: { id: 'offline-time.auto-resume-last', defaultMessage: 'Last speed' },
   autoResumeMax: { id: 'offline-time.auto-resume-max', defaultMessage: 'Max speed' },
@@ -11,6 +11,9 @@ export const offlineTimeMessages = defineMessages({
   boostStored: { id: 'offline-time.boost-stored', defaultMessage: 'Stored time' },
   boostSpeed: { id: 'offline-time.boost-speed', defaultMessage: 'Game speed' },
   boostSelected: { id: 'offline-time.boost-selected', defaultMessage: 'Selected speed' },
+  empty: { id: 'offline-time.empty', defaultMessage: 'Empty' },
+  unavailable: { id: 'offline-time.unavailable', defaultMessage: 'Unavailable' },
+  presentDayActive: { id: 'offline-time.present-day-active', defaultMessage: 'Present Day active' },
   boostPaused: { id: 'offline-time.boost-paused', defaultMessage: 'Paused' },
   boostExplanation: { id: 'offline-time.boost-explanation', defaultMessage: 'Use stored time to speed up active play.' },
   boostTitle: { id: 'offline-time.boost-title', defaultMessage: 'Offline Boost' },
@@ -18,9 +21,9 @@ export const offlineTimeMessages = defineMessages({
   boostStart: { id: 'offline-time.boost-start', defaultMessage: 'Start Boost' },
   boostPause: { id: 'offline-time.boost-pause', defaultMessage: 'Pause Boost' },
   boostRunning: { id: 'offline-time.boost-running', defaultMessage: 'Running at {multiplier}×' },
-  boostDrainLabel: { id: 'offline-time.boost-drain-label', defaultMessage: 'Use while running' },
+  boostDrainLabel: { id: 'offline-time.boost-drain-label', defaultMessage: 'Time used' },
   boostDrain: { id: 'offline-time.boost-drain', defaultMessage: '{seconds}s per second' },
-  boostDurationLabel: { id: 'offline-time.boost-duration-label', defaultMessage: 'Boost duration' },
+  boostDurationLabel: { id: 'offline-time.boost-duration-label', defaultMessage: 'Boost lasts' },
   boostDetails: { id: 'offline-time.boost-details', defaultMessage: 'Details' },
   boostStack: { id: 'offline-time.boost-stack', defaultMessage: 'Only extra time uses the bank. Double Time stacks separately.' },
   quickAmounts: { id: 'offline-time.quick-amounts', defaultMessage: 'Quick actions (minutes)', description: 'Three device-local quick action amounts.' },

@@ -5688,7 +5688,7 @@
   "offline-time.auto-resume": [
     {
       "type": 0,
-      "value": "復帰時"
+      "value": "自動再開"
     }
   ],
   "offline-time.auto-resume-last": [
@@ -5734,13 +5734,13 @@
   "offline-time.boost-drain-label": [
     {
       "type": 0,
-      "value": "加速中の消費"
+      "value": "消費時間"
     }
   ],
   "offline-time.boost-duration-label": [
     {
       "type": 0,
-      "value": "加速可能時間"
+      "value": "ブースト残り時間"
     }
   ],
   "offline-time.boost-explanation": [
@@ -5903,6 +5903,12 @@
       "value": "オフライン時間の貯蔵を満たすと容量を倍増できます。"
     }
   ],
+  "offline-time.empty": [
+    {
+      "type": 0,
+      "value": "空"
+    }
+  ],
   "offline-time.error-code": [
     {
       "type": 0,
@@ -5969,6 +5975,12 @@
     {
       "type": 0,
       "value": "シミュレーションを準備中…"
+    }
+  ],
+  "offline-time.present-day-active": [
+    {
+      "type": 0,
+      "value": "今この時に挑戦中"
     }
   ],
   "offline-time.processing": [
@@ -6213,6 +6225,12 @@
     {
       "type": 0,
       "value": "シミュレートした時間"
+    }
+  ],
+  "offline-time.unavailable": [
+    {
+      "type": 0,
+      "value": "使用不可"
     }
   ],
   "pwa.update.accept": [

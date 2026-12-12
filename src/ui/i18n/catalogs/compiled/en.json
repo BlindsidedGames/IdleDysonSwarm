@@ -5688,7 +5688,7 @@
   "offline-time.auto-resume": [
     {
       "type": 0,
-      "value": "Automation"
+      "value": "Auto Resume"
     }
   ],
   "offline-time.auto-resume-last": [
@@ -5734,13 +5734,13 @@
   "offline-time.boost-drain-label": [
     {
       "type": 0,
-      "value": "Use while running"
+      "value": "Time used"
     }
   ],
   "offline-time.boost-duration-label": [
     {
       "type": 0,
-      "value": "Boost duration"
+      "value": "Boost lasts"
     }
   ],
   "offline-time.boost-explanation": [
@@ -5903,6 +5903,12 @@
       "value": "Fill your offline time storage to double its capacity."
     }
   ],
+  "offline-time.empty": [
+    {
+      "type": 0,
+      "value": "Empty"
+    }
+  ],
   "offline-time.error-code": [
     {
       "type": 0,
@@ -5969,6 +5975,12 @@
     {
       "type": 0,
       "value": "Preparing simulation…"
+    }
+  ],
+  "offline-time.present-day-active": [
+    {
+      "type": 0,
+      "value": "Present Day active"
     }
   ],
   "offline-time.processing": [
@@ -6213,6 +6225,12 @@
     {
       "type": 0,
       "value": "Time simulated"
+    }
+  ],
+  "offline-time.unavailable": [
+    {
+      "type": 0,
+      "value": "Unavailable"
     }
   ],
   "pwa.update.accept": [

@@ -2389,7 +2389,7 @@
     "description": "Stored Time cancellation feedback only when the app entered the background."
   },
   "offline-time.auto-resume": {
-    "defaultMessage": "Automation"
+    "defaultMessage": "Auto Resume"
   },
   "offline-time.auto-resume-last": {
     "defaultMessage": "Last speed"
@@ -2411,10 +2411,10 @@
     "defaultMessage": "{seconds}s per second"
   },
   "offline-time.boost-drain-label": {
-    "defaultMessage": "Use while running"
+    "defaultMessage": "Time used"
   },
   "offline-time.boost-duration-label": {
-    "defaultMessage": "Boost duration"
+    "defaultMessage": "Boost lasts"
   },
   "offline-time.boost-explanation": {
     "defaultMessage": "Use stored time to speed up active play."
@@ -2498,6 +2498,9 @@
     "defaultMessage": "Fill your offline time storage to double its capacity.",
     "description": "Explains the Unity Offline Time capacity upgrade."
   },
+  "offline-time.empty": {
+    "defaultMessage": "Empty"
+  },
   "offline-time.error-code": {
     "defaultMessage": "(Error code: {code})",
     "description": "Stable technical error code appended to Offline Time feedback for support."
@@ -2537,6 +2540,9 @@
   "offline-time.preparing": {
     "defaultMessage": "Preparing simulation…",
     "description": "Status shown while a Stored Time job is being admitted or finalized."
+  },
+  "offline-time.present-day-active": {
+    "defaultMessage": "Present Day active"
   },
   "offline-time.processing": {
     "defaultMessage": "Simulating…",
@@ -2673,6 +2679,9 @@
   "offline-time.time-simulated": {
     "defaultMessage": "Time simulated",
     "description": "Completed Stored Time summary label for processed game time."
+  },
+  "offline-time.unavailable": {
+    "defaultMessage": "Unavailable"
   },
   "pwa.update.accept": {
     "defaultMessage": "Save and update",
