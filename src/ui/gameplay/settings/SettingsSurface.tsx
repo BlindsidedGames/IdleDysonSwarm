@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core'
 import { orientationAvailable, readOrientationPreference, applyOrientationPreference, type OrientationPreference } from '../../../platform/screenOrientation'
 import { challengeMessages } from '../infinity/challengeMessages'
 import { navigationAssets } from '../shell/navigationAssets'
@@ -1203,7 +1204,8 @@ export function SettingsSurface({
                     ref={importInputRef}
                     className="settings-surface__file-input"
                     type="file"
-                    accept=".idsw,.txt,text/plain"
+                    // Android providers can label .idsw as binary. Let the save preview validate it.
+                    accept={Capacitor.getPlatform() === 'android' ? undefined : '.idsw,.txt,text/plain'}
                     tabIndex={-1}
                     aria-hidden="true"
                     onChange={(event) => {
