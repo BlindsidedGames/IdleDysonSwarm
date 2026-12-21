@@ -1,39 +1,71 @@
-﻿---
-description: Turn local working-tree changes into a clean record on the default branch by committing, creating a PR, and squash-merging.
+---
+description: Start an IDS feature branch and take reviewed work through a pull request to main.
 ---
 
-# Git Auto PR ("/git commit")
+# IDS Git workflow
 
-Goal: turn local working-tree changes into a clean record on the default branch.
+Follow [AGENTS.md](../../AGENTS.md) for testing, UI and release requirements.
+For `/git commit`, use the PR and squash-merge steps below. Respect any
+narrower request, including review only, parking or no merge.
 
-## Preflight
-1. Confirm repo root: `git rev-parse --show-toplevel`.
-2. Inspect local changes: `git status -sb` and `git diff --stat`.
-3. Fetch remotes: `git fetch origin`.
-4. Confirm GitHub CLI access: `gh auth status` and `gh repo view`.
+## Start or resume
 
-## Understand Changes and Draft Messages
-5. Review `git diff` (and `git diff --cached` if needed).
-6. Draft:
-   - PR title / commit subject in Conventional Commit style.
-   - PR body / commit body with what changed, why, test notes, and risks.
+Check the checkout, both remote URLs, local changes (including staged files)
+and existing worktrees before editing. Use `BlindsidedGames/IdleDysonSwarm`
+for branches and PRs. The examples assume that remote is `origin`.
 
-## Test Context
-7. From the repository root, run the proportionate automated gates, including `npm run data:check`, focused tests, lint, and the production/native build where relevant.
+```sh
+git rev-parse --show-toplevel
+git remote -v
+git status -sb
+git worktree list
+git fetch origin main
+```
 
-## Execute
-8. Create and checkout branch `codex/<slug>` derived from PR title.
-9. Stage only the reviewed paths in scope; inspect the staged diff before committing.
-10. Commit with drafted message.
-11. Push branch.
-12. Create PR to default branch via `gh pr create --title "..." --body "..."`.
-13. Merge with squash via `gh pr merge --squash --delete-branch`.
-   - If blocked by branch rules, enable auto-merge and report block reason.
+Resume the task's existing checkout and PR if present. For a new task, replace
+`save-picker` with a short descriptive slug and choose **one** path.
 
-## Report Back
-Always report:
-- Branch name used.
-- Commit SHA and exact message.
-- PR URL and exact title/body.
-- Merge result and final SHA.
-- Testing context.
+- Free primary checkout on `main` — run
+  `git switch --no-track -c Matt/save-picker origin/main`.
+- Busy checkout, unrelated edits or parallel work — run
+  `git worktree add --no-track -b Matt/save-picker ../ids-save-picker origin/main`
+  with an unused sibling path. Work in that directory for the rest of the task.
+
+If already in a dedicated detached worktree, check its base and any local
+commits before attaching a feature branch. Preserve existing work.
+
+## Verify in IDS
+
+Install locked dependencies with `npm ci` in a fresh checkout when needed.
+Run `npm run dev` there for browser playtests. Use the URL Vite prints and
+a distinct port for parallel previews. Use disposable profiles and fixture
+saves. A separate directory does not isolate browser storage or native saves.
+For platform-specific changes exercise the affected host where available.
+
+Review the diff against fetched `origin/main`. Run relevant checks from
+[Verify shared runtime](../../.github/workflows/verify-pr.yml). The only
+approved automated test command is `npm run test:save-safety`. Record what
+was checked in the game and any gaps. Keep generated builds, private saves
+and credentials out of the PR.
+
+## Integrate on sign-off
+
+1. Recheck branch, status and remote. Stage only owned changes and review
+   `git diff --cached` and `git diff --cached --check`. Commit with a concise
+   conventional subject and explain the reason for the change.
+2. Push the feature branch with upstream tracking. Open or reuse its PR to
+   `main`. Include the change, rationale, verification and remaining risks.
+3. Check the exact head, base, reviews, conflicts and CI. If either branch
+   moves, review the combined result and repeat affected checks. Once ready,
+   use `gh pr merge <number> --squash --match-head-commit <reviewed-sha>`.
+4. Fetch `main`, verify the merged PR head and resulting commit on
+   `origin/main`, and check the push workflow. Sync the primary checkout
+   only when idle and safe, using a fast-forward only.
+5. Follow `$finish` for requested cleanup. Check ownership, ignored files,
+   active processes and branch tips first. Remove only this task's clean,
+   idle linked checkout and verified merged branches. Preserve the primary
+   checkout, other work and reusable local data.
+
+Report the PR, merge SHA, verification and cleanup. If blocked, preserve
+the work and give the checkout, branch, commit, pending edits and next step.
+Releases follow the separate [internal release runbook](../../docs/platform/internal-release.md).
