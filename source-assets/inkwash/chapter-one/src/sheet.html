@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f1e2c6">
+<title>Idle Dyson Swarm · Chapter I</title>
+<style>/*-style-*/</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="definitions" aria-hidden="true" width="0" height="0">
+ <symbol id="four" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+ <symbol id="arrow" viewBox="0 0 35 20"><path d="M1 10h31m-9-8c2.5 4.3 5.3 6.4 10 8-4.7 1.6-7.5 3.7-10 8"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 1 1.5 7M4 4v6h6"/></symbol>
+ <symbol id="star" viewBox="0 0 184 26">
+   <path fill="currentColor" stroke="none" d="M1 13 65 12 73 13 65 14ZM183 13 119 12 111 13 119 14ZM92 0Q93 12 104 13Q93 14 92 26Q91 14 80 13Q91 12 92 0M75 13l2-2 2 2-2 2zm30 0 2-2 2 2-2 2z"/>
+   <ellipse cx="92" cy="13" rx="14.5" ry="4.3" stroke-width=".85" transform="rotate(-30 92 13)"/>
+ </symbol>
+</svg>
+<main id="book" aria-label="Idle Dyson Swarm, Chapter 1">
+ <header>
+  <button class="symbol" id="showPages" title="Chapter overview" aria-label="Chapter overview" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#four"/></svg></button>
+  <h1><span>Chapter I</span></h1>
+  <button class="symbol" id="settings" title="Text and ink settings" aria-label="Text and ink settings" aria-haspopup="dialog">Aa</button>
+ </header>
+ <div id="viewport">
+  <div id="page">
+   <div id="painting" role="img"><canvas width="1254" height="1254"></canvas></div>
+   <div id="caption">
+    <svg class="ornament" viewBox="0 0 184 26" aria-hidden="true"><use href="#star"/></svg>
+    <div id="verse"><p id="story" aria-live="polite" aria-atomic="true"></p></div>
+   </div>
+  </div>
+ </div>
+ <footer>
+  <button class="plain" id="skip">Skip</button>
+  <button id="measure" title="Chapter overview" aria-haspopup="dialog"><span id="progress" aria-hidden="true"></span><span id="fraction"></span></button>
+  <div class="turn">
+   <button id="prev" class="symbol" title="Back" aria-label="Previous still"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+   <button id="next"><span>Next</span><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+ </footer>
+</main>
+<dialog id="gallery" aria-labelledby="galleryTitle">
+ <div class="dialogBar"><h2 id="galleryTitle">Chapter I</h2><button class="symbol close" aria-label="Return to story"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+ <div id="tiles"></div>
+ <div class="dialogActions"><button class="plain" id="toPlan">Storyboard</button><button id="restart" class="solid">Read from the start</button></div>
+</dialog>
+<dialog id="editor" aria-labelledby="editorTitle">
+ <div class="dialogBar"><h2 id="editorTitle">Text &amp; ink</h2><button class="symbol close" aria-label="Close settings"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+ <div class="editorBody">
+  <form id="adjust">
+   <label for="size">Text size <output id="scale"></output></label>
+   <input type="range" min="85" max="150" step="5" value="100" id="size">
+   <div class="selectPair">
+   <label>Type<select id="type"><option value="book">Book</option><option value="game">Lexend</option></select></label>
+   <label>Ink wash<select id="speed"><option value="0">Off</option><option value="0.55">Quick</option><option value="1" selected>Standard</option><option value="1.6">Slow</option></select></label>
+   </div>
+  </form>
+  <div class="copybar"><label for="words" id="editName">Passage</label><button class="plain" id="restore">Restore original</button></div>
+  <textarea rows="4" id="words" maxlength="1200" spellcheck="true"></textarea>
+  <p class="hint">Save the text alone or a copy of the reader with your changes.</p>
+ </div>
+ <div class="dialogActions"><button class="plain" id="save">Save text</button><button class="plain" id="saveReader">Save reader</button><button id="again" class="solid"><svg aria-hidden="true"><use href="#repeat"/></svg>Replay</button></div>
+</dialog>
+<script id="data" type="application/json">/*-data-*/</script>
+<script type="text/plain" id="shader">/*-shader-*/</script>
+<script>
+'use strict'
+const {plates,chapter:chap,stock,review={}}=JSON.parse(document.getElementById('data').textContent)
+/*-ink-*/
+/*-reader-*/
+</script>
+</body>
+</html>

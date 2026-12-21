@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Character references · Idle Dyson Swarm</title>
+<!-- Lexend is distributed under the SIL Open Font License. See ../../../src/ui/assets/OFL-Lexend.txt. -->
+<style>
+@font-face{font-family:Lexend;font-weight:400;font-display:swap;src:url(../../../src/ui/assets/Lexend-Regular.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:600;font-display:swap;src:url(../../../src/ui/assets/Lexend-SemiBold.woff2) format("woff2")}
+:root{--paper:#faf7ef;--ink:#30231a;--mute:#695a4b;--line:#d6caba;--russet:#934712;--green:#075856;--wash:#efe7d7;--purple:#774d75;--large:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;font:400 15px/1.5 Lexend,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+img,svg{display:block}
+button,select,a{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,a{color:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:0;padding:0}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:3px;z-index:2}
+[hidden]{display:none!important}
+.page{max-width:1480px;margin:0 auto;padding:clamp(22px,3.8vh,46px) clamp(22px,4vw,68px) 24px}
+header,.bar,.tools,nav,.line,.caption,.views,.under,.step,.topline{display:flex;align-items:center}
+header{border-bottom:1px solid #ad9980;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:clamp(20px,3.4vh,38px)}
+.eyebrow,.num,.section,.tiny{font-size:11px;font-weight:600;letter-spacing:.145em;line-height:1.4;text-transform:uppercase}
+.eyebrow{color:var(--russet);letter-spacing:.2em;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:23px;height:1px;background:var(--russet)}
+h1,h2,p{margin:0}
+h1{font:400 clamp(33px,4vw,54px)/1.11 var(--large);letter-spacing:-.04em;margin:6px 0 17px}
+nav{align-self:flex-end;gap:30px}
+nav a{display:flex;align-items:center;justify-content:center;min-height:54px;gap:9px;border-bottom:3px solid transparent;position:relative;bottom:-1px;font-size:15px;color:var(--mute)}
+nav a.active{border-color:var(--green);color:var(--green);font-weight:600}
+a:hover,button:hover{color:var(--green)}
+svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex-shrink:0}
+.layout{display:grid;grid-template-columns:clamp(221px,20vw,272px) minmax(0,1fr);gap:clamp(24px,3.4vw,55px)}
+aside{align-self:start;position:sticky;top:16px}
+.section{color:var(--mute);display:flex;gap:12px;align-items:center;margin:0 0 8px}
+.section~.section{margin-top:21px}
+.section:after{content:"";height:1px;flex:1;background:var(--line)}
+.section.study{color:var(--purple)}
+.item{display:flex;align-items:center;position:relative;gap:12px;margin:1px 0;padding:6px 8px 6px 10px;min-height:55px;border-left:3px solid transparent;color:#423326;font-size:14px;line-height:1.25}
+.item:hover{background:#f3eddf}
+.item.active{background:var(--wash);border-left-color:var(--green);color:var(--green);font-weight:600}
+.thumb{display:block;width:49px;aspect-ratio:1;overflow:hidden;background:#ffe6c5;flex-shrink:0;border-radius:2px}
+.thumb img,.tile img{width:100%;height:100%;object-fit:cover}.thumb img{object-position:center 22%}
+#mobileNav{display:none}
+main{min-width:0}
+.bar{justify-content:space-between;gap:12px;min-height:54px;margin-bottom:15px}
+.num{color:var(--russet);letter-spacing:.12em;font-size:12px;display:block;white-space:nowrap}
+h2{font:400 clamp(29px,2.7vw,40px)/1.1 var(--large);letter-spacing:-.032em}
+.line{gap:16px;min-width:0}
+.tools{gap:10px;justify-content:flex-end;flex-shrink:0}
+.step{gap:4px}
+.square{border:1px solid #cdbfae;border-radius:5px;width:44px;height:44px;display:grid;place-items:center}
+.square:hover{background:var(--wash);border-color:#aa9688}
+.plate{display:block;width:fit-content;max-width:100%;cursor:zoom-in;position:relative;background:#ffe5c1;border-radius:3px;overflow:hidden;margin-inline:auto;box-shadow:0 1px 2px #60401918,0 9px 25px #6040190c}
+.plate img{max-width:100%;max-height:max(395px,calc(100svh - 345px));height:auto;width:auto;object-fit:contain}
+.plate:after,.tile:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #7b4e2317;pointer-events:none}
+.expand{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:44px;height:44px;background:#fffcf1e0;border:1px solid #96784c57;border-radius:50%;color:var(--ink)}
+.plate:hover .expand,.tile:hover .expand{color:var(--green);background:#fffdf6;border-color:var(--green)}
+.under{justify-content:space-between;gap:10px 24px;align-items:flex-start;padding:18px 0 0}
+#notes{font:400 clamp(18px,1.55vw,22px)/1.43 var(--large);max-width:61ch;text-wrap:pretty}
+.link{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:14px;flex-shrink:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#729d93}
+.link:hover{text-decoration-thickness:2px}
+.link svg{width:17px}
+.views{flex-wrap:wrap;justify-content:flex-start;gap:0 4px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.views a{display:inline-flex;align-items:center;justify-content:center;font-size:14px;padding:0 14px;min-height:44px;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--mute)}
+.views a:hover{color:var(--green)}
+.views a.active{border-color:var(--green);color:var(--green);font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.3vw,18px);margin:0 auto}
+.pair.age{max-width:max(515px,calc((100svh - 453px)*1.36))}
+.pair.scenes .tile[data-id="bot"]{aspect-ratio:3/2;margin-block:calc(100% / 6)}
+.pair.scenes{max-width:max(580px,calc((100svh - 415px)*2))}
+.cell{min-width:0}
+.tile{display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;cursor:zoom-in;background:#ffe4bb;border-radius:3px}
+.age .tile{aspect-ratio:2/3}
+.pair.age.profile .tile{aspect-ratio:0.623}
+.pair.age.profile .tile img{object-position:right center}
+.pair.age.profile{width:93.5%}
+.bots .tile{aspect-ratio:3/2}
+.tile img{position:absolute;left:0;top:0}
+.caption{line-height:1.4;font-size:14px;justify-content:center;margin-top:10px;gap:7px;text-align:center;flex-wrap:wrap}
+.caption b{font-weight:600}
+.caption .study{font-style:italic;color:var(--purple)}
+#compare+.under{border-top:1px solid var(--line);margin-top:20px}
+#compare[hidden]+.under{border:0;margin-top:0}
+dialog{border:0;padding:0;background:#211a15;color:#fff9ec;width:100%;max-width:100%;height:100%;max-height:100%;overflow:hidden}
+dialog::backdrop{background:#211a15}
+body:has(dialog[open]){overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+.topline{justify-content:space-between;min-height:64px;padding:10px 20px;gap:14px;border-bottom:1px solid #f4ddb32a}
+.topline label{font-size:16px}
+.topline button{color:inherit;border-color:#a38b70}
+.topline button:hover{background:#584536;color:#fff}
+#zoom{min-height:44px;border:1px solid #a38b70;border-radius:4px;padding:0 14px;min-width:80px}
+#scroll{display:grid;align-items:center;justify-content:safe center;min-height:0;overflow:auto;flex:1;overscroll-behavior:contain;cursor:zoom-in}
+#zoomArt{display:block;max-width:100vw;max-height:calc(100dvh - 76px);object-fit:contain;user-select:none}
+#scroll.large{cursor:zoom-out;justify-content:start}
+#scroll.large #zoomArt{width:max(150vw,var(--original));max-width:none;max-height:none;object-fit:fill}
+@media(min-width:1500px) and (min-height:1090px){.item{min-height:73px}.thumb{width:60px}}
+@media(max-height:850px) and (min-width:851px){
+.page{padding-top:18px} h1{font-size:38px;margin-bottom:12px}header{margin-bottom:18px}.section~.section{margin-top:16px}.item{min-height:48px;padding-block:4px}.thumb{width:42px}
+.plate img{max-height:max(350px,calc(100svh - 285px))}.pair.age{max-width:max(420px,calc((100svh - 387px)*1.36))}.bar{margin-bottom:10px}.under{padding-top:14px}}
+@media(max-width:1040px){.layout{grid-template-columns:208px minmax(0,1fr);gap:23px}.item{font-size:13px;gap:9px;padding-left:6px}.under{flex-wrap:wrap}.link{min-height:44px}.bar{margin-bottom:11px}.line{gap:10px}.num{font-size:11px}.views a{padding:0 10px}}
+@media(max-width:850px){
+.page{padding:24px clamp(16px,4vw,30px)}.layout{display:flex;flex-direction:column;gap:14px}aside{display:none}
+#mobileNav{display:block;position:relative;min-width:0;flex:1}main .bar .line{display:none}select{appearance:none;width:100%;min-height:48px;padding:8px 36px 8px 12px;background:#f3eddf;border:1px solid #c9b79f;border-radius:4px;color:var(--ink);font-size:16px}
+#mobileNav select{font:400 clamp(18px,4.7vw,24px)/1.3 var(--large);letter-spacing:-.015em}#mobileNav svg{pointer-events:none;position:absolute;top:14px;right:12px}
+header{margin-bottom:16px}nav{gap:15px}nav a{font-size:14px}h1{font-size:clamp(32px,5vw,42px);margin-bottom:10px}
+.bar{min-height:44px}.plate img{max-height:max(385px,calc(100svh - 345px))}
+.under{padding-top:15px;gap:6px}
+.caption{font-size:13px;gap:2px 6px}.section{font-size:10px}
+}
+@media(max-width:620px){
+header{display:block}.page{padding-top:19px}.eyebrow{font-size:10px}
+nav{gap:24px}nav a{min-height:46px}h1{font-size:clamp(30px,8vw,38px);margin-bottom:3px}
+nav svg{width:18px}.line{align-items:flex-start;flex-direction:column;gap:4px}
+.num{font-size:10px}h2{font-size:clamp(22px,6.5vw,29px)}.tools{gap:5px}.expand{width:32px;height:32px;right:6px;bottom:6px}.expand svg{width:16px}
+.views{gap:0;justify-content:space-between;margin-bottom:12px}.views a{padding:0 6px;font-size:13px}
+.under{padding-top:14px}#notes{font-size:18px}#compare+.under{margin-top:13px}
+.topline{padding:9px 12px;gap:6px}.topline label{font-size:14px}.topline .tools{font-size:13px}
+.pair.scenes{grid-template-columns:1fr;gap:16px}.pair.scenes .tile[data-id="bot"]{margin-block:0}.scenes .caption{margin-top:4px}.tile .expand{display:none}.scenes .expand{display:grid}
+}
+@media(max-width:360px){.page{padding-inline:12px}#mobileNav select{padding-left:8px;font-size:16px}.bar{gap:7px}.views a{padding:0 4px;font-size:12px}.num{letter-spacing:.075em}.caption{font-size:12px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="i-sheets" viewBox="0 0 24 24"><path d="M7 3h14v14H7zM3 7v14h14M7 14l5-5 3 3 2-2 4 4"/><circle cx="16" cy="7" r="1"/></symbol>
+<symbol id="i-pair" viewBox="0 0 24 24"><path d="M3 5h7v14H3zM14 5h7v14h-7z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</defs></svg>
+<div class="page">
+<header>
+<div><div class="eyebrow">Idle Dyson Swarm</div><h1>Character references</h1></div>
+<nav aria-label="View">
+<a id="sheetsTab" href="#face"><svg aria-hidden="true"><use href="#i-sheets"/></svg>Sheets</a>
+<a id="compareTab" href="#ages"><svg aria-hidden="true"><use href="#i-pair"/></svg>Compare</a>
+</nav>
+</header>
+<div class="layout">
+<aside aria-label="Index" id="index"></aside>
+<main>
+<div class="bar">
+<div id="mobileNav"><select id="menu" aria-label="Choose a reference"></select><svg aria-hidden="true"><use href="#i-down"/></svg></div>
+<div class="line" aria-live="polite" aria-atomic="true"><span class="num" id="no"></span><h2 id="heading"></h2></div>
+<div class="step"><button id="prev" class="square" aria-label="Previous" title="Previous (left arrow)"><svg aria-hidden="true"><use href="#i-prev"/></svg></button><button id="next" class="square" aria-label="Next" title="Next (right arrow)"><svg aria-hidden="true"><use href="#i-next"/></svg></button></div>
+</div>
+<div id="sheet"></div>
+<div id="compare" hidden><div class="views" id="views" role="group" aria-label="Choose a view"></div><div class="pair" id="pair"></div></div>
+<div class="under"><p id="notes"></p><a class="link" id="related" href="#ages"></a></div>
+</main>
+</div>
+</div>
+<dialog id="modal" aria-labelledby="lightTitle">
+<div class="topline"><label id="lightTitle"></label><div class="tools"><button id="zoom" aria-pressed="false">Zoom in</button><button class="square" id="close" aria-label="Close full image" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button></div></div>
+<div id="scroll" tabindex="0" role="region" aria-label="Full image"><img id="zoomArt" alt="" draggable="false"></div>
+</dialog>
+<script>
+const data={
+  "face": "sheets/01-inventor.png",
+  "expressions": "sheets/02-expressions.png",
+  "figure": "sheets/03-clothes-and-scale.png",
+  "bot": "sheets/04-first-bot.png",
+  "manager": "sheets/05-ai-manager-study.png",
+  "age": "sheets/06-older-inventor-study.png",
+  "proof": "sheets/07-workbench-check.png",
+  "mirror": "sheets/08-mirror-check.png",
+  "keyboard": "../chapter-one/art/01-keyboard.png",
+  "first": "../chapter-one/art/02-first-bot.png"
+};
+const $=name=>document.getElementById(name)
+const symbols={zoom:'<span class="expand" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>',next:'<svg aria-hidden="true"><use href="#i-next"/></svg>'}
+const groups=['Chapter 1','Proposed designs','Scene studies','Comparisons']
+const sheets={
+face:{name:'Young inventor',group:0,alt:'The inventor from the front, three-quarter view and profile, with dark tousled hair and a charcoal crewneck.',note:'Keep the loose curl over his brow, the straight nose and the narrow chin. You should still recognise his profile when his hair goes grey.',link:['ages','Compare ages'],thumb:[3,1,1,0]},
+expressions:{name:'Expressions',group:0,alt:'Six expressions from quiet concentration and delight to unease.',note:'His biggest smile belongs to the moment the first bot lifts off. For the quieter beats, a change in his gaze or a slight lift of one brow is enough.',link:['match/1','See the first flight'],thumb:[3,2,1,0]},
+figure:{name:'Clothing & scale',group:0,alt:'Front, side and back views of the inventor in a dark pullover, work trousers and boots, with a bot hovering at shoulder height.',note:'When they’re level with each other, the shell is about as wide as his face. Keep the pushed-up sleeves. The work trousers and boots are a first pass.',link:['bot','See the bot'],thumb:[3,2,0,0]},
+bot:{name:'First bot',group:0,alt:'Front, three-quarter, rear and low views of a scuffed ivory hovering bot with one amber eye and two pincer arms.',note:'One amber eye, a smooth crown and two jointed arms. To make it curious, tip the whole shell towards whatever has caught its attention.',link:['bots','Compare bots'],thumb:[3,2,.27,0]},
+manager:{name:'AI Manager',group:1,alt:'The proposed AI Manager has cooling fins on top and a processor behind a small rear door.',note:'A low row of cooling fins is enough to pick it out across the factory. Up close, the board fits into the back. The door opens to the right as you look at it from behind.',link:['bots/2','Compare rear views'],thumb:[3,2,1.73,0]},
+age:{name:'Older inventor',group:1,alt:'The same inventor with silver curls and lines around his eyes, from the front, three-quarter view and profile.',note:'In the mirror, let the silver hair and the lines at the corners of his eyes tell us how much time has passed. Keep the brows dark and the jaw clean-shaven.',link:['ages','Compare ages'],thumb:[3,1,1,0]},
+proof:{name:'At the workbench',group:2,alt:'The inventor fits a processor into the AI Manager as his original bot hovers by his shoulder.',note:'A study for 2.1. The first bot watches him fit the processor. Even with its back to us, the Manager should be easy to spot by the fins above his hand.',link:['scenes','Compare scenes']},
+mirror:{name:'The mirror',group:2,alt:'The older inventor looks at the fine lines around his eyes in a small bathroom mirror.',note:'A study for 3.1. We see his face before we hear how long it’s been. When he returns to the workbench in 4.1, use the original first flight painting again.',link:['scenes/1','Compare scenes']}}
+const sources={keyboard:{name:'The keyboard',alt:'The original Chapter 1 painting of the inventor at his keyboard.'},first:{name:'First flight',alt:'The original Chapter 1 painting of the inventor watching his first bot hover.'}}
+const compare={
+ages:{name:'Young & older',kind:'age',labels:['Front','Three-quarter','Profile'],ref:'age',fn:i=>[['face',[3,1,i,0],'Chapter 1'],['age',[3,1,i,0],'Study']],note:'Follow the line from his brow down to the tip of his nose. His expression is almost unchanged. The time shows in his hair, his eyelids and the folds beside his mouth.',link:['mirror','See the mirror']},
+bots:{name:'The two bots',kind:'bots',ref:'manager',labels:['Front','Three-quarter','Rear','Below'],fn:i=>['bot','manager'].map((key,j)=>[key,[2,2,i%2,i>1?.936:0],j?'Study':'Chapter 1']),note:'The shell, visor, eye and two pincers belong to both designs. Look at the crown first, then turn to the rear to see where the processor goes.',link:['proof','See the workbench']},
+match:{name:'Chapter 1 & sheets',kind:'scenes',ref:'first',labels:['At the keyboard','First flight','Hovering bot'],fn:i=>i===0?[['keyboard',null,'Original'],['expressions',[3,2,0,0],'Study']]:i===1?[['first',null,'Original'],['expressions',[3,2,1,0],'Study']]:[['first',null,'Original'],['bot',[2,2,0,0],'Study']],note:['He’s looking down at his keyboard. Check the curve of his hair over his forehead and the shadows beneath his brows.','The smile on the right comes from this moment in Chapter 1. The two faces should read as the same person even without the workshop light.','Keep the original single eye and the rounded shell. On the sheet, each arm has one elbow and ends in a two-jaw pincer.'],link:['expressions','See expressions']},
+scenes:{name:'Scene studies',kind:'scenes',ref:'mirror',labels:['The workshop','The mirror','The reset'],fn:i=>i===0?[['keyboard',null,'1.1'],['proof',null,'2.1 study']]:i===1?[['first',null,'1.1'],['mirror',null,'3.1 study']]:[['mirror',null,'3.1 study'],['first',null,'4.1 reuse']],note:['The desk lamp, sleeves and wavy hair carry across both paintings. The two bots should still read clearly at this distance.','The same man, decades apart. Look at the sweep of his brow and the familiar lock of hair falling forward.','For the reset in 4.1, return to the exact painting from 1.1. Even the floating bot and the scattered parts on the workbench are back where they started.'],link:['ages','Compare ages']}}
+const all={...sheets,...sources}
+const sheetKeys=Object.keys(sheets),compareKeys=Object.keys(compare)
+let key='',view=0,mode=false,lastSheet='face',lastPair='ages',currentRow,idx,navMode=null
+const path=(label,i=0)=>'#'+label+(i?'/'+i:'')
+function crop(spec){
+ if(!spec)return ''
+ const [cols,rows,x,y]=spec
+ return 'width:'+cols*100+'%;height:'+rows*100+'%;object-fit:cover;transform:translate('+(-100*x/cols)+'%,'+(-100*y/rows)+'%);'
+}
+const img=(id,spec,alt='')=>'<img src="'+data[id]+'" style="'+crop(spec)+'" alt="'+alt+'" draggable="false">'
+function active(el,on){el.classList.toggle('active',on);if(on)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
+function makeIndex(){
+ if(navMode===mode)return
+ navMode=mode
+ const table=mode?compare:sheets
+ let prev=-1,group
+ $('index').replaceChildren();$('menu').replaceChildren()
+ for(const id of Object.keys(table)){
+  const item=table[id], g=mode?3:item.group
+  if(prev!==g){
+   const title=document.createElement('div');title.className='section'+(g===1||g===2?' study':'');title.textContent=groups[g];$('index').append(title)
+   group=document.createElement('optgroup');group.label=groups[g];$('menu').append(group);prev=g
+  }
+  const ref=item.ref||id
+  const a=document.createElement('a');a.href=path(id);a.dataset.id=id;a.className='item'
+  a.innerHTML='<span class="thumb">'+img(ref,all[ref].thumb)+'</span><span>'+item.name+'</span>'
+  $('index').append(a)
+  group.append(new Option(item.name,id))
+ }
+}
+function render(){
+ const [k,pos]=location.hash.slice(1).split('/')
+ const nextMode=compareKeys.includes(k), target=nextMode||sheetKeys.includes(k)?k:'face'
+ const changed=target!==key
+ mode=nextMode;key=target
+ currentRow=mode?compareKeys:sheetKeys;idx=currentRow.indexOf(key)
+ const item=mode?compare[key]:sheets[key]
+ view=mode&&Number.isInteger(+pos)&&+pos>=0&&+pos<item.labels.length?+pos:0
+ if($('modal').open)$('modal').close()
+ if(mode)lastPair=key+(view?'/'+view:'')
+ else {lastSheet=key;lastPair=['bot','manager'].includes(key)?'bots':['mirror','proof'].includes(key)?'scenes'+(key==='mirror'?'/1':''):key==='expressions'?'match/1':'ages'}
+ $('sheetsTab').href=path(lastSheet);$('compareTab').href=path(lastPair)
+ active($('sheetsTab'),!mode);active($('compareTab'),mode)
+ makeIndex()
+ for(const a of $('index').querySelectorAll('a'))active(a,a.dataset.id===key)
+ $('menu').value=key
+ for(const id of ['prev','next']){const label=(id==='prev'?'Previous':'Next')+(mode?' view':' sheet');$(id).setAttribute('aria-label',label);$(id).title=label+(id==='prev'?' (left arrow)':' (right arrow)')}
+ $('no').textContent=String(idx+1).padStart(2,'0')+' / '+String(currentRow.length).padStart(2,'0')
+ $('heading').textContent=item.name
+ $('notes').textContent=Array.isArray(item.note)?item.note[view]:item.note
+ $('related').href=path(item.link[0]);$('related').innerHTML=item.link[1]+symbols.next
+ $('sheet').hidden=mode;$('compare').hidden=!mode
+ if(!mode){
+  $('pair').replaceChildren()
+  $('sheet').innerHTML='<button class="plate" data-id="'+key+'" aria-label="Enlarge '+item.name+'">'+img(key,null,item.alt)+symbols.zoom+'</button>'
+ }else{
+  $('sheet').replaceChildren()
+  if(changed)$('views').innerHTML=item.labels.map((label,i)=>'<a href="'+path(key,i)+'">'+label+'</a>').join('')
+  Array.from($('views').children).forEach((el,i)=>active(el,i===view))
+  $('pair').className='pair '+item.kind+(key==='ages'&&view===2?' profile':'')
+  $('pair').innerHTML=item.fn(view).map(([id,spec,sub])=>'<div class="cell"><button class="tile" data-id="'+id+'" aria-label="Enlarge full painting for '+all[id].name+'">'+img(id,spec,all[id].alt)+symbols.zoom+'</button><div class="caption"><b>'+all[id].name+'</b><span class="'+(sub.toLowerCase().includes('study')?'study':'')+'">'+sub+'</span></div></div>').join('')
+ }
+ if(changed&&innerWidth<851&&scrollY>60)window.scrollTo(0,0)
+}
+function step(delta){
+ if(mode){const n=compare[key].labels.length;location.hash=path(key,(view+n+delta)%n)}
+ else location.hash=path(currentRow[(idx+currentRow.length+delta)%currentRow.length])
+}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+$('menu').onchange=e=>location.hash=path(e.target.value)
+function zoom(on,x=.5,y=.5){
+ const sc=$('scroll');sc.classList.toggle('large',on)
+ $('zoom').setAttribute('aria-pressed',String(on));$('zoom').textContent=on?'Fit image':'Zoom in'
+ if(on){sc.scrollLeft=sc.scrollWidth*x-sc.clientWidth/2;sc.scrollTop=sc.scrollHeight*y-sc.clientHeight/2}
+ else{sc.scrollTop=0;sc.scrollLeft=0}
+}
+function enlarge(id){
+ const picture=$('zoomArt')
+ picture.src=data[id];picture.alt=all[id].alt
+ $('lightTitle').textContent=all[id].name
+ picture.style.setProperty('--original',({face:1774,age:1774,first:1254,keyboard:1254,proof:1254,mirror:1254}[id]||1536)+'px')
+ $('modal').showModal();zoom(false)
+}
+document.querySelector('main').addEventListener('click',e=>{const button=e.target.closest('button[data-id]');if(button)enlarge(button.dataset.id)})
+$('close').onclick=()=>$('modal').close()
+$('zoom').onclick=()=>zoom(!$('scroll').classList.contains('large'))
+$('scroll').onclick=e=>{
+ if(e.target!==$('zoomArt')){$('modal').close();return}
+ const r=$('zoomArt').getBoundingClientRect()
+ zoom(!$('scroll').classList.contains('large'),(e.clientX-r.x)/r.width,(e.clientY-r.y)/r.height)
+}
+addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.tagName==='SELECT'||$('modal').open)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+})
+addEventListener('hashchange',render)
+render()
+</script>
+</body>
+</html>
