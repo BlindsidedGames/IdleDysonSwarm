@@ -57,7 +57,7 @@ defects and must preserve deterministic gameplay behavior.
 ```bash
 npm install
 npm run dev
-npm test
+npm run test:save-safety
 npm run lint
 npm run build
 npm run data:check

@@ -1,5 +1,23 @@
 # Agent instructions
 
+## Working in the repo
+
+- Before editing, verify the fetch and push URLs point to
+  [BlindsidedGames/IdleDysonSwarm](https://github.com/BlindsidedGames/IdleDysonSwarm).
+  Fetch `origin/main`, inspect `git status -sb` and `git worktree list`, and
+  start each task on a short `Matt/<kebab-case>` feature branch from that tip.
+  Resume the existing branch and checkout when continuing the same task.
+- Use the primary checkout when free. If another task, playtest or unrelated
+  changes would be disturbed, use a separate linked worktree. Never switch
+  another task's branch or stash its changes. See the
+  [Git workflow](.agents/workflows/git-auto-pr.md) for commands.
+- Verify the affected game flows below. A worktree isolates source files only.
+  Use an isolated browser profile or debug app with a disposable save. Keep
+  player saves, Cloud data, signing files and release artifacts intact.
+- Review and merge through a PR to `main` on sign-off. Use `$finish` when
+  requested. If unfinished, report the branch, checkout, commit, uncommitted
+  work and next step. Merging does not authorize a build upload or deployment.
+
 ## Testing policy
 
 - The only approved automated tests are the minimal save-safety suite explicitly
