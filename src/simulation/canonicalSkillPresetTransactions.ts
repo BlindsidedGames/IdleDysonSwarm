@@ -1,7 +1,6 @@
-import { SUBSKILL_ASSETS, SKILL_AUGMENTS } from './skillSubskills'
+import { AUGMENT_BY_ID } from './skillSubskills'
+import { challengeAllowsSkill, SKILL_DEFINITION_ASSETS } from './skillDefinitions'
 import { galvanizationDefinition, isGalvanized } from './galvanization'
-import { getGameAssetsByKind } from '../game-data/catalog'
-import { SKILL_DEFINITION_ASSET_KIND } from '../game-data/runtimeAssetKinds'
 import { readUnityBoolean } from '../game-data/runtimeValueGuards'
 import type {
   InfinityChallengeState,
@@ -313,7 +312,8 @@ export function parseCanonicalSkillPreset(
       ? {}
       : { blockedSkillIds: Object.freeze(
           skillIds.filter(
-            (id) => !isQueueSkillUnlocked(definitions.get(id)!, state),
+            (id) => !challengeAllowsSkill(state, id) ||
+              !isQueueSkillUnlocked(definitions.get(id)!, state),
           ),
         ) }),
     payload: Object.freeze({
@@ -424,7 +424,7 @@ export function resolveSkillPurchaseOrder(
 
 function loadQueueDefinitions(state: { readonly challenges?: Readonly<InfinityChallengeState> } = {}): ReadonlyMap<string, SkillQueueDefinition> {
   return new Map(
-    [...getGameAssetsByKind(SKILL_DEFINITION_ASSET_KIND), ...SUBSKILL_ASSETS].map((asset) => [
+    SKILL_DEFINITION_ASSETS.map((asset) => [
       asset.id,
       Object.freeze(galvanizationDefinition({
         required: stringArray(asset.data.requiredSkillIds),
@@ -432,8 +432,8 @@ function loadQueueDefinitions(state: { readonly challenges?: Readonly<InfinityCh
           asset.data.shadowRequirementIds,
         ),
         exclusiveWith: stringArray(asset.data.exclusiveWithIds),
-        augmentParent: SKILL_AUGMENTS.find(augment => augment.id === asset.id)?.parentSkillId,
-        unlock: SUBSKILL_ASSETS.some((subskill) => subskill.id === asset.id) ? 'galvanized-parent' as const : queueSkillUnlock(asset.data),
+        augmentParent: AUGMENT_BY_ID.get(asset.id)?.parentSkillId,
+        unlock: AUGMENT_BY_ID.has(asset.id) ? 'galvanized-parent' as const : queueSkillUnlock(asset.data),
       }, asset.id, state)),
     ]),
   )

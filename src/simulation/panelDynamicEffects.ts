@@ -1,4 +1,5 @@
 import { isFiniteNonNegativeNumber } from '../core/finiteNonNegativeNumber'
+import { FRAGMENT_AUGMENTS } from './skillSubskills'
 import { extractDynamicSkillId } from './dynamicEffectId'
 import { resolveStellarSacrificesRequiredBots } from './stellarArithmetic'
 
@@ -38,7 +39,7 @@ export function tryResolvePanelLifetimeDynamicEffect(
     case 'panelWarranty':
       if (!inputs.ownedSkills.has(skillId)) return 0
       return inputs.fragments > 0n
-        ? 5 * Math.pow(2, Number(inputs.fragments - 1n))
+        ? (inputs.ownedSkills.has(FRAGMENT_AUGMENTS.extendedCoverage) ? 10 : 5) * Math.pow(2, Number(inputs.fragments - 1n))
         : 0
     case 'artificiallyEnhancedPanels': {
       if (!inputs.ownedSkills.has(skillId)) return 0

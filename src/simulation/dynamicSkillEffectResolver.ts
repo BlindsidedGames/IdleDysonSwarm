@@ -1,4 +1,5 @@
 import { deriveDiscoveryEffects } from './discoveryEffects'
+import { fragmentAssemblySettings } from './fragmentAugments'
 import { galvanizedSkillSet } from './galvanizedSkillEffects'
 import { deriveEffectivePurchaseCounts } from './effectivePurchaseCounts'
 import type { DysonCompatibilityTuning } from '../game-state/compatibilityTuning'
@@ -149,6 +150,7 @@ function prepareDynamicSkillEffectInputs(
     facility: Object.freeze({
       panelLifetimeSeconds: snapshot.panelLifetimeSeconds,
       fragments: Number(state.skills.fragments),
+      fragmentAssembly: fragmentAssemblySettings(id => ownedSkills.has(id)),
       assignedSkillPoints: Number(state.skills.points),
       serversTotal: servers[0] + servers[1],
       manualDataCenters: deriveEffectivePurchaseCounts(state, 'data_centers').effectiveManualCount,

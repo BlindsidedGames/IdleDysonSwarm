@@ -503,6 +503,12 @@
       "value": "Le redémarrage n’a pas pu être sauvegardé. Votre cycle actuel a été conservé. Réessayez."
     }
   ],
+  "challenges.fragmentsRequired": [
+    {
+      "type": 0,
+      "value": "Débloquez les Fragments dans l’onglet Quantique."
+    }
+  ],
   "challenges.galvanizers": [
     {
       "type": 0,
@@ -558,7 +564,7 @@
   "challenges.help.permanent": [
     {
       "type": 0,
-      "value": "Les compétences de base fracturées restent actives. Les augmentations utilisent des Points de compétence et se réinitialisent normalement."
+      "value": "Les compétences fracturées restent actives sauf si le défi les exclut. Les augmentations utilisent des Points de compétence et se réinitialisent normalement."
     }
   ],
   "challenges.help.rewards": [
@@ -775,6 +781,12 @@
       "value": "Ne dépensez pas de Temps hors ligne."
     }
   ],
+  "challenges.rule.shattered": [
+    {
+      "type": 0,
+      "value": "Seuls les Fragments et leurs augmentations fonctionnent. Les Fragments de base n’ont aucun prérequis. Les autres compétences fracturées reviennent ensuite."
+    }
+  ],
   "challenges.rule.shortCircuit": [
     {
       "type": 0,
@@ -791,6 +803,18 @@
     {
       "type": 0,
       "value": "Achats de Recherche désactivés."
+    }
+  ],
+  "challenges.shattered": [
+    {
+      "type": 0,
+      "value": "En éclats"
+    }
+  ],
+  "challenges.shattered.description": [
+    {
+      "type": 0,
+      "value": "Terminez un cycle quantique avec les Fragments et leurs augmentations uniquement. Les Fragments de base n’ont aucun prérequis. Les autres compétences fracturées reviennent après le défi."
     }
   ],
   "challenges.shortCircuit": [
@@ -1685,6 +1709,12 @@
       "value": "Renforce de 50% les bonus d’argent et de vitesse de Découverte de SRS, selon Mémoire stellaire."
     }
   ],
+  "discovery.skill.governmentFunding.effect": [
+    {
+      "type": 0,
+      "value": "+10 % de vitesse de Découverte."
+    }
+  ],
   "discovery.skill.idleSpaceFlight.effect": [
     {
       "type": 0,
@@ -1803,6 +1833,12 @@
     {
       "type": 0,
       "value": "+100% de vitesse de charge SRS, renforcée par Mémoire stellaire. Les bonus sont additifs."
+    }
+  ],
+  "discovery.skill.researchGrants.effect": [
+    {
+      "type": 0,
+      "value": "+5 % de vitesse de Découverte par Fragment attribué."
     }
   ],
   "discovery.skill.scientificDominance.effect": [
@@ -2557,6 +2593,28 @@
       "value": "Temps écoulé depuis l’attribution"
     }
   ],
+  "dyson.facilities.details.formula.fragment-assembly": [
+    {
+      "type": 0,
+      "value": "Avec au moins "
+    },
+    {
+      "type": 1,
+      "value": "threshold"
+    },
+    {
+      "type": 0,
+      "value": " Fragments attribués, la production de toutes les installations est multipliée par "
+    },
+    {
+      "type": 1,
+      "value": "factor"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
   "dyson.facilities.details.formula.fragments": [
     {
       "type": 0,
@@ -2597,6 +2655,12 @@
     {
       "type": 0,
       "value": "Panneaux par seconde"
+    }
+  ],
+  "dyson.facilities.details.formula.rapid-terraforming": [
+    {
+      "type": 0,
+      "value": "Génère 2 Planètes par seconde et par Fragment attribué."
     }
   ],
   "dyson.facilities.details.formula.replaced-by": [
@@ -6776,7 +6840,7 @@
   "quantum.upgrade.fragments.description": [
     {
       "type": 0,
-      "value": "Débloque les compétences de Fragment, qui gagnent en puissance avec chaque fragment acheté."
+      "value": "Débloque les compétences de Fragment et le défi En éclats. Les Fragments et leurs augmentations se renforcent mutuellement une fois attribués."
     }
   ],
   "quantum.upgrade.fragments.title": [
@@ -10819,6 +10883,42 @@
       "value": "Annuler"
     }
   ],
+  "skills.cashScience.appliedScience.description": [
+    {
+      "type": 0,
+      "value": "La notice contenait des schémas."
+    }
+  ],
+  "skills.cashScience.appliedScience.effect": [
+    {
+      "type": 0,
+      "value": "+50 % de vitesse d’Assemblage manuel quand Travailler plus intelligemment est attribué. Ce bonus s’ajoute à celui des Heures supplémentaires payées."
+    }
+  ],
+  "skills.cashScience.appliedScience.name": [
+    {
+      "type": 0,
+      "value": "Science appliquée"
+    }
+  ],
+  "skills.cashScience.paidOvertime.description": [
+    {
+      "type": 0,
+      "value": "Les Bots se sont syndiqués."
+    }
+  ],
+  "skills.cashScience.paidOvertime.effect": [
+    {
+      "type": 0,
+      "value": "+50 % de vitesse d’Assemblage manuel. Ce bonus s’ajoute à celui de Science appliquée."
+    }
+  ],
+  "skills.cashScience.paidOvertime.name": [
+    {
+      "type": 0,
+      "value": "Heures supplémentaires payées"
+    }
+  ],
   "skills.centre-tree": [
     {
       "type": 0,
@@ -10888,15 +10988,48 @@
   "skills.cost": [
     {
       "type": 0,
-      "value": "Coût en Points de compétence : "
+      "value": "Coût : "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " point de compétence"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " points de compétence"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " points de compétence"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.create-export": [
@@ -10993,6 +11126,240 @@
     {
       "type": 0,
       "value": ")"
+    }
+  ],
+  "skills.fragments.completePicture.description": [
+    {
+      "type": 0,
+      "value": "Ah, c’était donc ça, l’image sur la boîte."
+    }
+  ],
+  "skills.fragments.completePicture.effect": [
+    {
+      "type": 0,
+      "value": "Si les 7 Fragments de base sont attribués, l’Assemblage des fragments multiplie la production par 6 au lieu de 3."
+    }
+  ],
+  "skills.fragments.completePicture.name": [
+    {
+      "type": 0,
+      "value": "Vue d’ensemble"
+    }
+  ],
+  "skills.fragments.compoundInterest.description": [
+    {
+      "type": 0,
+      "value": "Même les intérêts rapportent des intérêts."
+    }
+  ],
+  "skills.fragments.compoundInterest.effect": [
+    {
+      "type": 0,
+      "value": "Chaque groupe de 4 Fragments attribués double la production d’Argent."
+    }
+  ],
+  "skills.fragments.compoundInterest.name": [
+    {
+      "type": 0,
+      "value": "Intérêts composés"
+    }
+  ],
+  "skills.fragments.coveredLifetime": [
+    {
+      "type": 0,
+      "value": "+10 s de durée de vie des Panneaux. Chaque Fragment supplémentaire attribué double ce bonus."
+    }
+  ],
+  "skills.fragments.extendedCoverage.description": [
+    {
+      "type": 0,
+      "value": "Valable jusqu’à l’extinction du soleil."
+    }
+  ],
+  "skills.fragments.extendedCoverage.effect": [
+    {
+      "type": 0,
+      "value": "Double le supplément de durée de vie accordé par la Garantie des Panneaux."
+    }
+  ],
+  "skills.fragments.extendedCoverage.name": [
+    {
+      "type": 0,
+      "value": "Extension de garantie"
+    }
+  ],
+  "skills.fragments.governmentFunding.description": [
+    {
+      "type": 0,
+      "value": "La subvention couvre tout, sauf la paperasse."
+    }
+  ],
+  "skills.fragments.governmentFunding.effect": [
+    {
+      "type": 0,
+      "value": "Gagnez un supplément de Science égal à 10 % de la production d’Argent."
+    }
+  ],
+  "skills.fragments.governmentFunding.name": [
+    {
+      "type": 0,
+      "value": "Subventions publiques"
+    }
+  ],
+  "skills.fragments.industrialExpansion.description": [
+    {
+      "type": 0,
+      "value": "Chaque nouveau monde doit pouvoir ranger ses fichiers."
+    }
+  ],
+  "skills.fragments.industrialExpansion.effect": [
+    {
+      "type": 0,
+      "value": "Génère 1 Centre de données par seconde et par Fragment attribué."
+    }
+  ],
+  "skills.fragments.industrialExpansion.name": [
+    {
+      "type": 0,
+      "value": "Expansion industrielle"
+    }
+  ],
+  "skills.fragments.insuranceClaim.description": [
+    {
+      "type": 0,
+      "value": "Gardez le reçu. Tous les reçus."
+    }
+  ],
+  "skills.fragments.insuranceClaim.effect": [
+    {
+      "type": 0,
+      "value": "Chaque panneau dégradé compte pour 1 panneau de plus par Fragment attribué."
+    }
+  ],
+  "skills.fragments.insuranceClaim.name": [
+    {
+      "type": 0,
+      "value": "Déclaration de sinistre"
+    }
+  ],
+  "skills.fragments.missingPieces.description": [
+    {
+      "type": 0,
+      "value": "Vous avez trouvé un coin du puzzle."
+    }
+  ],
+  "skills.fragments.missingPieces.effect": [
+    {
+      "type": 0,
+      "value": "L’Assemblage des fragments s’active dès 3 Fragments attribués au lieu de 5."
+    }
+  ],
+  "skills.fragments.missingPieces.name": [
+    {
+      "type": 0,
+      "value": "Pièces manquantes"
+    }
+  ],
+  "skills.fragments.parallelLines.description": [
+    {
+      "type": 0,
+      "value": "Deux chaînes. Toujours pas de file d’attente."
+    }
+  ],
+  "skills.fragments.parallelLines.effect": [
+    {
+      "type": 0,
+      "value": "Double la production des Chaînes d’assemblage."
+    }
+  ],
+  "skills.fragments.parallelLines.name": [
+    {
+      "type": 0,
+      "value": "Chaînes parallèles"
+    }
+  ],
+  "skills.fragments.peerReview.description": [
+    {
+      "type": 0,
+      "value": "Deux scientifiques ont vérifié les calculs. Les deux veulent être cités."
+    }
+  ],
+  "skills.fragments.peerReview.effect": [
+    {
+      "type": 0,
+      "value": "Double le bonus de l’Académie réglementée."
+    }
+  ],
+  "skills.fragments.peerReview.name": [
+    {
+      "type": 0,
+      "value": "Évaluation par les pairs"
+    }
+  ],
+  "skills.fragments.rapidColonisation.description": [
+    {
+      "type": 0,
+      "value": "À monter soi-même. Deux fois."
+    }
+  ],
+  "skills.fragments.rapidColonisation.effect": [
+    {
+      "type": 0,
+      "value": "Double le nombre de Planètes générées par les Protocoles de terraformation."
+    }
+  ],
+  "skills.fragments.rapidColonisation.name": [
+    {
+      "type": 0,
+      "value": "Colonisation rapide"
+    }
+  ],
+  "skills.fragments.researchGrants.description": [
+    {
+      "type": 0,
+      "value": "Votre demande de financement comportait un graphique très convaincant."
+    }
+  ],
+  "skills.fragments.researchGrants.effect": [
+    {
+      "type": 0,
+      "value": "+50 % de production de Science par Fragment attribué."
+    }
+  ],
+  "skills.fragments.researchGrants.name": [
+    {
+      "type": 0,
+      "value": "Bourses de recherche"
+    }
+  ],
+  "skills.fragments.reviewedBoosts": [
+    {
+      "type": 0,
+      "value": "Augmente la valeur de base des bonus d’Argent et de Science de 40%, plus 20% par Fragment supplémentaire attribué."
+    }
+  ],
+  "skills.fragments.reviewedDiscovery": [
+    {
+      "type": 0,
+      "value": "Renforce le bonus de production de Découverte de 40%, plus 20% par Fragment supplémentaire attribué."
+    }
+  ],
+  "skills.fragments.sharedBlueprints.description": [
+    {
+      "type": 0,
+      "value": "Les gestionnaires ont enfin lu le manuel."
+    }
+  ],
+  "skills.fragments.sharedBlueprints.effect": [
+    {
+      "type": 0,
+      "value": "Les Gestionnaires d’IA reçoivent la moitié du bonus d’Assemblage progressif (+25 % par Fragment)."
+    }
+  ],
+  "skills.fragments.sharedBlueprints.name": [
+    {
+      "type": 0,
+      "value": "Plans partagés"
     }
   ],
   "skills.galvAlgorithms": [
@@ -11386,7 +11753,15 @@
   "skills.manualLabour.handAssembly.effect": [
     {
       "type": 0,
-      "value": "Produisez des Bots toutes les 0,2 seconde sans gestionnaire IA. Rendement de base : (assemblages manuels terminés + 1)^5, plafonné à 10^17 Bots par activation. Conserve le bricolage de lignes d’assemblage. Le travail est réinitialisé à l’Infinité."
+      "value": "Terminez deux Assemblages manuels par activation ("
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " par seconde de jeu). Aucun Gestionnaire d’IA requis. Chacun produit (assemblages précédents + 1)^5 Bots de base, jusqu’à 10^17. Vous pouvez toujours bricoler des Chaînes d’assemblage. Le compteur revient à zéro à l’Infinité."
     }
   ],
   "skills.manualLabour.handAssembly.name": [
@@ -13687,10 +14062,22 @@
       "value": "Science"
     }
   ],
+  "skills.production.decayCredit": [
+    {
+      "type": 0,
+      "value": "Crédit de dégradation"
+    }
+  ],
   "skills.production.gathererCommunity": [
     {
       "type": 0,
       "value": "Cueilleurs : Communauté"
+    }
+  ],
+  "skills.production.handAssemblyWork": [
+    {
+      "type": 0,
+      "value": "Assemblages manuels"
     }
   ],
   "skills.production.hunterCommunity": [
@@ -13768,29 +14155,95 @@
   "skills.purchase-point-action": [
     {
       "type": 0,
-      "value": "Attribuer la compétence. Coût en Points de compétence : "
+      "value": "Attribuer la compétence. Coût : "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " point de compétence"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " points de compétence"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " points de compétence"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.purchase-point-impact": [
     {
       "type": 0,
-      "value": "Coût en Points de compétence : "
+      "value": "Coût : "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " point de compétence"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " points de compétence"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " points de compétence"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.queued": [
@@ -13808,29 +14261,95 @@
   "skills.refund-point-action": [
     {
       "type": 0,
-      "value": "Retirer la compétence. Points de compétence restitués : "
+      "value": "Retirer la compétence. Remboursement : "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " point de compétence"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " points de compétence"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " points de compétence"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.refund-point-impact": [
     {
       "type": 0,
-      "value": "Points de compétence restitués : "
+      "value": "Remboursement : "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " point de compétence"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " points de compétence"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " points de compétence"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.region": [
@@ -14316,7 +14835,7 @@
   "skills.subskills-help": [
     {
       "type": 0,
-      "value": "Chaque augmentation coûte 1 point de compétence ; vous pouvez prendre les trois. Les cases les ajoutent au préréglage. Elles se réinitialisent et se remboursent normalement."
+      "value": "Attribuez des augmentations avec des Points de compétence. Cochez la case pour inclure une augmentation dans votre préréglage."
     }
   ],
   "skills.supernova-restoration-quote": [
@@ -19829,7 +20348,7 @@
     },
     {
       "type": 0,
-      "value": " qui leur sont attribués, et certaines compétences dépendantes sur le plan mécanique ne peuvent pas être retirées avec restitution de leurs Points de compétence."
+      "value": " qui leur sont attribués, et certaines compétences dépendantes sur le plan mécanique ne peuvent pas être retirées avec restitution de leurs Points de compétence. Fracturez l’une des sept compétences de Fragment pour débloquer deux augmentations. Chacune de ces augmentations compte comme un Fragment une fois attribuée."
     }
   ],
   "wiki.skills.overview-title": [

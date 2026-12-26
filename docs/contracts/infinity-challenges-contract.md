@@ -43,13 +43,17 @@ entry and abandonment. An active challenge notice links back to the Challenges t
 
 ## Quantum challenges
 
-No Science, Short Circuit, Grounded, Built by Hand, Hands Off, Commitment Issues
-and Supply Shortage use the existing Quantum reset boundary. Each first
-completion awards two Catalysts; subsequent completions only improve its best
+No Science, Short Circuit, Grounded, Built by Hand, Hands Off, Commitment Issues,
+Supply Shortage and Shattered use the existing Quantum reset boundary. Each first
+completion awards two Catalysts. Subsequent completions only improve its best
 time. Entry/abandonment restart Quantum without awarding Shards or challenge
 completion. Infinity does not end a Quantum challenge.
 
-All seven suppress Division, Quantum Double IP and Quantum Entanglement while
+Entry, abandonment and a challenge-ending Quantum Leap save before showing the
+new state. The Leap saves the reward, best time and restored skills together.
+If the save fails, the challenge stays active and the player can retry the Leap.
+
+All eight suppress Division, Quantum Double IP and Quantum Entanglement while
 preserving ownership. Purchased boosts and Discovery remain effective. The
 shared helpers in `infinityChallenges.ts` govern rewards, thresholds and facility
 availability for simulation, commands, automation and previews. New completion
@@ -64,6 +68,17 @@ grant facilities immediately. Grounded and Built by Hand apply the same rule to
 forbidden retention purchases. Commitment Issues blocks refunds and
 replacement presets until Infinity, but permits additional assignments and
 editing the next-run assignment queue.
+
+Shattered unlocks with the Quantum Fragments upgrade. Only the seven base
+Fragments and their augments can be assigned or active. The bases have no
+prerequisites during the challenge. Each augment still requires its own Fractured
+parent and costs ordinary Skill Points. Each assigned base or augment counts as
+one Fragment. Players can Fracture a base during the run.
+
+Other permanent skills are suspended. Their Fractures, Stellar Memory bank and
+saved preset entries survive. Mixed presets and Infinity auto-assignment skip
+ineligible entries. A Quantum Leap, abandonment or Transcendence restores every
+permanent base. Only a successful Quantum Leap can award the challenge reward.
 
 Full rules, Manual Labour tuning and verification are recorded in
 [the implementation notes](../plans/quantum-challenges-manual-labour.md).
@@ -80,7 +95,9 @@ Double IP and Quantum Entanglement remain inactive. Supply Shortage's fixed 2× 
 Scaling; other challenges use ordinary price reductions.
 
 Built by Hand's 50/250 Tinker goals use the bounded per-run `completedTinkers`
-counter, including ordinary Tinkers and Patient Hands' completed stored work.
+counter. Ordinary Tinkers count once. Each Hand Assembly activation counts twice
+plus any completed stored work from Patient Hands. The two Cash & Science
+speed augments change the activation interval without changing the goals.
 This is separate from Hand Assembly/Practice output counters. It survives saves,
 resets on a new Infinity/Quantum/Transcendence run, and defaults to zero for old
 saves without guessing historical work. Abandon confirmations describe the fresh

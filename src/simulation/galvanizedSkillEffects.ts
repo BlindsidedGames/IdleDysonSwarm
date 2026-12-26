@@ -3,6 +3,7 @@ import type { CanonicalGameStateV1 } from '../game-state/types'
 import { isGalvanized, galvanizedSkillIds } from './galvanization'
 import { hasCashScienceSubskill, hasSrsAugment, SRS_AUGMENTS } from './skillSubskills'
 import type { StatEffect } from './stat'
+import { appendFragmentEffects } from './fragmentAugments'
 
 /** Authored conditions still resolve normally; only the owning skill's downside disappears. */
 export function adjustGalvanizedEffects(
@@ -46,6 +47,7 @@ export function adjustGalvanizedEffects(
   if (statId === 'Global.SciencePerSecond' && hasSrsAugment(state, 'researchConversion')) {
     result.push({ id: SRS_AUGMENTS.researchConversion, operation: 'multiply', value: 0.5, order: 300 })
   }
+  appendFragmentEffects(state, statId, result)
   return result
 }
 

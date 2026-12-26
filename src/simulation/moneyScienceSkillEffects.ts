@@ -1,5 +1,6 @@
 import { purityMindMultiplier, purityEssenceMultiplier } from './purityMultipliers'
 import { galvanizedSkillIds } from './galvanization'
+import { FRAGMENT_AUGMENTS } from './skillSubskills'
 import {
   isFiniteNonNegativeNumber,
   isSafeNonNegativeInteger,
@@ -142,6 +143,7 @@ function resolveMoneyEffect(
       const moneyBoost = research.value * coefficient.value
       const percentagePoints = regulatedAcademiaPercentagePoints(
         fragments.value,
+        state.skills.byId[FRAGMENT_AUGMENTS.peerReview]?.owned,
       )
       return resolvedFinite(
         moneyBoost * percentagePoints / 100,
@@ -269,6 +271,7 @@ function resolveScienceEffect(
       const scienceBoost = research.value * coefficient.value
       const percentagePoints = regulatedAcademiaPercentagePoints(
         fragments.value,
+        state.skills.byId[FRAGMENT_AUGMENTS.peerReview]?.owned,
       )
       return resolvedFinite(
         scienceBoost * percentagePoints / 100,
@@ -353,8 +356,8 @@ const SCIENCE_SKILL_IDS: ReadonlySet<string> = new Set([
   'superRadiantScattering',
 ])
 
-export function regulatedAcademiaPercentagePoints(fragments: number): number {
-  return 20 + 10 * Math.max(0, fragments - 1)
+export function regulatedAcademiaPercentagePoints(fragments: number, peerReview = false): number {
+  return (20 + 10 * Math.max(0, fragments - 1)) * (peerReview ? 2 : 1)
 }
 
 function resolveSkillPointMultiplier(

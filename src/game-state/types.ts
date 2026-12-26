@@ -576,7 +576,7 @@ export interface SimulationStatisticsState {
   readonly dailyWindows: readonly StatisticsWindowState[]
 }
 
-export type QuantumChallengeId = 'no-science' | 'short-circuit' | 'grounded' | 'built-by-hand' | 'hands-off' | 'commitment-issues' | 'supply-shortage'
+export type QuantumChallengeId = 'no-science' | 'short-circuit' | 'grounded' | 'built-by-hand' | 'hands-off' | 'commitment-issues' | 'supply-shortage' | 'shattered'
 export type ChallengeId = 'blank-slate' | 'trial-and-error' | 'present-day' | 'minimalist' | QuantumChallengeId
 
 export interface InfinityChallengeState {

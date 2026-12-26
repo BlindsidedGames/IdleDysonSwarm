@@ -10,6 +10,8 @@ export const skillMessages = defineMessages({
   gathererCommunity: { id: 'skills.production.gathererCommunity', defaultMessage: 'Gatherers: Community' },
   launchedPanelEnergy: { id: 'skills.production.launchedPanelEnergy', defaultMessage: 'Launched-panel Energy' },
   manualBots: { id: 'skills.production.manualBots', defaultMessage: 'Bots per activation' },
+  handAssemblyWork: { id: 'skills.production.handAssemblyWork', defaultMessage: 'Hand Assemblies' },
+  decayCredit: { id: 'skills.production.decayCredit', defaultMessage: 'Decay credit' },
   manualManagers: { id: 'skills.production.manualManagers', defaultMessage: 'AI Managers per activation' },
   manualServers: { id: 'skills.production.manualServers', defaultMessage: 'Servers per activation' },
   manualDataCenters: { id: 'skills.production.manualDataCenters', defaultMessage: 'Data Centers per activation' },
@@ -20,7 +22,7 @@ export const skillMessages = defineMessages({
   manualAssemblyLines: { id: 'skills.production.manualAssemblyLines', defaultMessage: 'Assembly Lines per activation' },
   manualHandAssemblyName: { id: 'skills.manualLabour.handAssembly.name', defaultMessage: 'Hand Assembly' },
   manualHandAssemblyDescription: { id: 'skills.manualLabour.handAssembly.description', defaultMessage: 'Factory optional. Fingers essential.' },
-  manualHandAssemblyEffect: { id: 'skills.manualLabour.handAssembly.effect', defaultMessage: 'Build Bots every 0.2 seconds without an AI Manager. Base yield is (completed Hand Assemblies + 1)^5, capped at 100 quadrillion Bots per activation. Keeps Assembly Line tinkering. Work resets on Infinity.' },
+  manualHandAssemblyEffect: { id: 'skills.manualLabour.handAssembly.effect', defaultMessage: 'Complete two Hand Assemblies per activation ({rate} per game second). No AI Manager needed. Each gives (previous completions + 1)^5 base Bots, up to 100 quadrillion. Keeps Assembly Line tinkering. Work resets on Infinity.' },
   manualPracticeName: { id: 'skills.manualLabour.practice.name', defaultMessage: 'Practice Makes Perfect' },
   manualPracticeDescription: { id: 'skills.manualLabour.practice.description', defaultMessage: 'The first thousand were prototypes.' },
   manualPracticeEffect: { id: 'skills.manualLabour.practice.effect', defaultMessage: 'Increase Hand Assembly yield by up to 200% with practice: 200% × completions / (completions + 500). Practice resets on Infinity; refunds preserve it. Bonuses are additive.' },
@@ -89,7 +91,7 @@ export const skillMessages = defineMessages({
   galvanizeWarning: { id: "skills.galvanize-warning", defaultMessage: "Permanently fracture {name} for 1 Catalyst? Any Skill Points invested in this base skill are returned. This cannot be undone.", description: "Fractured skill details interface." },
   confirmGalvanize: { id: "skills.confirm-galvanize", defaultMessage: "Spend 1 Catalyst", description: "Fractured skill details interface." },
   subskills: { id: "skills.subskills", defaultMessage: "Augments", description: "Fractured skill details interface." },
-  subskillsHelp: { id: "skills.subskills-help", defaultMessage: "Each costs 1 Skill Point; you can take all three. Checkboxes add them to the preset. Augments reset and refund normally.", description: "Fractured skill details interface." },
+  subskillsHelp: { id: "skills.subskills-help", defaultMessage: "Assign augments with Skill Points. Check the box to include one in your preset.", description: "Fractured skill details interface." },
   subskillLifetimeName: { id: 'skills.subskill-lifetime-name', defaultMessage: 'Extended Warranty', description: 'Name of the extra panel lifetime augment.' },
   subskillLifetimeDescription: { id: 'skills.subskill-lifetime-description', defaultMessage: 'You ask your engineers to make the panels last longer. They offer you another five seconds and assure you that the warranty definitely covers solar exposure.', description: 'Flavor description of Extended Warranty.' },
   subskillProductionName: { id: 'skills.subskill-production-name', defaultMessage: 'Double Standards', description: 'Name of the double Cash and Science augment.' },
@@ -207,7 +209,7 @@ export const skillMessages = defineMessages({
   },
   cost: {
     id: 'skills.cost',
-    defaultMessage: 'Cost: {value} Skill Points',
+    defaultMessage: 'Cost: {value, plural, one {# Skill Point} few {# Skill Points} other {# Skill Points}}',
     description: 'Skill-point cost displayed in the selected skill details.',
   },
   effect: {
@@ -252,13 +254,13 @@ export const skillMessages = defineMessages({
   },
   purchasePointImpact: {
     id: 'skills.purchase-point-impact',
-    defaultMessage: 'Will cost {value} Skill Points',
+    defaultMessage: 'Will cost {value, plural, one {# Skill Point} few {# Skill Points} other {# Skill Points}}',
     description:
       'Exact skill-point total that assigning the selected skill will spend.',
   },
   purchasePointAction: {
     id: 'skills.purchase-point-action',
-    defaultMessage: 'Assign Skill. Will cost {value} Skill Points',
+    defaultMessage: 'Assign Skill. Will cost {value, plural, one {# Skill Point} few {# Skill Points} other {# Skill Points}}',
     description:
       'Accessible label for assigning a skill with its exact skill-point cost.',
   },
@@ -269,13 +271,13 @@ export const skillMessages = defineMessages({
   },
   refundPointImpact: {
     id: 'skills.refund-point-impact',
-    defaultMessage: 'Will refund {value} Skill Points',
+    defaultMessage: 'Will refund {value, plural, one {# Skill Point} few {# Skill Points} other {# Skill Points}}',
     description:
       'Canonical total skill points returned when unassigning the selected skill and any affected dependants.',
   },
   refundPointAction: {
     id: 'skills.refund-point-action',
-    defaultMessage: 'Unassign Skill. Will refund {value} Skill Points',
+    defaultMessage: 'Unassign Skill. Will refund {value, plural, one {# Skill Point} few {# Skill Points} other {# Skill Points}}',
     description:
       'Accessible label for unassigning a skill with its canonical total skill-point refund.',
   },

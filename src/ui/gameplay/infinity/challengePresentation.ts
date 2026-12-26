@@ -14,6 +14,7 @@ export const challengePresentation = {
   'hands-off': { name: messages.handsOff, description: messages.handsOffDescription },
   'commitment-issues': { name: messages.commitmentIssues, description: messages.commitmentIssuesDescription },
   'supply-shortage': { name: messages.supplyShortage, description: messages.supplyShortageDescription },
+  shattered: { name: messages.shattered, description: messages.shatteredDescription },
 } as const satisfies Record<NonNullable<InfinityChallengeState['active']>, {
   readonly name: MessageDescriptor
   readonly description: MessageDescriptor

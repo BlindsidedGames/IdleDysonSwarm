@@ -6,11 +6,12 @@ import { useExtendedSkillPresets } from '../../useExtendedSkillPresets'
 import { SkillPresetQuickActions } from './SkillPresetQuickActions'
 import { useSkillPresetSelection, type PresetSelectionCommand } from './useSkillPresetSelection'
 import { AffectedSkillList, SkillPresetSelectionDialog } from './SkillPresetSelectionDialog'
-import { presentation, iconByFileName, useSkillPresentationNodes, type SkillPresentationNode } from './skillPresentation'
+import { presentation, iconByFileName, SKILL_GRID_SPACING, useSkillPresentationNodes, type SkillPresentationNode } from './skillPresentation'
 import { NonRefundableSkillConfirmationProvider } from './NonRefundableSkillConfirmation'
 import { useSharedNonRefundableSkillConfirmation } from './nonRefundableSkillConfirmationContext'
 import { discoveryFracturedEffects } from '../discovery/skillMessages'
 import { galvanizedEffectMessages } from './galvanizedEffectMessages'
+import { augmentedFragmentEffect } from './fragmentMessages'
 import { discoveryMessages } from '../discovery/messages'
 import type { SkillProductionPreview } from '../../../simulation/skillProductionPreview'
 import { basicFacilityMessages as facilityMessages } from '../facilities/messages'
@@ -163,6 +164,7 @@ export interface SkillPresetActions {
 }
 
 export interface SkillsSurfaceProps {
+  readonly shattered?: boolean
   readonly gameSpeed?: number
   readonly discoveryUnlocked?: boolean
   readonly realityTranscendenceUnlocked?: boolean
@@ -197,6 +199,7 @@ export interface SkillTreeViewState {
   readonly centerX: number
   readonly centerY: number
   readonly scale: number
+  readonly fitGroup?: boolean
 }
 
 const PRESET_COLOR_MESSAGES = {
@@ -286,20 +289,24 @@ const maxY =
 const graphWidth = maxX - minX
 const graphHeight = maxY - minY
 
-const graphPositionBySkillId = new Map(
-  presentation.nodes.map((node) => [
-    node.skillId,
-    Object.freeze({
-      x: node.x - minX,
-      y: maxY - node.y,
-    }),
-  ]),
-)
-
 function graphPosition(node: SkillPresentationNode) {
-  return graphPositionBySkillId.get(node.skillId) ?? {
+  return {
     x: node.x - minX,
     y: maxY - node.y,
+  }
+}
+
+function skillButtonPosition(node: SkillPresentationNode, fragmentGroup: boolean) {
+  if (!fragmentGroup) {
+    const { x, y } = graphPosition(node)
+    return { left: x, top: y }
+  }
+  // Only the seven unconnected bases can change spacing independently of the graph.
+  const column = node.x / SKILL_GRID_SPACING
+  const row = Math.sign(node.y)
+  return {
+    left: `calc(${-minX}px + ${column} * var(--fragment-span, ${SKILL_GRID_SPACING}px) + ${row} * var(--fragment-stagger, 0px))`,
+    top: `calc(${maxY}px - ${row} * var(--fragment-rise, ${Math.abs(node.y)}px))`,
   }
 }
 
@@ -316,6 +323,7 @@ export function SkillsSurface(props: SkillsSurfaceProps) {
 }
 
 function SkillsSurfaceContent({
+  shattered = false,
   gameSpeed = 1,
   discoveryUnlocked = false,
   realityTranscendenceUnlocked = false,
@@ -381,7 +389,9 @@ function SkillsSurfaceContent({
     () => new Map(catalog.skills.map((skill) => [skill.skillId, skill])),
     [catalog.skills],
   )
-  const { localizedNodes, nodeById } = useSkillPresentationNodes(discoveryUnlocked, realityTranscendenceUnlocked)
+  const { localizedNodes, nodeById } = useSkillPresentationNodes(
+    discoveryUnlocked, realityTranscendenceUnlocked, shattered, previewById,
+  )
   const visibleNodes = useMemo(
     () =>
       localizedNodes.filter(
@@ -642,6 +652,7 @@ function SkillsSurfaceContent({
           />
         )}
       <SkillTreeViewport
+        shattered={shattered}
         skillsDisabled={skillsDisabled}
         nodes={visibleNodes}
         augmentRootId={augmentRoot?.skillId ?? null}
@@ -746,6 +757,9 @@ function SkillsSurfaceContent({
               <InlineResourceAmount leadingSymbol={<InlineImageSymbol src={galvanizerIcon} tint maskMode="luminance" />}
                 value={formatWholeGameNumber(locale, galvanizers)} />
             </button>}
+            {shattered && <span>{intl.formatMessage(messages.fragments, {
+              value: formatWholeGameNumber(locale, fragments),
+            })}</span>}
           </div>
         )}
       >
@@ -889,6 +903,7 @@ function SkillsSurfaceContent({
 }
 
 interface SkillTreeViewportProps {
+  readonly shattered: boolean
   readonly augmentRootId: string | null
   readonly onExitAugments: () => void
   readonly skillsDisabled: boolean
@@ -910,6 +925,7 @@ interface SkillTreeViewportProps {
 }
 
 const SkillTreeViewport = memo(function SkillTreeViewport({
+  shattered,
   augmentRootId,
   onExitAugments,
   skillsDisabled,
@@ -970,18 +986,19 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
   const transformFrame = useRef<number | null>(null)
   const initialized = useRef(false)
   const viewportSize = useRef({ width: 0, height: 0 })
+  const controlsRef = useRef<HTMLDivElement>(null)
+  const augmentHeaderRef = useRef<HTMLDivElement>(null)
+  const returnView = useRef<SkillTreeViewState | null>(null)
+  const fragmentGroup = shattered && augmentRootId === null
+  const frameAugments = augmentRootId !== null && (augmentRootId === 'startHereTree' || previews.get(augmentRootId)?.fragment === true)
   const startNode =
-    nodeById.get('startHereTree') ?? presentation.nodes[0]
+    nodeById.get(shattered ? 'fragmentAssembly' : 'startHereTree') ?? presentation.nodes[0]
 
   const rememberTransform = useCallback(
     (current: SkillTreeTransform) => {
       const size = viewportSize.current
-      if (size.width <= 0 || size.height <= 0) return
-      onViewChange?.({
-        centerX: (size.width / 2 - current.x) / current.scale,
-        centerY: (size.height / 2 - current.y) / current.scale,
-        scale: current.scale,
-      })
+      if (size.width <= 0 || size.height <= 0 || returnView.current) return
+      onViewChange?.(skillCameraView(current, size))
     },
     [onViewChange],
   )
@@ -1036,17 +1053,36 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
     lastActivation.current = null
   }, [doubleClickToAssign])
 
+  const visibleTreeBounds = useCallback((viewport: HTMLDivElement) => {
+    const bounds = viewport.getBoundingClientRect()
+    const header = augmentHeaderRef.current?.getBoundingClientRect()
+    // In short landscape layouts the Back arrow sits beside the graph.
+    const top = header && header.width > bounds.width / 2 ? header.bottom : bounds.top
+    const bottom = controlsRef.current?.getBoundingClientRect().top ?? bounds.bottom
+    return { bounds, top, bottom }
+  }, [])
+
   const centreOn = useCallback(
     (skillId: string, focus = true) => {
       const viewport = viewportRef.current
       const node = nodeById.get(skillId)
       if (!viewport || !node) return
-      const position = graphPosition(node)
-      const bounds = viewport.getBoundingClientRect()
+      const { bounds, top, bottom } = visibleTreeBounds(viewport)
+      if (!focus && (shattered || frameAugments)) {
+        // Measure the actual labels, including wrapping, before the player starts panning.
+        const view = fitSkillGroup(nodeRefs.current, skillId, bounds.width, bottom - top)
+        if (view) {
+          applyTransformUpdateImmediately(() => ({ ...view, y: view.y + top - bounds.top }))
+          return
+        }
+      }
+      // Search follows the displayed position when a short screen flattens the hexagon.
+      const button = fragmentGroup ? nodeRefs.current.get(skillId) : undefined
+      const position = button ? { x: button.offsetLeft, y: button.offsetTop } : graphPosition(node)
       applyTransformUpdateImmediately((current) => ({
         ...current,
         x: bounds.width / 2 - position.x * current.scale,
-        y: bounds.height / 2 - position.y * current.scale,
+        y: (shattered || frameAugments ? (top + bottom) / 2 - bounds.top : bounds.height / 2) - position.y * current.scale,
       }))
       if (focus) {
         requestAnimationFrame(() =>
@@ -1054,8 +1090,20 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
         )
       }
     },
-    [applyTransformUpdateImmediately, nodeById],
+    [applyTransformUpdateImmediately, nodeById, shattered, fragmentGroup, frameAugments, visibleTreeBounds],
   )
+
+  const revealFocusedSkill = (button: HTMLButtonElement) => {
+    const viewport = viewportRef.current
+    if (!viewport || !button.matches(':focus-visible')) return
+    const { bounds, top, bottom } = visibleTreeBounds(viewport)
+    const node = button.getBoundingClientRect()
+    const label = button.querySelector('.skill-tree-node__label')?.getBoundingClientRect()
+    const dx = Math.max(bounds.left + 4 - Math.min(label?.left ?? node.left, node.left),
+      Math.min(0, bounds.right - 4 - Math.max(label?.right ?? node.right, node.right)))
+    const dy = Math.max(top + 4 - node.top, Math.min(0, bottom - 4 - (label?.bottom ?? node.bottom)))
+    if (dx || dy) applyTransformUpdateImmediately(({ x, y, scale }) => ({ x: x + dx, y: y + dy, scale }))
+  }
 
   useLayoutEffect(() => {
     if (initialized.current || !startNode) return
@@ -1067,16 +1115,8 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
         height: bounds.height,
       }
     }
-    if (initialView && bounds) {
-      const scale = Math.min(
-        MAX_SCALE,
-        Math.max(MIN_SCALE, initialView.scale),
-      )
-      applyTransformUpdateImmediately(() => ({
-        scale,
-        x: bounds.width / 2 - initialView.centerX * scale,
-        y: bounds.height / 2 - initialView.centerY * scale,
-      }))
+    if (initialView && !initialView.fitGroup && bounds) {
+      applyTransformUpdateImmediately(() => restoreSkillCamera(initialView, bounds))
       return
     }
     centreOn(startNode.skillId, false)
@@ -1086,6 +1126,18 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
     initialView,
     startNode,
   ])
+
+  useLayoutEffect(() => {
+    if (frameAugments && augmentRootId && !returnView.current) {
+      returnView.current = skillCameraView(effectiveTransform.current, viewportSize.current)
+      centreOn(augmentRootId, false)
+    } else if (!frameAugments && returnView.current) {
+      const view = returnView.current
+      returnView.current = null
+      if (view.fitGroup && startNode) centreOn(startNode.skillId, false)
+      else applyTransformUpdateImmediately(() => restoreSkillCamera(view, viewportSize.current))
+    }
+  }, [frameAugments, augmentRootId, centreOn, startNode, applyTransformUpdateImmediately])
 
   useEffect(() => {
     const viewport = viewportRef.current
@@ -1104,6 +1156,10 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
       }
       viewportSize.current = next
       if (previous.width === 0 || previous.height === 0) return
+      if (effectiveTransform.current.fitGroup && startNode) {
+        centreOn(augmentRootId ?? startNode.skillId, false)
+        return
+      }
       applyTransformUpdateImmediately((current) => ({
         ...current,
         x: current.x + (next.width - previous.width) / 2,
@@ -1112,7 +1168,7 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
     })
     observer.observe(viewport)
     return () => observer.disconnect()
-  }, [applyTransformUpdateImmediately])
+  }, [applyTransformUpdateImmediately, augmentRootId, centreOn, startNode])
 
   useEffect(() => {
     registerFocus((skillId) => centreOn(skillId))
@@ -1229,7 +1285,7 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
         event.currentTarget.setPointerCapture?.(event.pointerId)
       }
       scheduleTransformUpdate((current) => ({
-        ...current,
+        scale: current.scale,
         x:
           current.x + event.clientX -
           (crossedThreshold ? previous.startX : previous.x),
@@ -1339,6 +1395,8 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
     <div
       ref={viewportRef}
       className="skill-tree-viewport"
+      data-skill-group={shattered || frameAugments || undefined}
+      data-shattered-map={fragmentGroup || undefined}
       data-augment-root={augmentRootId ?? undefined}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && augmentRootId !== null && selectedSkillId === null) {
@@ -1449,7 +1507,6 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
           const isAugment = augmentIds.has(node.skillId)
           const preview = previews.get(node.skillId)
           if (!preview) return null
-          const position = graphPosition(node)
           const matched = matchingIds.has(node.skillId)
           const requiredCount = preview.requiredSkillIds.length
           const childIds = preview.galvanized
@@ -1466,7 +1523,8 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
           const fracturedDescriptor = preview.galvanized ? fracturedSkillDescriptor(node) : undefined
           const scientificFormula = node.skillId === 'scientificPlanets' && !preview.galvanized && !node.discoveryTechnical
           const tooltipBody = scientificFormula ? intl.formatMessage(messages.tooltipScientificPlanetsBody)
-            : fracturedDescriptor ? intl.formatMessage(fracturedDescriptor) : node.technicalDescription
+            : fracturedDescriptor ? intl.formatMessage(fracturedDescriptor)
+            : augmentedFragmentEffect(intl, node.skillId, !!node.discoveryTechnical, previews) ?? node.technicalDescription
           const selected = node.skillId === selectedSkillId
           const selectionRelated =
             selected || selectedRequiredIds.has(node.skillId)
@@ -1483,6 +1541,7 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
               data-augment-node={isAugment || undefined}
               aria-hidden={background || undefined}
               tabIndex={background ? -1 : 0}
+              onFocus={shattered || frameAugments ? event => revealFocusedSkill(event.currentTarget) : undefined}
               data-state={preview.visualState}
               data-affordable={(!skillsDisabled && preview.purchase.eligible) || undefined}
               data-galvanized={preview.galvanized || undefined}
@@ -1522,10 +1581,7 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
               ]
                 .filter(Boolean)
                 .join('. ')}
-              style={{
-                left: position.x,
-                top: position.y,
-              }}
+              style={skillButtonPosition(node, fragmentGroup)}
               onClick={(event) => {
                 if (background) return
                 event.currentTarget.focus({ preventScroll: true })
@@ -1606,14 +1662,14 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
         })}
       </div>
       {augmentRootId !== null && (
-        <div className="skill-tree-viewport__augment-controls">
+        <div className="skill-tree-viewport__augment-controls" ref={augmentHeaderRef}>
           <span>{nodeById.get(augmentRootId)?.displayName} · {intl.formatMessage(messages.subskills)}</span>
-          <button type="button" onClick={exitAugments}>
-            <span aria-hidden="true">← </span>{intl.formatMessage(messages.backToTree)}
+          <button type="button" onClick={exitAugments} aria-label={intl.formatMessage(messages.backToTree)}>
+            <span aria-hidden="true">← </span><span>{intl.formatMessage(messages.backToTree)}</span>
           </button>
         </div>
       )}
-      <div className="skill-tree-viewport__controls">
+      <div className="skill-tree-viewport__controls" ref={controlsRef}>
         {controlsStart}
         <button
           type="button"
@@ -1645,6 +1701,49 @@ interface SkillTreeTransform {
   readonly x: number
   readonly y: number
   readonly scale: number
+  readonly fitGroup?: boolean
+}
+
+function skillCameraView(current: SkillTreeTransform, size: { width: number; height: number }): SkillTreeViewState {
+  return {
+    centerX: (size.width / 2 - current.x) / current.scale,
+    centerY: (size.height / 2 - current.y) / current.scale,
+    scale: current.scale,
+    fitGroup: current.fitGroup,
+  }
+}
+
+function restoreSkillCamera(view: SkillTreeViewState, size: { width: number; height: number }): SkillTreeTransform {
+  const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, view.scale))
+  return { scale, x: size.width / 2 - view.centerX * scale, y: size.height / 2 - view.centerY * scale }
+}
+
+function fitSkillGroup(
+  buttons: ReadonlyMap<string, HTMLButtonElement>,
+  rootId: string,
+  width: number,
+  height: number,
+): SkillTreeTransform | null {
+  let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity
+  let minimumScale = MIN_SCALE
+  for (const button of buttons.values()) {
+    if (button.getAttribute('aria-hidden') === 'true' || !button.offsetWidth) continue
+    const label = button.querySelector<HTMLElement>('.skill-tree-node__label')
+    const radius = Math.max(button.offsetWidth, label?.offsetWidth ?? 0) / 2
+    const y = button.offsetTop - button.offsetHeight / 2
+    left = Math.min(left, button.offsetLeft - radius)
+    right = Math.max(right, button.offsetLeft + radius)
+    top = Math.min(top, y)
+    bottom = Math.max(bottom, y + (label ? label.offsetTop + label.offsetHeight : button.offsetHeight))
+    // Keep the node tappable on short screens. The player can pan to the edges.
+    minimumScale = Math.max(minimumScale, 44 / button.offsetWidth)
+  }
+  if (left >= right || top >= bottom) return null
+  const scale = Math.max(minimumScale, Math.min(DEFAULT_SCALE, (width - 16) / (right - left), (height - 16) / (bottom - top)))
+  const root = buttons.get(rootId)
+  // When only one row fits, show the branch root instead of the gap between rows.
+  const centerY = root && (bottom - top) * scale > height + 16 ? root.offsetTop + 20 : (top + bottom) / 2
+  return { scale, x: (width - (left + right) * scale) / 2, y: height / 2 - centerY * scale, fitGroup: true }
 }
 
 function transformAtScale(
@@ -1945,7 +2044,8 @@ function SkillDetails({
   }
 
   const fracturedDescriptor = fracturedSkillDescriptor(node)
-  const fracturedTechnical = fracturedDescriptor ? intl.formatMessage(fracturedDescriptor) : node.technicalDescription
+  const fracturedTechnical = fracturedDescriptor ? intl.formatMessage(fracturedDescriptor)
+    : augmentedFragmentEffect(intl, node.skillId, !!node.discoveryTechnical, previews) ?? node.technicalDescription
   const technical = preview.galvanized ? fracturedTechnical : node.skillId === 'shouldersOfTheEnlightened' && !node.discoveryTechnical ? intl.formatMessage(messages.galvEnlightened) : node.technicalDescription
 
   const productionValue = (value: number, unit: string) =>
@@ -1999,7 +2099,7 @@ function SkillDetails({
         {!preview.galvanized && <div className="skill-details__metadata">
           <strong>
             {preview.galvanized ? intl.formatMessage(messages.galvanizedPermanent) : intl.formatMessage(messages.cost, {
-              value: formatWholeGameNumber(locale, preview.cost),
+              value: Number(preview.cost),
             })}
           </strong>
           {preview.requiredSkillIds.length > 0 && (
@@ -2015,7 +2115,7 @@ function SkillDetails({
           {preview.fragment && (
             <p className="skill-details__fragments">
               {intl.formatMessage(messages.fragmentsContext, {
-                value: formatGameNumber(locale, fragments),
+                value: formatWholeGameNumber(locale, fragments),
                 delta:
                   fragmentDelta > 0
                     ? `+${fragmentDelta}`
@@ -2056,7 +2156,7 @@ function SkillDetails({
               aria-describedby={exceedsLimit ? limitMessageId : undefined}
               aria-label={intl.formatMessage(
                 preview.owned ? messages.refundPointAction : messages.purchasePointAction,
-                { value: formatWholeGameNumber(locale, preview.owned ? preview.refund.pointsReturned : preview.purchase.pointsRequired) },
+                { value: Number(preview.owned ? preview.refund.pointsReturned : preview.purchase.pointsRequired) },
               )}
               state={pendingKind === (preview.owned ? 'skill.refund' : 'skill.purchase') ? 'pending' : 'idle'}
               disabled={preview.owned ? !canRefund : !canPurchase}
@@ -2066,13 +2166,13 @@ function SkillDetails({
               <span className="skill-details__point-action-label" aria-hidden={preview.owned} data-active={!preview.owned}>
                 <span>{intl.formatMessage(messages.purchase)}</span>
                 <small>{intl.formatMessage(messages.purchasePointImpact, {
-                  value: formatWholeGameNumber(locale, preview.purchase.pointsRequired),
+                  value: Number(preview.purchase.pointsRequired),
                 })}</small>
               </span>
               <span className="skill-details__point-action-label" aria-hidden={!preview.owned} data-active={preview.owned}>
                 <span>{intl.formatMessage(messages.refund)}</span>
                 <small>{intl.formatMessage(messages.refundPointImpact, {
-                  value: formatWholeGameNumber(locale, preview.refund.pointsReturned),
+                  value: Number(preview.refund.pointsReturned),
                 })}</small>
               </span>
             </Button>
@@ -2282,6 +2382,8 @@ const productionMetrics = {
   gathererCommunity: { label: messages.gathererCommunity, unit: '/s' },
   launchedPanelEnergy: { label: messages.launchedPanelEnergy, unit: '/s' },
   manualBots: { label: messages.manualBots, unit: '' },
+  handAssemblyWork: { label: messages.handAssemblyWork, unit: '/s' },
+  decayCredit: { label: messages.decayCredit, unit: '×' },
   manualManagers: { label: messages.manualManagers, unit: '' },
   manualServers: { label: messages.manualServers, unit: '' },
   manualDataCenters: { label: messages.manualDataCenters, unit: '' },
@@ -2326,18 +2428,13 @@ function ProductionImpactRow({
   return (
     <div className="skill-details__impact-row">
       <span className="skill-details__impact-label">{label}</span>
-      <span className="skill-details__impact-value">{before}</span>
-      <span className="ui-visually-hidden">{toLabel}</span>
-      <span
-        className="skill-details__impact-arrow"
-        aria-hidden="true"
-      >
-        {'\u25b6'}
-      </span>
-      <span
-        className={`skill-details__impact-value skill-details__impact-value--${afterTone}`}
-      >
-        {after}
+      <span className="skill-details__impact-values">
+        <span className="skill-details__impact-value">{before}</span>
+        <span className="skill-details__impact-change">
+          <span className="ui-visually-hidden">{toLabel}</span>
+          <span className="skill-details__impact-arrow" aria-hidden="true">{'\u25b6'}</span>
+          <span className={`skill-details__impact-value skill-details__impact-value--${afterTone}`}>{after}</span>
+        </span>
       </span>
     </div>
   )

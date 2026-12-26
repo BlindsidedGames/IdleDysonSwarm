@@ -1,4 +1,6 @@
 import { isFiniteNonNegativeNumber } from '../core/finiteNonNegativeNumber'
+import { terraformingYield } from './fragmentAugments'
+import { FRAGMENT_AUGMENTS } from './skillSubskills'
 import { extractDynamicSkillId } from './dynamicEffectId'
 import { DISCRETE_MAXIMUM } from './numeric'
 import {
@@ -81,7 +83,7 @@ function scientificPlanetsProduction(
   if (inputs.ownedSkills.has('hubbleTelescope')) production *= 2
   if (inputs.ownedSkills.has('jamesWebbTelescope')) production *= 4
   if (inputs.ownedSkills.has('terraformingProtocols')) {
-    production += Number(inputs.fragments)
+    production += terraformingYield(inputs.fragments, inputs.ownedSkills.has(FRAGMENT_AUGMENTS.rapidColonisation))
   }
   return production
 }

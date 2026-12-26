@@ -1,4 +1,6 @@
 import { withCanonicalBotAllocation } from './canonicalBotAllocation'
+import { panelDecayCredit } from './dysonProductionArrivals'
+import { challengeAllowsTinker } from './infinityChallenges'
 import { canTinkerAssemblyLines } from './manualFacilityAugments'
 import { MANUAL_LABOUR_TUNING } from './manualLabourAugments'
 import { deriveCanonicalTinkerStats } from './canonicalTinker'
@@ -43,6 +45,9 @@ function productionValues(derived: Extract<ReturnType<typeof deriveDysonProducti
   const spaceAge = deriveDreamSpaceAgeProductionFacts(state, 1)
   if (foundational.status !== 'success' || spaceAge.status !== 'success') throw new Error('Simulation production preview unavailable')
   return { ...rates, manualBots: makesFacilities && !hasManualLabourAugment(state, 'handAssembly') ? 0 : multiplyContinuous(tinker.botYield, derived.botBoostMultiplier), manualAssemblyLines: tinker.facilityYields?.assembly_lines ?? 0,
+    handAssemblyWork: challengeAllowsTinker(state) && hasManualLabourAugment(state, 'handAssembly')
+      ? MANUAL_LABOUR_TUNING.workPerActivation / tinker.cooldownSeconds : 0,
+    decayCredit: panelDecayCredit(state),
     manualManagers: tinker.facilityYields?.ai_managers ?? 0,
     manualServers: tinker.facilityYields?.servers ?? 0,
     manualDataCenters: tinker.facilityYields?.data_centers ?? 0,

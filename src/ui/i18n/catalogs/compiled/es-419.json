@@ -503,6 +503,12 @@
       "value": "No se pudo guardar el reinicio. Tu partida actual se conservó. Inténtalo de nuevo."
     }
   ],
+  "challenges.fragmentsRequired": [
+    {
+      "type": 0,
+      "value": "Desbloquea Fragmentos en Cuántico."
+    }
+  ],
   "challenges.galvanizers": [
     {
       "type": 0,
@@ -558,7 +564,7 @@
   "challenges.help.permanent": [
     {
       "type": 0,
-      "value": "Las habilidades base fracturadas siguen activas. Las mejoras usan Puntos de habilidad y se reinician normalmente."
+      "value": "Las habilidades fracturadas siguen activas salvo que el desafío las excluya. Las mejoras usan Puntos de habilidad y se reinician normalmente."
     }
   ],
   "challenges.help.rewards": [
@@ -775,6 +781,12 @@
       "value": "No gastes Tiempo sin conexión."
     }
   ],
+  "challenges.rule.shattered": [
+    {
+      "type": 0,
+      "value": "Solo funcionan los Fragmentos y sus mejoras. Los Fragmentos base no tienen requisitos previos. Las demás habilidades fracturadas vuelven al terminar."
+    }
+  ],
   "challenges.rule.shortCircuit": [
     {
       "type": 0,
@@ -791,6 +803,18 @@
     {
       "type": 0,
       "value": "Compras de Investigación desactivadas."
+    }
+  ],
+  "challenges.shattered": [
+    {
+      "type": 0,
+      "value": "Hecho añicos"
+    }
+  ],
+  "challenges.shattered.description": [
+    {
+      "type": 0,
+      "value": "Completa un ciclo cuántico solo con Fragmentos y sus mejoras. Los Fragmentos base no tienen requisitos previos. Las demás habilidades fracturadas vuelven al terminar el desafío."
     }
   ],
   "challenges.shortCircuit": [
@@ -1685,6 +1709,12 @@
       "value": "Mejora un 50% los bonos de Dinero y velocidad de Descubrimiento de SRS, escalado por Memoria estelar."
     }
   ],
+  "discovery.skill.governmentFunding.effect": [
+    {
+      "type": 0,
+      "value": "+10 % de velocidad de Descubrimiento."
+    }
+  ],
   "discovery.skill.idleSpaceFlight.effect": [
     {
       "type": 0,
@@ -1803,6 +1833,12 @@
     {
       "type": 0,
       "value": "+100% de velocidad de carga de SRS, mejorada por Memoria estelar. Los bonos son aditivos."
+    }
+  ],
+  "discovery.skill.researchGrants.effect": [
+    {
+      "type": 0,
+      "value": "+5 % de velocidad de Descubrimiento por Fragmento asignado."
     }
   ],
   "discovery.skill.scientificDominance.effect": [
@@ -2557,6 +2593,28 @@
       "value": "Tiempo transcurrido desde la asignación"
     }
   ],
+  "dyson.facilities.details.formula.fragment-assembly": [
+    {
+      "type": 0,
+      "value": "Con al menos "
+    },
+    {
+      "type": 1,
+      "value": "threshold"
+    },
+    {
+      "type": 0,
+      "value": " Fragmentos asignados, todas las instalaciones producen "
+    },
+    {
+      "type": 1,
+      "value": "factor"
+    },
+    {
+      "type": 0,
+      "value": " veces más."
+    }
+  ],
   "dyson.facilities.details.formula.fragments": [
     {
       "type": 0,
@@ -2597,6 +2655,12 @@
     {
       "type": 0,
       "value": "Paneles por segundo"
+    }
+  ],
+  "dyson.facilities.details.formula.rapid-terraforming": [
+    {
+      "type": 0,
+      "value": "Genera 2 Planetas por segundo por Fragmento asignado."
     }
   ],
   "dyson.facilities.details.formula.replaced-by": [
@@ -6776,7 +6840,7 @@
   "quantum.upgrade.fragments.description": [
     {
       "type": 0,
-      "value": "Desbloquea Habilidades de fragmento, que ganan poder con cada fragmento comprado."
+      "value": "Desbloquea las habilidades de Fragmento y el desafío Hecho añicos. Los Fragmentos y sus mejoras se potencian entre sí al asignarlos."
     }
   ],
   "quantum.upgrade.fragments.title": [
@@ -10819,6 +10883,42 @@
       "value": "Cancelar"
     }
   ],
+  "skills.cashScience.appliedScience.description": [
+    {
+      "type": 0,
+      "value": "Las instrucciones venían con diagramas."
+    }
+  ],
+  "skills.cashScience.appliedScience.effect": [
+    {
+      "type": 0,
+      "value": "+50 % de velocidad de Ensamblaje manual mientras Trabajar con inteligencia esté asignado. Se suma a la bonificación de Horas extra pagadas."
+    }
+  ],
+  "skills.cashScience.appliedScience.name": [
+    {
+      "type": 0,
+      "value": "Ciencia aplicada"
+    }
+  ],
+  "skills.cashScience.paidOvertime.description": [
+    {
+      "type": 0,
+      "value": "Los Bots formaron un sindicato."
+    }
+  ],
+  "skills.cashScience.paidOvertime.effect": [
+    {
+      "type": 0,
+      "value": "+50 % de velocidad de Ensamblaje manual. Se suma a la bonificación de Ciencia aplicada."
+    }
+  ],
+  "skills.cashScience.paidOvertime.name": [
+    {
+      "type": 0,
+      "value": "Horas extra pagadas"
+    }
+  ],
   "skills.centre-tree": [
     {
       "type": 0,
@@ -10888,15 +10988,48 @@
   "skills.cost": [
     {
       "type": 0,
-      "value": "Costo en puntos de habilidad: "
+      "value": "Costo: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " punto de habilidad"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " puntos de habilidad"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " puntos de habilidad"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.create-export": [
@@ -10993,6 +11126,240 @@
     {
       "type": 0,
       "value": ")"
+    }
+  ],
+  "skills.fragments.completePicture.description": [
+    {
+      "type": 0,
+      "value": "Ah, eso era lo que se veía en la caja."
+    }
+  ],
+  "skills.fragments.completePicture.effect": [
+    {
+      "type": 0,
+      "value": "Con los 7 Fragmentos base asignados, Ensamblaje de fragmentos multiplica la producción por 6 en lugar de 3."
+    }
+  ],
+  "skills.fragments.completePicture.name": [
+    {
+      "type": 0,
+      "value": "Imagen completa"
+    }
+  ],
+  "skills.fragments.compoundInterest.description": [
+    {
+      "type": 0,
+      "value": "Hasta los intereses generan intereses."
+    }
+  ],
+  "skills.fragments.compoundInterest.effect": [
+    {
+      "type": 0,
+      "value": "Cada 4 Fragmentos asignados se duplica la producción de Dinero."
+    }
+  ],
+  "skills.fragments.compoundInterest.name": [
+    {
+      "type": 0,
+      "value": "Interés compuesto"
+    }
+  ],
+  "skills.fragments.coveredLifetime": [
+    {
+      "type": 0,
+      "value": "+10 s de vida útil de los Paneles. Cada Fragmento adicional asignado duplica esta bonificación."
+    }
+  ],
+  "skills.fragments.extendedCoverage.description": [
+    {
+      "type": 0,
+      "value": "Válida hasta que se apague el sol."
+    }
+  ],
+  "skills.fragments.extendedCoverage.effect": [
+    {
+      "type": 0,
+      "value": "Duplica la vida útil adicional que otorga Garantía de paneles."
+    }
+  ],
+  "skills.fragments.extendedCoverage.name": [
+    {
+      "type": 0,
+      "value": "Cobertura ampliada"
+    }
+  ],
+  "skills.fragments.governmentFunding.description": [
+    {
+      "type": 0,
+      "value": "El subsidio cubre todo menos el papeleo."
+    }
+  ],
+  "skills.fragments.governmentFunding.effect": [
+    {
+      "type": 0,
+      "value": "Obtén Ciencia adicional equivalente al 10 % de la producción de Dinero."
+    }
+  ],
+  "skills.fragments.governmentFunding.name": [
+    {
+      "type": 0,
+      "value": "Financiamiento estatal"
+    }
+  ],
+  "skills.fragments.industrialExpansion.description": [
+    {
+      "type": 0,
+      "value": "Cada mundo nuevo necesita dónde guardar sus archivos."
+    }
+  ],
+  "skills.fragments.industrialExpansion.effect": [
+    {
+      "type": 0,
+      "value": "Genera 1 Centro de datos por segundo por Fragmento asignado."
+    }
+  ],
+  "skills.fragments.industrialExpansion.name": [
+    {
+      "type": 0,
+      "value": "Expansión industrial"
+    }
+  ],
+  "skills.fragments.insuranceClaim.description": [
+    {
+      "type": 0,
+      "value": "Guarda el recibo. Todos los recibos."
+    }
+  ],
+  "skills.fragments.insuranceClaim.effect": [
+    {
+      "type": 0,
+      "value": "Cada panel deteriorado cuenta como 1 panel adicional por Fragmento asignado."
+    }
+  ],
+  "skills.fragments.insuranceClaim.name": [
+    {
+      "type": 0,
+      "value": "Reclamo al seguro"
+    }
+  ],
+  "skills.fragments.missingPieces.description": [
+    {
+      "type": 0,
+      "value": "Encontraste una esquina."
+    }
+  ],
+  "skills.fragments.missingPieces.effect": [
+    {
+      "type": 0,
+      "value": "Ensamblaje de fragmentos se activa con 3 Fragmentos asignados en lugar de 5."
+    }
+  ],
+  "skills.fragments.missingPieces.name": [
+    {
+      "type": 0,
+      "value": "Piezas faltantes"
+    }
+  ],
+  "skills.fragments.parallelLines.description": [
+    {
+      "type": 0,
+      "value": "Dos líneas. Todavía no hay fila."
+    }
+  ],
+  "skills.fragments.parallelLines.effect": [
+    {
+      "type": 0,
+      "value": "Duplica la producción de las Líneas de montaje."
+    }
+  ],
+  "skills.fragments.parallelLines.name": [
+    {
+      "type": 0,
+      "value": "Líneas paralelas"
+    }
+  ],
+  "skills.fragments.peerReview.description": [
+    {
+      "type": 0,
+      "value": "Dos científicos verificaron las cuentas. Ambos quieren el crédito."
+    }
+  ],
+  "skills.fragments.peerReview.effect": [
+    {
+      "type": 0,
+      "value": "Duplica la bonificación de Academia regulada."
+    }
+  ],
+  "skills.fragments.peerReview.name": [
+    {
+      "type": 0,
+      "value": "Revisión por pares"
+    }
+  ],
+  "skills.fragments.rapidColonisation.description": [
+    {
+      "type": 0,
+      "value": "Requiere montaje. Dos veces."
+    }
+  ],
+  "skills.fragments.rapidColonisation.effect": [
+    {
+      "type": 0,
+      "value": "Duplica los Planetas generados por Protocolos de terraformación."
+    }
+  ],
+  "skills.fragments.rapidColonisation.name": [
+    {
+      "type": 0,
+      "value": "Colonización rápida"
+    }
+  ],
+  "skills.fragments.researchGrants.description": [
+    {
+      "type": 0,
+      "value": "Tu solicitud de fondos incluía una gráfica muy convincente."
+    }
+  ],
+  "skills.fragments.researchGrants.effect": [
+    {
+      "type": 0,
+      "value": "+50 % de producción de Ciencia por Fragmento asignado."
+    }
+  ],
+  "skills.fragments.researchGrants.name": [
+    {
+      "type": 0,
+      "value": "Becas de investigación"
+    }
+  ],
+  "skills.fragments.reviewedBoosts": [
+    {
+      "type": 0,
+      "value": "Aumenta un 40% la base de las mejoras de Dinero y Ciencia, más un 20% por cada Fragmento adicional asignado."
+    }
+  ],
+  "skills.fragments.reviewedDiscovery": [
+    {
+      "type": 0,
+      "value": "Aumenta un 40% la bonificación de producción de Descubrimiento, más un 20% por cada Fragmento adicional asignado."
+    }
+  ],
+  "skills.fragments.sharedBlueprints.description": [
+    {
+      "type": 0,
+      "value": "Por fin los gestores leyeron el manual."
+    }
+  ],
+  "skills.fragments.sharedBlueprints.effect": [
+    {
+      "type": 0,
+      "value": "Los Gestores de IA reciben la mitad de la bonificación de Montaje progresivo (+25 % por Fragmento)."
+    }
+  ],
+  "skills.fragments.sharedBlueprints.name": [
+    {
+      "type": 0,
+      "value": "Planos compartidos"
     }
   ],
   "skills.galvAlgorithms": [
@@ -11386,7 +11753,15 @@
   "skills.manualLabour.handAssembly.effect": [
     {
       "type": 0,
-      "value": "Construye Bots cada 0,2 segundos sin un Administrador de IA. Rendimiento base: (ensamblajes manuales completados + 1)^5, hasta 10^17 Bots por activación. Conserva la creación manual de Líneas de ensamblaje. El trabajo se reinicia con Infinito."
+      "value": "Completa dos Ensamblajes manuales por activación ("
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " por segundo de juego). No requiere un Gestor de IA. Cada uno produce (ensamblajes anteriores + 1)^5 Bots de base, hasta 10^17. Aún puedes crear Líneas de montaje a mano. El contador se reinicia en Infinito."
     }
   ],
   "skills.manualLabour.handAssembly.name": [
@@ -13687,10 +14062,22 @@
       "value": "Ciencia"
     }
   ],
+  "skills.production.decayCredit": [
+    {
+      "type": 0,
+      "value": "Crédito por deterioro"
+    }
+  ],
   "skills.production.gathererCommunity": [
     {
       "type": 0,
       "value": "Recolectores: Comunidad"
+    }
+  ],
+  "skills.production.handAssemblyWork": [
+    {
+      "type": 0,
+      "value": "Ensamblajes manuales"
     }
   ],
   "skills.production.hunterCommunity": [
@@ -13768,29 +14155,95 @@
   "skills.purchase-point-action": [
     {
       "type": 0,
-      "value": "Asignar habilidad. Costo en puntos de habilidad: "
+      "value": "Asignar habilidad. Costo: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " punto de habilidad"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " puntos de habilidad"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " puntos de habilidad"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.purchase-point-impact": [
     {
       "type": 0,
-      "value": "Costo en puntos de habilidad: "
+      "value": "Costo: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " punto de habilidad"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " puntos de habilidad"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " puntos de habilidad"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.queued": [
@@ -13808,29 +14261,95 @@
   "skills.refund-point-action": [
     {
       "type": 0,
-      "value": "Desasignar habilidad. Puntos de habilidad devueltos: "
+      "value": "Desasignar habilidad. Reembolso: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " punto de habilidad"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " puntos de habilidad"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " puntos de habilidad"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.refund-point-impact": [
     {
       "type": 0,
-      "value": "Puntos de habilidad devueltos: "
+      "value": "Reembolso: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " punto de habilidad"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " puntos de habilidad"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " puntos de habilidad"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.region": [
@@ -14316,7 +14835,7 @@
   "skills.subskills-help": [
     {
       "type": 0,
-      "value": "Cada una cuesta 1 punto de habilidad; puedes elegir las tres. Las casillas las añaden al preajuste. Las mejoras se reinician y reembolsan normalmente."
+      "value": "Asigna mejoras con Puntos de habilidad. Marca la casilla para incluir una mejora en tu preajuste."
     }
   ],
   "skills.supernova-restoration-quote": [
@@ -19829,7 +20348,7 @@
     },
     {
       "type": 0,
-      "value": " asignados, y algunas habilidades con dependencias mecánicas no permiten recuperar sus puntos."
+      "value": " asignados, y algunas habilidades con dependencias mecánicas no permiten recuperar sus puntos. Fractura cualquiera de las siete habilidades de Fragmento para desbloquear dos mejoras. Cada mejora asignada en estas ramas cuenta como un Fragmento."
     }
   ],
   "wiki.skills.overview-title": [

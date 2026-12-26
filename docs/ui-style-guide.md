@@ -17,6 +17,9 @@ Infinity persistent progress/settings; Skill tree spatial nodes and details.
   right, configuration expands upward, resource totals stay in their header.
 - **Spatial skill tree:** preserve authored coordinates, contained 76px nodes,
   pan/zoom and labelled button/detail interactions. Never flatten into card rows.
+  For challenges restricted to a skill group, keep the tree in place and grey
+  out unavailable skills. Only [Shattered](ui-style-reference.md#skill-tree-protected-spatial-standard)
+  may regroup the scattered Fragments.
 
 **Transcendence is separately protected:** purple/Avocato family; three inset bars
 in one panel, time inside left, benefit inside right, icon outside right. Main

@@ -1,5 +1,5 @@
 import { economyOfScaleMultiplier } from './swarmAugments'
-import { SWARM_AUGMENTS } from './skillSubskills'
+import { FRAGMENT_AUGMENTS, SWARM_AUGMENTS } from './skillSubskills'
 import { challengeAllowsFacility } from './infinityChallenges'
 import { regulatedAcademiaPercentagePoints } from './moneyScienceSkillEffects'
 import type { CanonicalGameStateV1 } from '../game-state/types'
@@ -40,6 +40,8 @@ export function deriveDiscoveryEffects(state: CanonicalGameStateV1, snapshot: Re
   const add = (id: string, bonus: number) => { if (bonus > 0) sources.push({ id, bonus }) }
   if (discovery.unlocked) {
     add(SWARM_AUGMENTS.economyOfScale, G(economyOfScaleMultiplier(state) - 1))
+    if (owned.has(FRAGMENT_AUGMENTS.governmentFunding)) add(FRAGMENT_AUGMENTS.governmentFunding, 0.1)
+    if (owned.has(FRAGMENT_AUGMENTS.researchGrants)) add(FRAGMENT_AUGMENTS.researchGrants, 0.05 * Number(state.skills.fragments))
     add('discovery.speed', T.speedPerPurchase * Number(discovery.speedUpgrades))
     for (const [id, bonus] of Object.entries(T.skillSpeed)) {
       if (id === 'subskill.cashScience.production' ? hasCashScienceSubskill(state, 'production') : owned.has(id)) add(id, bonus)
@@ -71,7 +73,7 @@ export function deriveDiscoveryEffects(state: CanonicalGameStateV1, snapshot: Re
   }
   const speed = 1 + sources.reduce((sum, source) => sum + source.bonus, 0)
   const enhancement = discovery.unlocked ?
-    (owned.has('regulatedAcademia') ? regulatedAcademiaPercentagePoints(Number(state.skills.fragments)) / 100 : 0) +
+    (owned.has('regulatedAcademia') ? regulatedAcademiaPercentagePoints(Number(state.skills.fragments), owned.has(FRAGMENT_AUGMENTS.peerReview)) / 100 : 0) +
     T.strengthSecrets.filter(n => state.infinity.secretsOfTheUniverse >= BigInt(n)).length * 0.02 : 0
   return {
     speed, sources, enhancement,

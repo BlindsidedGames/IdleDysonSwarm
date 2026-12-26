@@ -1079,6 +1079,20 @@
       "value": "‬"
     }
   ],
+  "challenges.fragmentsRequired": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∩uʅoɔʞ Ⅎɹɐƃɯǝuʇs ıu Ònɐuʇnɯ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
   "challenges.galvanizers": [
     {
       "type": 0,
@@ -1202,7 +1216,7 @@
     },
     {
       "type": 0,
-      "value": "Ⅎɹɐɔʇnɹǝp qɐsǝ sʞıʅʅs sʇɐʎ ɐɔʇıʌǝ. ∀nƃɯǝuʇs nsǝ Sʞıʅʅ Ԁoıuʇs ɐup ɹǝsǝʇ uoɹɯɐʅʅʎ."
+      "value": "Ⅎɹɐɔʇnɹǝp sʞıʅʅs sʇɐʎ ɐɔʇıʌǝ nuʅǝss ʇɥǝ ɔɥɐʅʅǝuƃǝ ǝxɔʅnpǝs ʇɥǝɯ. ∀nƃɯǝuʇs nsǝ Sʞıʅʅ Ԁoıuʇs ɐup ɹǝsǝʇ uoɹɯɐʅʅʎ."
     },
     {
       "type": 0,
@@ -1687,6 +1701,20 @@
       "value": "‬"
     }
   ],
+  "challenges.rule.shattered": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ouʅʎ Ⅎɹɐƃɯǝuʇs ɐup ʇɥǝıɹ ɐnƃɯǝuʇs ʍoɹʞ. Ԑɐsǝ Ⅎɹɐƃɯǝuʇs uǝǝp uo dɹǝɹǝbnısıʇǝs. Oʇɥǝɹ Ⅎɹɐɔʇnɹǝp sʞıʅʅs ɹǝʇnɹu ɐɟʇǝɹʍɐɹps."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
   "challenges.rule.shortCircuit": [
     {
       "type": 0,
@@ -1723,6 +1751,34 @@
     {
       "type": 0,
       "value": "ᴚǝsǝɐɹɔɥ dnɹɔɥɐsǝs pısɐqʅǝp."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.shattered": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sɥɐʇʇǝɹǝp"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "challenges.shattered.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ↄoɯdʅǝʇǝ ɐ Ònɐuʇnɯ ɹnu ʍıʇɥ ouʅʎ Ⅎɹɐƃɯǝuʇ sʞıʅʅs ɐup ʇɥǝıɹ ɐnƃɯǝuʇs. Ԑɐsǝ Ⅎɹɐƃɯǝuʇs uǝǝp uo dɹǝɹǝbnısıʇǝs. Oʇɥǝɹ Ⅎɹɐɔʇnɹǝp sʞıʅʅs ɹǝʇnɹu ɐɟʇǝɹ ʇɥǝ ɔɥɐʅʅǝuƃǝ."
     },
     {
       "type": 0,
@@ -3677,6 +3733,20 @@
       "value": "‬"
     }
   ],
+  "discovery.skill.governmentFunding.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "+10% ᗡısɔoʌǝɹʎ sdǝǝp."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
   "discovery.skill.idleSpaceFlight.effect": [
     {
       "type": 0,
@@ -3951,6 +4021,20 @@
     {
       "type": 0,
       "value": "+100% SᴚS ɔɥɐɹƃıuƃ sdǝǝp, ǝuɥɐuɔǝp qʎ Sʇǝʅʅɐɹ Wǝɯoɹʎ. Ԑounsǝs ɐɹǝ ɐppıʇıʌǝ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "discovery.skill.researchGrants.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "+5% ᗡısɔoʌǝɹʎ sdǝǝp dǝɹ ɐssıƃuǝp Ⅎɹɐƃɯǝuʇ."
     },
     {
       "type": 0,
@@ -5349,6 +5433,36 @@
       "value": "‬"
     }
   ],
+  "dyson.facilities.details.formula.fragment-assembly": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Mıʇɥ ɐʇ ʅǝɐsʇ "
+    },
+    {
+      "type": 1,
+      "value": "threshold"
+    },
+    {
+      "type": 0,
+      "value": " Ⅎɹɐƃɯǝuʇs ɐssıƃuǝp, ɐʅʅ Ⅎɐɔıʅıʇıǝs dɹopnɔǝ "
+    },
+    {
+      "type": 1,
+      "value": "factor"
+    },
+    {
+      "type": 0,
+      "value": "× ɐs ɯnɔɥ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
   "dyson.facilities.details.formula.fragments": [
     {
       "type": 0,
@@ -5441,6 +5555,20 @@
     {
       "type": 0,
       "value": "Ԁɐuǝʅs dǝɹ sǝɔoup"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "dyson.facilities.details.formula.rapid-terraforming": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⅁ǝuǝɹɐʇǝ 2 Ԁʅɐuǝʇs dǝɹ sǝɔoup dǝɹ ɐssıƃuǝp Ⅎɹɐƃɯǝuʇ."
     },
     {
       "type": 0,
@@ -13196,7 +13324,7 @@
     },
     {
       "type": 0,
-      "value": "∩uʅoɔʞ Ⅎɹɐƃɯǝuʇ Sʞıʅʅs, ʍɥıɔɥ ƃɐıu doʍǝɹ ʍıʇɥ ǝɐɔɥ ɟɹɐƃɯǝuʇ dnɹɔɥɐsǝp."
+      "value": "∩uʅoɔʞ Ⅎɹɐƃɯǝuʇ sʞıʅʅs ɐup ʇɥǝ Sɥɐʇʇǝɹǝp ɔɥɐʅʅǝuƃǝ. ∀ssıƃuǝp Ⅎɹɐƃɯǝuʇs ɐup ʇɥǝıɹ ɐnƃɯǝuʇs sʇɹǝuƃʇɥǝu ǝɐɔɥ oʇɥǝɹ."
     },
     {
       "type": 0,
@@ -21563,6 +21691,90 @@
       "value": "‬"
     }
   ],
+  "skills.cashScience.appliedScience.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⊥ɥǝ ıusʇɹnɔʇıous ɔɐɯǝ ʍıʇɥ pıɐƃɹɐɯs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.cashScience.appliedScience.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Iuɔɹǝɐsǝ Hɐup ∀ssǝɯqʅʎ sdǝǝp qʎ 50% ʍɥıʅǝ Moɹʞıuƃ Sɯɐɹʇǝɹ ıs ɐssıƃuǝp. Sʇɐɔʞs ɐppıʇıʌǝʅʎ ʍıʇɥ Ԁɐıp Oʌǝɹʇıɯǝ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.cashScience.appliedScience.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ddʅıǝp Sɔıǝuɔǝ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.cashScience.paidOvertime.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⊥ɥǝ qoʇs ɥɐʌǝ nuıouısǝp."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.cashScience.paidOvertime.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Iuɔɹǝɐsǝ Hɐup ∀ssǝɯqʅʎ sdǝǝp qʎ 50%. Sʇɐɔʞs ɐppıʇıʌǝʅʎ ʍıʇɥ ∀ddʅıǝp Sɔıǝuɔǝ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.cashScience.paidOvertime.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԁɐıp Oʌǝɹʇıɯǝ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
   "skills.centre-tree": [
     {
       "type": 0,
@@ -21727,12 +21939,45 @@
       "value": "Ↄosʇ: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": " Sʞıʅʅ Ԁoıuʇs"
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇ"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇs"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     },
     {
       "type": 0,
@@ -21925,6 +22170,552 @@
     {
       "type": 0,
       "value": ")"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.completePicture.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "So ʇɥɐʇ’s ʍɥɐʇ ʇɥǝ qox ʍɐs snddosǝp ʇo ʅooʞ ʅıʞǝ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.completePicture.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Mıʇɥ ɐʅʅ 7 qɐsǝ Ⅎɹɐƃɯǝuʇs ɐssıƃuǝp, Ⅎɹɐƃɯǝuʇ ∀ssǝɯqʅʎ ƃıʌǝs 6× dɹopnɔʇıou ıusʇǝɐp oɟ 3×."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.completePicture.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ↄoɯdʅǝʇǝ Ԁıɔʇnɹǝ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.compoundInterest.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ǝʌǝu ʇɥǝ ıuʇǝɹǝsʇ ǝɐɹus ıuʇǝɹǝsʇ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.compoundInterest.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᗡonqʅǝ Ↄɐsɥ dɹopnɔʇıou ɟoɹ ǝʌǝɹʎ 4 ɐssıƃuǝp Ⅎɹɐƃɯǝuʇs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.compoundInterest.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ↄoɯdonup Iuʇǝɹǝsʇ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.coveredLifetime": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "+10s Ԁɐuǝʅ ⅂ıɟǝʇıɯǝ. Ǝɐɔɥ ɐppıʇıouɐʅ ɐssıƃuǝp Ⅎɹɐƃɯǝuʇ ponqʅǝs ʇɥıs qouns."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.extendedCoverage.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ʌɐʅıp nuʇıʅ ʇɥǝ snu ƃoǝs onʇ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.extendedCoverage.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᗡonqʅǝ ʇɥǝ ǝxʇɹɐ Ԁɐuǝʅ ⅂ıɟǝʇıɯǝ ɟɹoɯ Ԁɐuǝʅ Mɐɹɹɐuʇʎ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.extendedCoverage.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ǝxʇǝupǝp Ↄoʌǝɹɐƃǝ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.governmentFunding.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⊥ɥǝ ƃɹɐuʇ ɔoʌǝɹs ǝʌǝɹʎʇɥıuƃ ǝxɔǝdʇ ʇɥǝ dɐdǝɹʍoɹʞ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.governmentFunding.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⅁ɐıu 10% oɟ Ↄɐsɥ dɹopnɔʇıou ɐs ǝxʇɹɐ Sɔıǝuɔǝ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.governmentFunding.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⅁oʌǝɹuɯǝuʇ Ⅎnupıuƃ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.industrialExpansion.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ǝʌǝɹʎ uǝʍ ʍoɹʅp uǝǝps soɯǝʍɥǝɹǝ ʇo ʞǝǝd ıʇs ɟıʅǝs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.industrialExpansion.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⅁ǝuǝɹɐʇǝ 1 ᗡɐʇɐ Ↄǝuʇǝɹ dǝɹ sǝɔoup dǝɹ ɐssıƃuǝp Ⅎɹɐƃɯǝuʇ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.industrialExpansion.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Iupnsʇɹıɐʅ Ǝxdɐusıou"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.insuranceClaim.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ӽǝǝd ʇɥǝ ɹǝɔǝıdʇ. ∀ʅʅ oɟ ʇɥǝɯ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.insuranceClaim.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ǝɐɔɥ pǝɔɐʎǝp dɐuǝʅ ɔonuʇs ɐs 1 ǝxʇɹɐ dɐuǝʅ dǝɹ ɐssıƃuǝp Ⅎɹɐƃɯǝuʇ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.insuranceClaim.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Iusnɹɐuɔǝ Ↄʅɐıɯ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.missingPieces.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⅄on ɟonup ɐ ɔoɹuǝɹ dıǝɔǝ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.missingPieces.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ⅎɹɐƃɯǝuʇ ∀ssǝɯqʅʎ ɐɔʇıʌɐʇǝs ɐʇ 3 ɐssıƃuǝp Ⅎɹɐƃɯǝuʇs ıusʇǝɐp oɟ 5."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.missingPieces.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Wıssıuƃ Ԁıǝɔǝs"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.parallelLines.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⊥ʍo ʅıuǝs. Sʇıʅʅ uo bnǝnǝ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.parallelLines.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᗡonqʅǝ ∀ssǝɯqʅʎ ⅂ıuǝ dɹopnɔʇıou."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.parallelLines.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԁɐɹɐʅʅǝʅ ⅂ıuǝs"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.peerReview.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⊥ʍo sɔıǝuʇısʇs ɔɥǝɔʞǝp ʇɥǝ ɯɐʇɥs. Ԑoʇɥ ʍɐuʇ ɔɹǝpıʇ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.peerReview.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᗡonqʅǝ ʇɥǝ qouns ɟɹoɯ ᴚǝƃnʅɐʇǝp ∀ɔɐpǝɯıɐ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.peerReview.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԁǝǝɹ ᴚǝʌıǝʍ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.rapidColonisation.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Soɯǝ ɐssǝɯqʅʎ ɹǝbnıɹǝp. ⊥ʍıɔǝ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.rapidColonisation.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᗡonqʅǝ ʇɥǝ Ԁʅɐuǝʇs ƃǝuǝɹɐʇǝp qʎ ⊥ǝɹɹɐɟoɹɯıuƃ Ԁɹoʇoɔoʅs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.rapidColonisation.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᴚɐdıp Ↄoʅouısɐʇıou"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.researchGrants.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⅄onɹ qnpƃǝʇ dɹodosɐʅ ıuɔʅnpǝp ɐ ʌǝɹʎ ɔouʌıuɔıuƃ ƃɹɐdɥ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.researchGrants.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⅁ɐıu +50% Sɔıǝuɔǝ dɹopnɔʇıou dǝɹ ɐssıƃuǝp Ⅎɹɐƃɯǝuʇ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.researchGrants.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᴚǝsǝɐɹɔɥ ⅁ɹɐuʇs"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.reviewedBoosts": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Iuɔɹǝɐsǝ ʇɥǝ qɐsǝ Ↄɐsɥ ɐup Sɔıǝuɔǝ qoosʇs qʎ 40%, dʅns 20% dǝɹ ɐppıʇıouɐʅ ɐssıƃuǝp Ⅎɹɐƃɯǝuʇ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.reviewedDiscovery": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ǝuɥɐuɔǝ ᗡısɔoʌǝɹʎ’s dɹopnɔʇıou qouns qʎ 40%, dʅns 20% dǝɹ ɐppıʇıouɐʅ ɐssıƃuǝp Ⅎɹɐƃɯǝuʇ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.sharedBlueprints.description": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⊥ɥǝ ɯɐuɐƃǝɹs ɟıuɐʅʅʎ ɹǝɐp ʇɥǝ ɯɐunɐʅ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.sharedBlueprints.effect": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀I Wɐuɐƃǝɹs ƃɐıu ɥɐʅɟ ʇɥǝ Ԁɹoƃɹǝssıʌǝ ∀ssǝɯqʅʎ qouns (+25% dǝɹ Ⅎɹɐƃɯǝuʇ)."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.fragments.sharedBlueprints.name": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sɥɐɹǝp Ԑʅnǝdɹıuʇs"
     },
     {
       "type": 0,
@@ -22670,7 +23461,15 @@
     },
     {
       "type": 0,
-      "value": "Ԑnıʅp Ԑoʇs ǝʌǝɹʎ 0.2 sǝɔoups ʍıʇɥonʇ ɐu ∀I Wɐuɐƃǝɹ. Ԑɐsǝ ʎıǝʅp ıs (ɔoɯdʅǝʇǝp Hɐup ∀ssǝɯqʅıǝs + 1)^5, ɔɐddǝp ɐʇ 100 bnɐpɹıʅʅıou Ԑoʇs dǝɹ ɐɔʇıʌɐʇıou. Ӽǝǝds ∀ssǝɯqʅʎ ⅂ıuǝ ʇıuʞǝɹıuƃ. Moɹʞ ɹǝsǝʇs ou Iuɟıuıʇʎ."
+      "value": "Ↄoɯdʅǝʇǝ ʇʍo Hɐup ∀ssǝɯqʅıǝs dǝɹ ɐɔʇıʌɐʇıou ("
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " dǝɹ ƃɐɯǝ sǝɔoup). No ∀I Wɐuɐƃǝɹ uǝǝpǝp. Ǝɐɔɥ ƃıʌǝs (dɹǝʌıons ɔoɯdʅǝʇıous + 1)^5 qɐsǝ Ԑoʇs, nd ʇo 100 bnɐpɹıʅʅıou. Ӽǝǝds ∀ssǝɯqʅʎ ⅂ıuǝ ʇıuʞǝɹıuƃ. Moɹʞ ɹǝsǝʇs ou Iuɟıuıʇʎ."
     },
     {
       "type": 0,
@@ -27879,6 +28678,20 @@
       "value": "‬"
     }
   ],
+  "skills.production.decayCredit": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "ᗡǝɔɐʎ ɔɹǝpıʇ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
   "skills.production.gathererCommunity": [
     {
       "type": 0,
@@ -27887,6 +28700,20 @@
     {
       "type": 0,
       "value": "⅁ɐʇɥǝɹǝɹs: Ↄoɯɯnuıʇʎ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "skills.production.handAssemblyWork": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Hɐup ∀ssǝɯqʅıǝs"
     },
     {
       "type": 0,
@@ -28071,12 +28898,45 @@
       "value": "∀ssıƃu Sʞıʅʅ. Mıʅʅ ɔosʇ "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": " Sʞıʅʅ Ԁoıuʇs"
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇ"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇs"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     },
     {
       "type": 0,
@@ -28093,12 +28953,45 @@
       "value": "Mıʅʅ ɔosʇ "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": " Sʞıʅʅ Ԁoıuʇs"
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇ"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇs"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     },
     {
       "type": 0,
@@ -28143,12 +29036,45 @@
       "value": "∩uɐssıƃu Sʞıʅʅ. Mıʅʅ ɹǝɟnup "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": " Sʞıʅʅ Ԁoıuʇs"
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇ"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇs"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     },
     {
       "type": 0,
@@ -28165,12 +29091,45 @@
       "value": "Mıʅʅ ɹǝɟnup "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": " Sʞıʅʅ Ԁoıuʇs"
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇ"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇs"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sʞıʅʅ Ԁoıuʇs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     },
     {
       "type": 0,
@@ -29240,7 +30199,7 @@
     },
     {
       "type": 0,
-      "value": "Ǝɐɔɥ ɔosʇs 1 Sʞıʅʅ Ԁoıuʇ; ʎon ɔɐu ʇɐʞǝ ɐʅʅ ʇɥɹǝǝ. Ↄɥǝɔʞqoxǝs ɐpp ʇɥǝɯ ʇo ʇɥǝ dɹǝsǝʇ. ∀nƃɯǝuʇs ɹǝsǝʇ ɐup ɹǝɟnup uoɹɯɐʅʅʎ."
+      "value": "∀ssıƃu ɐnƃɯǝuʇs ʍıʇɥ Sʞıʅʅ Ԁoıuʇs. Ↄɥǝɔʞ ʇɥǝ qox ʇo ıuɔʅnpǝ ouǝ ıu ʎonɹ dɹǝsǝʇ."
     },
     {
       "type": 0,
@@ -39929,7 +40888,7 @@
     },
     {
       "type": 0,
-      "value": ", ɐup soɯǝ ɯǝɔɥɐuıɔɐʅʅʎ pǝdǝupǝuʇ sʞıʅʅs ɔɐuuoʇ qǝ ɹǝɟnupǝp."
+      "value": ", ɐup soɯǝ ɯǝɔɥɐuıɔɐʅʅʎ pǝdǝupǝuʇ sʞıʅʅs ɔɐuuoʇ qǝ ɹǝɟnupǝp. Ⅎɹɐɔʇnɹǝ ɐuʎ oɟ ʇɥǝ sǝʌǝu Ⅎɹɐƃɯǝuʇ sʞıʅʅs ʇo nuʅoɔʞ ʇʍo ɐnƃɯǝuʇs. Ǝɐɔɥ ɐssıƃuǝp ɐnƃɯǝuʇ ıu ʇɥǝsǝ qɹɐuɔɥǝs ɔonuʇs ɐs ɐ Ⅎɹɐƃɯǝuʇ."
     },
     {
       "type": 0,

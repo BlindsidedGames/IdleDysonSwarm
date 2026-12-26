@@ -22,6 +22,7 @@ interface ReportData {
   transcendenceChoice: { system: string; firstPicks: number; totalUnlocks: number }[]
   repeatTranscendence: { run: number; players: number; medianSeconds: number }[]
   challenges: { id: string; starts: number; completes: number; abandons: number; medianSeconds: number }[]
+  shattered: { fractures: number; action: string; runs: number; medianAugments: number; medianSeconds: number }[]
   fracturedSkills: { skillId: string; count: number }[]
 }
 
@@ -83,6 +84,7 @@ async function loadLiveReport(options: CliOptions): Promise<ReportData> {
     transcendenceChoice: [],
     repeatTranscendence: [],
     challenges: [],
+    shattered: [],
     fracturedSkills: [],
   }
   if (!exists) return base
@@ -92,7 +94,7 @@ async function loadLiveReport(options: CliOptions): Promise<ReportData> {
   if (options.version !== 'all') filters.push(`blob3 = ${sqlLiteral(options.version)}`)
   const where = filters.join(' AND ')
 
-  const [pulseRows, goalRows, milestoneRows, choiceRows, repeatRows, challengeRows, fractureRows] = await Promise.all([
+  const [pulseRows, goalRows, milestoneRows, choiceRows, repeatRows, challengeRows, fractureRows, shatteredRows] = await Promise.all([
     queryCloudflareSql(accountId, token, `
       SELECT toStartOfDay(timestamp) AS day, blob2 AS platform, COUNT(DISTINCT blob4) AS players
       FROM ${DATASET}
@@ -152,6 +154,15 @@ async function loadLiveReport(options: CliOptions): Promise<ReportData> {
       ORDER BY count DESC
       LIMIT 15
     `),
+    queryCloudflareSql(accountId, token, `
+      SELECT round(double2) AS fractures, blob6 AS action, COUNT() AS runs,
+        quantileExactWeighted(0.5)(double4, 1) AS median_augments,
+        quantileExactWeighted(0.5)(double1, 1) AS median_s
+      FROM ${DATASET}
+      WHERE ${where} AND blob1 = 'challenge_event' AND blob5 = 'shattered'
+      GROUP BY fractures, action
+      ORDER BY fractures ASC, action ASC
+    `),
   ])
 
   const funnelOrder: [string, string][] = [
@@ -199,6 +210,13 @@ async function loadLiveReport(options: CliOptions): Promise<ReportData> {
       completes: Number(row.completes ?? 0),
       abandons: Number(row.abandons ?? 0),
       medianSeconds: Number(row.median_s ?? 0),
+    })),
+    shattered: shatteredRows.map(row => ({
+      fractures: Number(row.fractures),
+      action: String(row.action),
+      runs: Number(row.runs),
+      medianAugments: Number(row.median_augments),
+      medianSeconds: Number(row.median_s),
     })),
     fracturedSkills: fractureRows.map((row) => ({
       skillId: String(row.skill_id ?? ''),
@@ -257,6 +275,11 @@ function buildDemoReport(options: CliOptions): ReportData {
       { id: 'hands-off', starts: 230, completes: 196, abandons: 29, medianSeconds: 2640 },
       { id: 'commitment-issues', starts: 225, completes: 205, abandons: 16, medianSeconds: 1500 },
       { id: 'supply-shortage', starts: 215, completes: 172, abandons: 37, medianSeconds: 3900 },
+    ],
+    shattered: [
+      { fractures: 0, action: 'start', runs: 18, medianAugments: 0, medianSeconds: 0 },
+      { fractures: 3, action: 'start', runs: 40, medianAugments: 2, medianSeconds: 0 },
+      { fractures: 3, action: 'complete', runs: 22, medianAugments: 5, medianSeconds: 5400 },
     ],
     fracturedSkills: [
       { skillId: 'manualLabour', count: 482 },
@@ -415,6 +438,16 @@ function renderHtml(data: ReportData): string {
         </tr>`
       }).join('')}</tbody>
     </table>` : '<p class="empty">No challenge runs recorded yet.</p>'}
+    <h3>Shattered preparation and results</h3>
+    ${data.shattered.length > 0 ? `<table>
+      <thead><tr><th>Fractured bases</th><th>Event</th><th class="num">Runs</th><th class="num">Median augments</th><th class="num">Median time</th></tr></thead>
+      <tbody>${data.shattered.map(row => `<tr>
+        <td>${row.fractures} / 7</td><td>${escapeHtml(row.action)}</td><td class="num">${row.runs.toLocaleString()}</td>
+        <td class="num">${row.medianAugments}</td>
+        <td class="num">${row.action === 'start' ? '—' : formatDuration(row.medianSeconds)}</td>
+      </tr>`).join('')}</tbody>
+    </table><p class="empty">Counts reflect the moment before each reset. Players can change Fractures and assignments during a run. Includes replays.</p>`
+      : '<p class="empty">No Shattered runs recorded yet.</p>'}
   </section>
 </div>
 </body>
@@ -437,6 +470,11 @@ function printMarkdownSummary(data: ReportData): void {
     console.log('\n## Challenges')
     for (const row of data.challenges) {
       console.log(`- ${row.id}: ${row.completes} completes | ${row.starts} starts | ${row.abandons} abandons | median ${formatDuration(row.medianSeconds)}`)
+    }
+    if (data.shattered.length) console.log('\n## Shattered by Fractured bases at each event')
+    for (const row of data.shattered) {
+      const time = row.action === 'start' ? '' : ` | median ${formatDuration(row.medianSeconds)}`
+      console.log(`- ${row.fractures}/7 | ${row.action} × ${row.runs} | median ${row.medianAugments} augments${time}`)
     }
     console.log('\n## Top Fractured Skills')
     for (const row of data.fracturedSkills.slice(0, 8)) {

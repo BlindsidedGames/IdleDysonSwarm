@@ -1,10 +1,11 @@
 import type { CanonicalGameStateV1 } from '../game-state/types'
-import { MANUAL_LABOUR_AUGMENTS as AUGMENTS, hasManualLabourAugment } from './skillSubskills'
+import { CASH_SCIENCE_SUBSKILLS, MANUAL_LABOUR_AUGMENTS as AUGMENTS, hasManualLabourAugment } from './skillSubskills'
 import { addContinuous, multiplyContinuous } from './numeric'
 import { challengeAllowsTinker, isResearchDisabledByChallenge } from './infinityChallenges'
 
 export const MANUAL_LABOUR_TUNING = Object.freeze({
   cooldownSeconds: 0.2,
+  workPerActivation: 2,
   workExponent: 5,
   maximumBaseYield: 1e17,
   maximumPracticeBonus: 2,
@@ -15,10 +16,23 @@ export const MANUAL_LABOUR_TUNING = Object.freeze({
   storedWorkBonus: 0.25,
 })
 
-function storedActivations(state: Readonly<CanonicalGameStateV1>, waitingSeconds: number): number {
+/** Completions per game second. Working Smarter enables the second additive bonus. */
+export function handAssemblyRate(owned: (id: string) => boolean): number {
+  const overtime = owned(CASH_SCIENCE_SUBSKILLS.paidOvertime)
+  const appliedScience = owned(CASH_SCIENCE_SUBSKILLS.appliedScience) && owned(AUGMENTS.workingSmarter)
+  const baseRate = MANUAL_LABOUR_TUNING.workPerActivation / MANUAL_LABOUR_TUNING.cooldownSeconds
+  return baseRate * (1 + 0.5 * Number(overtime) + 0.5 * Number(appliedScience))
+}
+
+export function handAssemblyCooldown(state: Readonly<CanonicalGameStateV1>): number {
+  return MANUAL_LABOUR_TUNING.workPerActivation / handAssemblyRate(id => state.skills.byId[id]?.owned === true)
+}
+
+function storedWork(state: Readonly<CanonicalGameStateV1>, waitingSeconds: number): number {
   if (!hasManualLabourAugment(state, 'patientHands')) return 0
   const t = MANUAL_LABOUR_TUNING
-  return Math.floor(Math.max(0, Math.min(t.maximumWaitingSeconds, waitingSeconds)) / t.cooldownSeconds)
+  const seconds = Math.max(0, Math.min(t.maximumWaitingSeconds, waitingSeconds))
+  return Math.floor((seconds + 1e-12) / handAssemblyCooldown(state)) * t.workPerActivation
 }
 
 /** No current-Bot input: ordinary production and manual grants cannot amplify this curve. */
@@ -33,10 +47,10 @@ export function manualBotYield(state: Readonly<CanonicalGameStateV1>, waitingSec
     : isResearchDisabledByChallenge(state) ? 0 : state.research.levelsById['research.assembly_line_upgrade'] ?? 0
   const researchBonus = hasManualLabourAugment(state, 'workingSmarter')
     ? Math.min(t.maximumResearchBonus, t.researchBonusPerDecade * Math.log10(1 + levels)) : 0
-  const stored = storedActivations(state, waitingSeconds ?? state.skills.byId[AUGMENTS.patientHands]?.timerSeconds ?? 0)
+  const stored = storedWork(state, waitingSeconds ?? state.skills.byId[AUGMENTS.patientHands]?.timerSeconds ?? 0)
   let earned = 0
-  // At most 210 stored activations plus the current one, irrespective of offline duration.
-  for (let index = 0; index <= stored; index++) {
+  // Sequential completions each advance the curve and Practice, including both fresh actions.
+  for (let index = 0; index < stored + t.workPerActivation; index++) {
     const completed = Math.min(Number.MAX_SAFE_INTEGER, work + index + 1)
     const experience = Math.min(Number.MAX_SAFE_INTEGER, practice + index)
     const practiceBonus = practicing
@@ -72,10 +86,11 @@ export function completeManualLabour(state: CanonicalGameStateV1): CanonicalGame
   return { ...state, skills: { ...state.skills, byId } }
 }
 
-/** One ordinary action, plus Patient Hands work consumed by this completion. */
+/** Ordinary Tinker still counts once. Hand Assembly counts both actions and any stored pairs. */
 export function completedManualLabourWork(state: Readonly<CanonicalGameStateV1>): number {
-  return 1 + (hasManualLabourAugment(state, 'handAssembly')
-    ? storedActivations(state, state.skills.byId[AUGMENTS.patientHands]?.secondaryTimerSeconds ?? 0) : 0)
+  if (!hasManualLabourAugment(state, 'handAssembly')) return 1
+  return MANUAL_LABOUR_TUNING.workPerActivation +
+    storedWork(state, state.skills.byId[AUGMENTS.patientHands]?.secondaryTimerSeconds ?? 0)
 }
 
 export function advanceManualLabourIdle(state: CanonicalGameStateV1, seconds: number): CanonicalGameStateV1 {

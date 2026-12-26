@@ -47,5 +47,17 @@ The command prints a Markdown summary to stdout and writes a visual dashboard to
 | `double3` | Offline / stored time seconds used |
 | `double4` | Secondary numeric value (e.g. fractured skill count) |
 
+### Shattered
+
+The Shattered section groups `challenge_event` rows by the number of Fractured Fragment bases
+(`double2`, 0–7) and event. `double4` counts assigned Fragment augments (0–14). Starts use
+the loadout immediately before entering. Completions and abandons use the loadout immediately
+before leaving and the elapsed simulated Quantum seconds in `double1`. An Overflow reset during
+the challenge counts as an abandon. Players can Fracture and reassign skills during a run,
+so totals at a given Fracture count do not form a matched completion rate.
+
+Every accepted Shattered run counts, including replays. Saved best times are never backfilled
+for Shattered because they do not record a loadout. No skill list or preset contents are sent.
+
 > [!NOTE]
 > When existing players upgrade into `4.2.7` for the first time, previously completed goals, milestones, and challenges are reported once on first load. Early challenge completion counts can therefore exceed new `start` counts until new runs accumulate.

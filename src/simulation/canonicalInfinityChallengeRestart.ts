@@ -19,6 +19,7 @@ export function restartInfinityChallenge(
     return { ok: false as const, code: 'CHALLENGE_NOT_AVAILABLE' }
   }
   if (action === 'abandon' && challenges.active === null) return { ok: false as const, code: 'NO_ACTIVE_CHALLENGE' }
+  if (action === 'enter' && challengeId === 'shattered' && !state.quantum.unlocks.fragments) return { ok: false as const, code: 'FRAGMENTS_REQUIRED' }
   if (action === 'enter' && challengeId === 'built-by-hand' && !challenges.galvanizedSkillIds?.includes('manualLabour')) return { ok: false as const, code: 'MANUAL_LABOUR_FRACTURE_REQUIRED' }
   const seed = {
     ...state,

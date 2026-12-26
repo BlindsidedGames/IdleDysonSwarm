@@ -6,7 +6,7 @@ import { isGalvanized, galvanizationDefinition } from './galvanization'
 import { remainingSkillSlots, infinityChallenges, hasCompletedInfinityChallenge, isBlankSlateActive } from './infinityChallenges'
 import { planSkillAutoAssignment } from './skillAutoAssignment'
 import { isSafeNonNegativeInteger } from '../core/finiteNonNegativeNumber'
-import { SKILL_DEFINITION_ASSETS } from './skillDefinitions'
+import { challengeAllowsSkill, SKILL_DEFINITION_ASSETS } from './skillDefinitions'
 import {
   readStringArray,
   readUnityBoolean,
@@ -892,7 +892,7 @@ const BASE_DEFINITIONS: ReadonlyMap<string, SkillDefinition> = new Map(
 )
 
 function loadDefinitions(state: CanonicalGameStateV1): ReadonlyMap<string, SkillDefinition> {
-  if (!state.challenges?.galvanizedSkillIds?.length) return BASE_DEFINITIONS
+  if (!state.challenges?.galvanizedSkillIds?.length && state.challenges?.active !== 'shattered') return BASE_DEFINITIONS
   return new Map([...BASE_DEFINITIONS].map(([id, base]) => [id, {
     ...galvanizationDefinition(base, id, state),
     refundable: isGalvanized(state, id) ? false : base.refundable,
@@ -948,6 +948,7 @@ function isUnlocked(
   state: CanonicalGameStateV1,
 ): boolean {
   if (isSubskill(definition.id) && !isSubskillUnlocked(state, definition.id)) return false
+  if (!challengeAllowsSkill(state, definition.id)) return false
   switch (definition.unlock) {
     case 'always':
       return true
