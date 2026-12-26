@@ -258,6 +258,7 @@
 
 .wiki-surface__patch-note-list {
   display: grid;
+  overflow-wrap: anywhere;
   gap: 0.35rem;
   margin-block-start: 0.35rem;
   padding-inline-start: 1.25rem;

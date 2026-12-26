@@ -313,10 +313,10 @@
   filter: drop-shadow(0 1px 1px rgb(0 0 0 / 45%));
 }
 
-.skill-tree-node__cost {
+.skill-tree-node__cost,
+.skill-tree-node__augment-preview,
+.skill-tree-node__fragment-count {
   position: absolute;
-  inset-block-end: -0.55rem;
-  inset-inline-end: -0.45rem;
   display: grid;
   min-inline-size: 1.55rem;
   min-block-size: 1.55rem;
@@ -324,10 +324,43 @@
   padding-inline: 0.25rem;
   border: 2px solid #15111d;
   border-radius: 50%;
-  background: #eee8f5;
   color: #17121c;
   font-size: 0.82rem;
   font-weight: 800;
+}
+
+.skill-tree-node__cost {
+  inset-block-end: -0.55rem;
+  inset-inline-end: -0.45rem;
+  background: #eee8f5;
+}
+
+.skill-tree-node__augment-preview,
+.skill-tree-node__fragment-count {
+  /* These sit on fixed-size artwork even when the interface is enlarged. */
+  --badge-size: clamp(22px, 1.55rem, 28px);
+  inset-block-start: -0.5rem;
+  z-index: 2;
+  min-inline-size: var(--badge-size);
+  min-block-size: var(--badge-size);
+  font-size: clamp(12px, 0.82rem, 16px);
+  line-height: 1;
+}
+
+.skill-tree-node__augment-preview {
+  inset-inline-start: -0.45rem;
+  padding: 0;
+  background: #504561;
+  color: white;
+}
+
+.skill-tree-node__fragment-count {
+  inset-inline-end: -0.45rem;
+  padding-inline: 0.25em;
+  border-radius: 1rem;
+  background: var(--skill-dialog-accent);
+  color: var(--skill-dialog-background);
+  font-variant-numeric: tabular-nums;
 }
 
 .skill-tree-node[data-owned="true"] .skill-tree-node__cost {
@@ -395,6 +428,11 @@
   block-size: 0.9rem;
   mask-size: 150%;
   -webkit-mask-size: 150%;
+}
+
+.skill-tree-node__augment-preview .skill-tree-node__augment-currency {
+  inline-size: 1.15em;
+  block-size: 1.15em;
 }
 
 .skill-tree-node[data-state="root"] {
@@ -841,6 +879,12 @@
 .skill-details__requirements span {
   color: #d2c8e0;
   font-size: 0.9rem;
+}
+
+.skill-details__augments {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .skill-details__fragments {
@@ -1490,7 +1534,12 @@
   border-color: rgb(9 7 13 / 78%);
 }
 .skill-details__galvanization { margin-block: 0.65rem; }
-.skill-details__galvanizer-currency { inline-size: 1.25rem; block-size: 1.25rem; mask-size: 150%; }
+.skill-details .skill-details__galvanizer-currency {
+  inline-size: 1.05em;
+  block-size: 1.05em;
+  mask-size: 150%;
+  -webkit-mask-size: 150%;
+}
 .skill-details__permanent { color: #e4d5ff; }
 .skill-subskills { margin-block-start: -0.5rem; }
 .skill-subskills h3 { margin: 0; }
@@ -1833,6 +1882,12 @@
   }
   .skill-tree-viewport[data-shattered-map] .skill-tree-node__label {
     max-inline-size: min(168px, var(--fragment-step) - 5px);
+  }
+}
+
+@container skill-map (max-height: 160px) and (min-width: 490px) {
+  .skill-tree-viewport[data-shattered-map] :is(.skill-tree-node__augment-preview, .skill-tree-node__fragment-count) {
+    inset-block-start: -3px;
   }
 }
 

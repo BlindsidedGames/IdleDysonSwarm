@@ -211,6 +211,14 @@ pan, zoom and augment controls, with at least 44px tap targets on entry.
 Remember the normal tree's camera separately so leaving the
 challenge restores the player's view.
 
+The tree uses the stack symbol alone in the upper left for skills with
+potential augments. Once Fractured, the existing lower-right badge shows
+assigned and total augments. Fragment skills and their Fragment augments
+show the shared assigned Fragment total in pink at the upper right, including
+zero. Keep these markers part of the skill button so dragging still pans
+and tapping opens the skill. Show the potential count in skill details so
+touch players can identify the symbol.
+
 Desktop fine-pointer skill hover remains an enhancement: bold title 700, short
 technical body 400, smaller .85em formula, SP cost and potential augment symbol
 at 1.05em. Do not reproduce it for ordinary resource icons. Skill dialog/header

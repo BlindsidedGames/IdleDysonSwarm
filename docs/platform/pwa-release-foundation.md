@@ -1,8 +1,8 @@
-# PWA release foundation
+# PWA packaging (historical)
 
-Operational release sequencing, Stripe and Cloudflare invariants, preview
-rules, production checks, and rollback requirements live in
-`website-deployment-rules.md`.
+The playable website beta is permanently cancelled. These notes document the
+legacy package and local browser build. Do not publish the package. See the
+[current release workflow](release-candidate-workflow.md).
 
 The Web release is packaged exclusively for `/play/`. Vite's base path, the
 manifest `start_url` and `scope`, icon URLs, generated service worker, and
@@ -49,30 +49,6 @@ dist root when testing installation, offline navigation, or worker updates.
 Vite preview is suitable for package inspection but a real preview deployment
 remains the acceptance authority.
 
-## Website promotion
+## Archived website promotion
 
-`release/website-promotion.json` pins the source and destination repositories,
-the website paths managed by the promotion, and the markers used to merge the
-`/play/*` security-header block without replacing unrelated website rules.
-
-The preparation command requires both complete Git commit SHAs:
-
-```powershell
-npm run website:promotion:prepare -- `
-  --release-id 2026080201 `
-  --source-sha <40-character-game-commit> `
-  --website-ref <40-character-website-commit>
-```
-
-It verifies the PWA package, copies it into ignored
-`output/website-promotion/`, records SHA-256 and byte length for every promoted
-file, and emits a route-specific header fragment. The apply command refuses a
-website checkout whose `HEAD` differs from the recorded pinned commit and
-revalidates every checksum before changing the exact configured website paths.
-
-Promotion is prepared and applied locally. The promoted files and managed
-header fragment remain checksum-protected, and manifest identity must match the
-pinned release configuration. After review, the website checkout is committed
-and pushed normally; its own Cloudflare integration performs deployment.
-GitHub Actions in the game repository has no website token and does not create,
-merge, or deploy a website pull request.
+See the [historical deployment record](website-deployment-rules.md).

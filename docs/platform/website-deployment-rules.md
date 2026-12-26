@@ -1,14 +1,11 @@
-# Idle Dyson Swarm website deployment rules
+# Cancelled website beta
 
-This is the operational source of truth for publishing the Web game at
-`https://ids.blindsidedgames.com/play/`. It complements the package and
-service-worker details in `pwa-release-foundation.md`.
+The playable Idle Dyson Swarm website beta at `/play/` has been permanently
+cancelled. Do not prepare, deploy or restore a public web build. This decision
+leaves local browser testing and the website-managed promotion catalog in place.
 
-The Website beta is currently intentionally paused. Do not restore, replace,
-or publish `/play/` as part of a native or routine source release. Website
-promotion requires explicit product approval that names Website as a release
-target and acknowledges that the public game route will be restored or
-changed.
+The instructions below are archived for historical reference only. See the
+[current release workflow](release-candidate-workflow.md) for supported stores.
 
 ## Repository boundary
 

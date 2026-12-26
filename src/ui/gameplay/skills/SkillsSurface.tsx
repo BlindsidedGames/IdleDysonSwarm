@@ -399,6 +399,7 @@ function SkillsSurfaceContent({
       ),
     [localizedNodes, previewById],
   )
+  const fragmentCount = formatWholeGameNumber(locale, fragments)
   const normalizedQuery = query.trim().toLocaleLowerCase(locale)
   const searchableNodes = useMemo(
     () => [...visibleNodes, ...(augmentRootId && previewById.get(augmentRootId)?.galvanized
@@ -653,6 +654,7 @@ function SkillsSurfaceContent({
         )}
       <SkillTreeViewport
         shattered={shattered}
+        fragmentCount={fragmentCount}
         skillsDisabled={skillsDisabled}
         nodes={visibleNodes}
         augmentRootId={augmentRoot?.skillId ?? null}
@@ -757,9 +759,7 @@ function SkillsSurfaceContent({
               <InlineResourceAmount leadingSymbol={<InlineImageSymbol src={galvanizerIcon} tint maskMode="luminance" />}
                 value={formatWholeGameNumber(locale, galvanizers)} />
             </button>}
-            {shattered && <span>{intl.formatMessage(messages.fragments, {
-              value: formatWholeGameNumber(locale, fragments),
-            })}</span>}
+            {shattered && <span>{intl.formatMessage(messages.fragments, { value: fragmentCount })}</span>}
           </div>
         )}
       >
@@ -904,6 +904,7 @@ function SkillsSurfaceContent({
 
 interface SkillTreeViewportProps {
   readonly shattered: boolean
+  readonly fragmentCount: string
   readonly augmentRootId: string | null
   readonly onExitAugments: () => void
   readonly skillsDisabled: boolean
@@ -926,6 +927,7 @@ interface SkillTreeViewportProps {
 
 const SkillTreeViewport = memo(function SkillTreeViewport({
   shattered,
+  fragmentCount,
   augmentRootId,
   onExitAugments,
   skillsDisabled,
@@ -946,6 +948,7 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
   onViewChange,
 }: SkillTreeViewportProps) {
   const intl = useIntl()
+  const fragmentLabel = intl.formatMessage(messages.fragments, { value: fragmentCount })
   const instructionsId = useId()
   const viewportRef = useRef<HTMLDivElement>(null)
   const nodeRefs = useRef(new Map<string, HTMLButtonElement>())
@@ -1509,17 +1512,20 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
           if (!preview) return null
           const matched = matchingIds.has(node.skillId)
           const requiredCount = preview.requiredSkillIds.length
-          const childIds = preview.galvanized
-            ? skillAugments(node.skillId).map(({ id }) => id) : []
-          const assignedAugments = childIds.filter(id => previews.get(id)?.owned).length
-          const augmentLabel = childIds.length > 0
-            ? intl.formatMessage(messages.augmentsAssigned, { complete: assignedAugments, total: childIds.length })
-            : null
+          const augments = skillAugments(node.skillId)
+          const potentialAugments = augments.length
+          const potentialLabel = potentialAugments > 0
+            ? intl.formatMessage(messages.tooltipPotentialAugments, { value: potentialAugments })
+            : undefined
+          const assignedAugments = preview.galvanized
+            ? augments.filter(({ id }) => previews.get(id)?.owned).length : 0
+          const augmentLabel = preview.galvanized && potentialAugments > 0
+            ? intl.formatMessage(messages.augmentsAssigned, { complete: assignedAugments, total: potentialAugments })
+            : potentialLabel
           const completedRequirementCount =
             preview.requiredSkillIds.filter(
               (requiredId) => previews.get(requiredId)?.owned,
             ).length
-          const potentialAugments = skillAugments(node.skillId).length
           const fracturedDescriptor = preview.galvanized ? fracturedSkillDescriptor(node) : undefined
           const scientificFormula = node.skillId === 'scientificPlanets' && !preview.galvanized && !node.discoveryTechnical
           const tooltipBody = scientificFormula ? intl.formatMessage(messages.tooltipScientificPlanetsBody)
@@ -1558,7 +1564,7 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
               data-skill-tooltip-cost={intl.formatNumber(node.cost, { maximumFractionDigits: 0 })}
               data-skill-tooltip-cost-label={intl.formatMessage(messages.cost, { value: node.cost })}
               data-skill-tooltip-augments={potentialAugments}
-              data-skill-tooltip-augment-label={potentialAugments > 0 ? intl.formatMessage(messages.tooltipPotentialAugments, { value: potentialAugments }) : undefined}
+              data-skill-tooltip-augment-label={potentialLabel}
               data-selection-related={selectionRelated || undefined}
               data-selection-dimmed={
                 hasSelection && !selectionRelated ? true : undefined
@@ -1567,6 +1573,7 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
                 node.displayName,
                 preview.galvanized ? intl.formatMessage(messages.galvanized) : null,
                 augmentLabel,
+                preview.fragment ? fragmentLabel : null,
                 preview.owned
                   ? intl.formatMessage(messages.owned)
                   : intl.formatMessage(messages.cost, {
@@ -1620,14 +1627,23 @@ const SkillTreeViewport = memo(function SkillTreeViewport({
               />
               {!preview.galvanized && <span className="skill-tree-node__cost">{node.cost}</span>}
               {showSkillLabels && !background && <span className="skill-tree-node__label" aria-hidden="true">{node.displayName}</span>}
-              {childIds.length > 0 && <span
-                className="skill-tree-node__requirements skill-tree-node__augments"
-                data-progress={assignedAugments === childIds.length ? 'complete' : assignedAugments > 0 ? 'partial' : 'none'}
-                aria-label={augmentLabel ?? undefined}
-              >
-                <InlineImageSymbol className="skill-tree-node__augment-currency" src={galvanizerIcon} tint maskMode="luminance" />
-                <span>{assignedAugments}/{childIds.length}</span>
-              </span>}
+              {preview.fragment && !background && (
+                <span className="skill-tree-node__fragment-count" aria-hidden="true">{fragmentCount}</span>
+              )}
+              {potentialAugments > 0 && !background && (
+                <span
+                  className={preview.galvanized
+                    ? 'skill-tree-node__requirements skill-tree-node__augments'
+                    : 'skill-tree-node__augment-preview'}
+                  data-progress={preview.galvanized
+                    ? assignedAugments === potentialAugments ? 'complete' : assignedAugments > 0 ? 'partial' : 'none'
+                    : undefined}
+                  aria-hidden="true"
+                >
+                  <InlineImageSymbol className="skill-tree-node__augment-currency" src={galvanizerIcon} tint maskMode="luminance" />
+                  {preview.galvanized && <span>{assignedAugments}/{potentialAugments}</span>}
+                </span>
+              )}
               {preview.queued && !preview.galvanized && (
                 <i
                   className="skill-tree-node__queue"
@@ -2043,6 +2059,7 @@ function SkillDetails({
     void applySkillAction(kind)
   }
 
+  const potentialAugments = skillAugments(node.skillId).length
   const fracturedDescriptor = fracturedSkillDescriptor(node)
   const fracturedTechnical = fracturedDescriptor ? intl.formatMessage(fracturedDescriptor)
     : augmentedFragmentEffect(intl, node.skillId, !!node.discoveryTechnical, previews) ?? node.technicalDescription
@@ -2110,6 +2127,12 @@ function SkillDetails({
                   total: preview.requiredSkillIds.length,
                 })}
               </strong>
+            </p>
+          )}
+          {potentialAugments > 0 && (
+            <p className="skill-details__augments">
+              <InlineImageSymbol className="skill-details__galvanizer-currency" src={galvanizerIcon} tint maskMode="luminance" />
+              {intl.formatMessage(messages.tooltipPotentialAugments, { value: potentialAugments })}
             </p>
           )}
           {preview.fragment && (

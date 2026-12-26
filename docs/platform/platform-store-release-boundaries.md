@@ -82,7 +82,5 @@ canonicalized to one entitlement grant rather than duplicated.
 The website change passed its focused Stripe fixtures, strict TypeScript check,
 and production build. All five catalog price mappings and receipt verification
 configuration were inspected. No checkout or purchase was performed, so this
-evidence must not be represented as a charged end-to-end transaction. Website
-deployment and live endpoint state remain governed by
-`website-deployment-rules.md` and must be reverified for each promoted website
-revision.
+evidence must not be represented as a charged end-to-end transaction. The playable website beta
+is permanently cancelled. The browser receipt details above are historical.

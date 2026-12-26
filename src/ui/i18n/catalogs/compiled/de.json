@@ -19399,22 +19399,166 @@
       "value": "Version 4.2.8"
     }
   ],
-  "wiki.patch-notes.version-4-2-8.challenges": [
-    {
-      "type": 0,
-      "value": "Zwei neue Unendlichkeitsherausforderungen sind verfügbar, Gegenwart und Minimalist."
-    }
-  ],
   "wiki.patch-notes.version-4-2-8.manual": [
     {
       "type": 0,
-      "value": "Der Balken für Manuelle Arbeit bleibt bei schnellen Wiederholungen gefüllt."
+      "value": "Der Fortschrittsbalken von „Handarbeit“ flackert bei schnellen Wiederholungen nicht mehr."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.minimalist": [
+    {
+      "type": 0,
+      "value": "In der neuen Unendlichkeits­herausforderung „Minimalist“ darfst du höchstens fünf Skills gleichzeitig zuweisen. Frakturierte Skills zählen nicht mit."
     }
   ],
   "wiki.patch-notes.version-4-2-8.offline": [
     {
       "type": 0,
-      "value": "Die Ansicht für Offline-Zeit wurde überarbeitet."
+      "value": "Die überarbeitete Ansicht für Offline-Zeit zeigt Boost-Dauer und Verbrauch übersichtlicher an. „Automatisch fortsetzen“ ist jetzt einfacher einzustellen."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.present-day": [
+    {
+      "type": 0,
+      "value": "In der neuen Unendlichkeits­herausforderung „Gegenwart“ darfst du keine Offline-Zeit verbrauchen."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9": [
+    {
+      "type": 0,
+      "value": "Version 4.2.9"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.android": [
+    {
+      "type": 0,
+      "value": "Auf einigen Android-Geräten ließen sich exportierte .idsw-Spielstände nicht auswählen. Dieser Fehler wurde behoben."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.assembly": [
+    {
+      "type": 0,
+      "value": "Jede Aktivierung der Handmontage zählt jetzt doppelt."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.augments": [
+    {
+      "type": 0,
+      "value": "Die sechs übrigen Fragment-Skills haben insgesamt 12 neue Erweiterungen erhalten."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.cash": [
+    {
+      "type": 0,
+      "value": "„Geld & Wissenschaft“ hat zwei neue Erweiterungen erhalten."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.challenge-title": [
+    {
+      "type": 0,
+      "value": "Neue Quantenherausforderung"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.count": [
+    {
+      "type": 0,
+      "value": "Fragment-Skills zeigen oben rechts die Gesamtzahl deiner zugewiesenen Fragmente."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.details": [
+    {
+      "type": 0,
+      "value": "In den Skill-Details siehst du jetzt, wie viele Erweiterungen ein Skill haben kann."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.fragments-title": [
+    {
+      "type": 0,
+      "value": "Fragment-Erweiterungen"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.hand-title": [
+    {
+      "type": 0,
+      "value": "Handarbeit"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.layout": [
+    {
+      "type": 0,
+      "value": "Während der Herausforderung sind alle sieben Fragment-Skills an einer Stelle verfügbar und haben keine Voraussetzungen."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.overtime": [
+    {
+      "type": 0,
+      "value": "Die Erweiterung „Bezahlte Überstunden“ erhöht das Tempo der Handmontage um 50 %."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.pairs": [
+    {
+      "type": 0,
+      "value": "Alle sieben Fragment-Skills haben jetzt jeweils zwei Erweiterungen."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.polish-title": [
+    {
+      "type": 0,
+      "value": "Verbesserungen"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.reward": [
+    {
+      "type": 0,
+      "value": "Beim ersten Abschluss erhältst du 2 Katalysatoren."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.saving": [
+    {
+      "type": 0,
+      "value": "Belohnungen und Bestzeiten von Quantenherausforderungen werden jetzt zuverlässiger gespeichert."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.science": [
+    {
+      "type": 0,
+      "value": "„Angewandte Wissenschaft“ erhöht das Tempo der Handmontage um weitere 50 %, solange „Klüger arbeiten“ zugewiesen ist."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.shattered": [
+    {
+      "type": 0,
+      "value": "In „Zersplittert“ schließt du einen Quantendurchlauf nur mit Fragmenten und ihren Erweiterungen ab."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.speed": [
+    {
+      "type": 0,
+      "value": "Mit beiden Boni ist die Handmontage jetzt viermal so schnell wie zuvor."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.symbol": [
+    {
+      "type": 0,
+      "value": "Skills mit verfügbaren Erweiterungen zeigen oben links das Erweiterungssymbol."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.terraforming": [
+    {
+      "type": 0,
+      "value": "Der Skill „Terraforming-Protokolle“ funktioniert jetzt auch ohne „Wissenschaftliche Planeten“."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.total": [
+    {
+      "type": 0,
+      "value": "Jede zugewiesene Fragment-Erweiterung zählt als Fragment. Damit sind bis zu 21 Fragmente möglich."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.unlock": [
+    {
+      "type": 0,
+      "value": "Die Herausforderung wird zusammen mit den Fragmenten im Quantenmenü freigeschaltet."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

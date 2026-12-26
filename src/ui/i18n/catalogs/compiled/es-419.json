@@ -19399,22 +19399,166 @@
       "value": "Versión 4.2.8"
     }
   ],
-  "wiki.patch-notes.version-4-2-8.challenges": [
-    {
-      "type": 0,
-      "value": "Añadimos dos Desafíos de Infinito, Presente y Minimalista."
-    }
-  ],
   "wiki.patch-notes.version-4-2-8.manual": [
     {
       "type": 0,
-      "value": "La barra de Trabajo manual se mantiene llena durante las repeticiones rápidas."
+      "value": "La barra de progreso de Trabajo manual ya no parpadea durante las repeticiones rápidas."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.minimalist": [
+    {
+      "type": 0,
+      "value": "En Minimalista, el nuevo desafío de Infinito, solo puedes tener cinco habilidades asignadas a la vez. Las habilidades fracturadas no cuentan."
     }
   ],
   "wiki.patch-notes.version-4-2-8.offline": [
     {
       "type": 0,
-      "value": "Rediseñamos la pantalla de Tiempo sin conexión."
+      "value": "Se rediseñó la pantalla de Tiempo sin conexión para que sea más fácil ver la duración y el consumo del impulso y configurar la opción Reanudar automáticamente."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.present-day": [
+    {
+      "type": 0,
+      "value": "En Presente, el nuevo desafío de Infinito, no puedes gastar Tiempo sin conexión."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9": [
+    {
+      "type": 0,
+      "value": "Versión 4.2.9"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.android": [
+    {
+      "type": 0,
+      "value": "Se corrigió un problema que impedía seleccionar partidas exportadas en formato .idsw en algunos dispositivos Android."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.assembly": [
+    {
+      "type": 0,
+      "value": "Cada activación de Ensamblaje manual ahora completa dos ensamblajes."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.augments": [
+    {
+      "type": 0,
+      "value": "Se agregaron 12 mejoras nuevas entre las otras seis habilidades de Fragmentos."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.cash": [
+    {
+      "type": 0,
+      "value": "Se agregaron dos mejoras a Dinero & Ciencia."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.challenge-title": [
+    {
+      "type": 0,
+      "value": "Nuevo desafío cuántico"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.count": [
+    {
+      "type": 0,
+      "value": "Las habilidades de Fragmentos ahora muestran el total de Fragmentos asignados en la esquina superior derecha."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.details": [
+    {
+      "type": 0,
+      "value": "Los detalles de cada habilidad ahora indican cuántas mejoras puede tener."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.fragments-title": [
+    {
+      "type": 0,
+      "value": "Mejoras de Fragmentos"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.hand-title": [
+    {
+      "type": 0,
+      "value": "Hecho a mano"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.layout": [
+    {
+      "type": 0,
+      "value": "Durante el desafío, las siete habilidades de Fragmentos aparecen juntas y no tienen requisitos previos."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.overtime": [
+    {
+      "type": 0,
+      "value": "La mejora Horas extra pagadas aumenta un 50 % la velocidad de Ensamblaje manual."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.pairs": [
+    {
+      "type": 0,
+      "value": "Cada una de las siete habilidades de Fragmentos ahora tiene dos mejoras."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.polish-title": [
+    {
+      "type": 0,
+      "value": "Mejoras de la interfaz y correcciones"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.reward": [
+    {
+      "type": 0,
+      "value": "Consigue 2 Catalizadores al completarlo por primera vez."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.saving": [
+    {
+      "type": 0,
+      "value": "Se mejoró el guardado de las recompensas y los mejores tiempos de los desafíos cuánticos."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.science": [
+    {
+      "type": 0,
+      "value": "Ciencia aplicada aumenta la velocidad de Ensamblaje manual un 50 % adicional mientras tengas asignada la mejora Trabajar con inteligencia."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.shattered": [
+    {
+      "type": 0,
+      "value": "En Hecho añicos, completa un ciclo cuántico usando solo habilidades de Fragmentos y sus mejoras."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.speed": [
+    {
+      "type": 0,
+      "value": "Con ambos bonos activos, Ensamblaje manual es cuatro veces más rápido que antes."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.symbol": [
+    {
+      "type": 0,
+      "value": "Las habilidades con mejoras disponibles ahora muestran el símbolo de mejora en la esquina superior izquierda."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.terraforming": [
+    {
+      "type": 0,
+      "value": "La habilidad Protocolos de terraformación ahora funciona sin Planetas científicos."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.total": [
+    {
+      "type": 0,
+      "value": "Cada mejora de Fragmentos asignada cuenta como un Fragmento, lo que eleva el máximo a 21."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.unlock": [
+    {
+      "type": 0,
+      "value": "El desafío se desbloquea junto con los Fragmentos en el menú Cuántico."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [
