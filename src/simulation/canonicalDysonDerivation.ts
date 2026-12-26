@@ -2,7 +2,8 @@ import { withCanonicalBotAllocation } from './canonicalBotAllocation'
 import { stellarOrdinaryOutputMultiplier } from './stellarBenefits'
 import { deriveAdditionalTinkerYields, resolveTinkerFacilityYields, type TinkerFacilityYields } from './manualFacilityAugments'
 import { botnetMultiplier, economyOfScaleMultiplier, purchaseScalingRate, purchaseScalingThreshold, linearPurchaseScalingMultiplier, compoundFragmentsMultiplier, stellarSwarmMultiplier } from './swarmAugments'
-import { SWARM_AUGMENTS } from './skillSubskills'
+import { FRAGMENT_AUGMENTS, SWARM_AUGMENTS, isSubskill } from './skillSubskills'
+import { fragmentAssemblySettings } from './fragmentAugments'
 import { challengeFacilities, challengeAllowsFacility, isNoScienceActive } from './infinityChallenges'
 import { highestOwnedFacility } from './stellarArithmetic'
 import { deriveDiscoveryEffects } from './discoveryEffects'
@@ -68,7 +69,7 @@ import {
   type SkillEffectMaterializationContext,
 } from './skillEffectMaterializer'
 import { publishDysonSkillEffectEvaluationSnapshot } from './dysonSnapshotPublication'
-import { isDiscreteResource, multiplyContinuous } from './numeric'
+import { addContinuous, isDiscreteResource, multiplyContinuous } from './numeric'
 import { getCompiledSkillEffectCatalog } from './compiledSkillEffectCatalog'
 import {
   resolvePanelArea,
@@ -244,6 +245,18 @@ export interface CanonicalFacilityContributionRow {
 
 export type CanonicalFacilitySourceCalculation =
   | {
+      readonly kind: 'fragment-assembly'
+      readonly fragments: number
+      readonly threshold: number
+      readonly factor: number
+    }
+  | {
+      readonly kind: 'fragment-production'
+      readonly effectId: 'terraformingProtocols' | typeof FRAGMENT_AUGMENTS.industrialExpansion | typeof FRAGMENT_AUGMENTS.sharedBlueprints
+      readonly fragments: number
+      readonly rapidColonisation: boolean
+    }
+  | {
       readonly kind: 'scientific-planets'
       readonly usesTotalBots?: boolean
       readonly researchers: number
@@ -251,6 +264,7 @@ export type CanonicalFacilitySourceCalculation =
       readonly hubbleTelescope: boolean
       readonly jamesWebbTelescope: boolean
       readonly terraformingProtocols: boolean
+      readonly rapidColonisation: boolean
     }
   | {
       readonly kind: 'planet-assembly'
@@ -763,7 +777,11 @@ function calculateDysonState(
     ...unboostedModel,
     rates: { ...unboostedModel.rates, science: isNoScienceActive(state) ? 0 : unboostedModel.rates.science, bots: multiplyContinuous(unboostedModel.rates.bots, boost) },
   }
-  if (state.challenges?.active === 'grounded') model = { ...model, rates: { ...model.rates, data_centers: 0, planets: 0 } }
+  if (ownedSkillSet.has(FRAGMENT_AUGMENTS.governmentFunding) && !discovery && !isNoScienceActive(state)) {
+    model = { ...model, rates: { ...model.rates, science: addContinuous(model.rates.science, multiplyContinuous(model.rates.money, 0.1)) } }
+  }
+  if (state.challenges?.active === 'grounded') model = { ...model, rates: { ...model.rates,
+    data_centers: ownedSkillSet.has(FRAGMENT_AUGMENTS.industrialExpansion) ? Number(state.skills.fragments) : 0, planets: 0 } }
   if (state.challenges?.active === 'built-by-hand') model = { ...model, rates: { ...model.rates, bots: 0, assembly_lines: 0, ai_managers: 0, servers: 0, data_centers: 0, planets: 0 } }
   const stellarSacrificeTarget = highestOwnedFacility(state.dyson.facilities)
   const stellarPurchaseMultiplier = stellarSacrificeTarget === null ? 1
@@ -1171,6 +1189,7 @@ function deriveFacilityContributionRows(
 }
 
 const DIRECT_FACILITY_GENERATION_EFFECTS = new Set([
+  FRAGMENT_AUGMENTS.industrialExpansion,
   'effect.pocket_dimensions.planets',
   'effect.rudimentary_singularity.data_centers',
 ])
@@ -1212,7 +1231,23 @@ function sourceCalculationForEffect(
 ): CanonicalFacilitySourceCalculation | undefined {
   const owned = (skillId: string) =>
     state.skills.byId[skillId]?.owned === true
+  if (effectId.startsWith('effect.fragmentAssembly.')) {
+    return Object.freeze({
+      kind: 'fragment-assembly',
+      fragments: Number(state.skills.fragments),
+      ...fragmentAssemblySettings(owned),
+    })
+  }
   switch (effectId) {
+    case 'terraformingProtocols':
+    case FRAGMENT_AUGMENTS.industrialExpansion:
+    case FRAGMENT_AUGMENTS.sharedBlueprints:
+      return Object.freeze({
+        kind: 'fragment-production',
+        effectId,
+        fragments: Number(state.skills.fragments),
+        rapidColonisation: owned(FRAGMENT_AUGMENTS.rapidColonisation),
+      })
     case 'effect.scientificPlanets.planets_per_second':
       return Object.freeze({
         kind: 'scientific-planets',
@@ -1222,6 +1257,7 @@ function sourceCalculationForEffect(
         hubbleTelescope: owned('hubbleTelescope'),
         jamesWebbTelescope: owned('jamesWebbTelescope'),
         terraformingProtocols: owned('terraformingProtocols'),
+        rapidColonisation: owned(FRAGMENT_AUGMENTS.rapidColonisation),
       })
     case 'effect.planetAssembly.planets_per_second':
       return Object.freeze({
@@ -1288,7 +1324,6 @@ function sourceCalculationForEffect(
 }
 
 const DYNAMIC_FACILITY_FORMULA_SKILLS = new Set([
-  'fragmentAssembly',
   'progressiveAssembly',
   'versatileProductionTactics',
   'oneMinutePlan',
@@ -1383,7 +1418,7 @@ function sourceForEffect(
   researchEffects: readonly MaterializedDysonResearchEffect[],
   state?: CanonicalGameStateV1,
 ): CanonicalFacilityContributionRow['source'] {
-  if ((Object.values(SWARM_AUGMENTS) as string[]).includes(effectId)) return { kind: 'skill', id: effectId }
+  if (effectId === 'terraformingProtocols' || isSubskill(effectId)) return { kind: 'skill', id: effectId }
   const research = researchEffects.find((effect) => effect.id === effectId)
   if (research) return {
     kind: 'research',

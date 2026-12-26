@@ -27,11 +27,13 @@ const restrictionMessages = {
   'hands-off': messages.ruleHandsOff,
   'commitment-issues': messages.ruleCommitment,
   'supply-shortage': messages.ruleSupply,
+  shattered: messages.ruleShattered,
 }
 
 type ChallengeCommand = Extract<CanonicalPlayerCommand, { kind: `challenge.${string}` }>
 type ChallengeProps = {
   readonly progress: Readonly<InfinityChallengeState>
+  readonly fragmentsUnlocked: boolean
   readonly goalStage: bigint
   readonly overflowReached: boolean
   readonly developmentVisible?: boolean
@@ -136,7 +138,7 @@ function ChallengeReward({ earned, amount }: { readonly earned: boolean; readonl
   </p>
 }
 
-function ChallengeCard({ progress, overflowReached, dispatchPlayer, challengeId }: ChallengeProps & { readonly challengeId: ChallengeId }) {
+function ChallengeCard({ progress, fragmentsUnlocked, overflowReached, dispatchPlayer, challengeId }: ChallengeProps & { readonly challengeId: ChallengeId }) {
   const intl = useIntl()
   const cardRef = useRef<HTMLElement>(null)
   const confirmationId = useId()
@@ -144,9 +146,11 @@ function ChallengeCard({ progress, overflowReached, dispatchPlayer, challengeId 
   const quantum = isQuantumChallenge(challengeId)
   const completed = challengeCompleted(progress, challengeId)
   const needsManualLabour = challengeId === 'built-by-hand' && !progress.galvanizedSkillIds?.includes('manualLabour')
-  const unavailable = needsManualLabour || overflowReached || !progress.unlocked || (progress.active !== null && !active)
+  const needsFragments = challengeId === 'shattered' && !fragmentsUnlocked
   const reason = overflowReached ? messages.requiresTranscend : !progress.unlocked ? messages.requiresInfinity
+    : needsFragments ? messages.fragmentsRequired
     : needsManualLabour ? messages.manualLabourRequired : progress.active !== null && !active ? messages.anotherActive : null
+  const unavailable = reason !== null
   const [confirming, setConfirming] = useState(false)
   const [pending, setPending] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -201,7 +205,7 @@ function ChallengeCard({ progress, overflowReached, dispatchPlayer, challengeId 
         })}</p>}
         {compact && <ChallengeReward earned amount={quantum ? 2 : 1} />}
       </div>}
-      {reason && <p className="challenge-card__requirement" data-warning={needsManualLabour || overflowReached || !progress.unlocked || undefined}>
+      {reason && <p className="challenge-card__requirement" data-warning={needsFragments || needsManualLabour || overflowReached || !progress.unlocked || undefined}>
         {intl.formatMessage(reason)}
       </p>}
     </div>

@@ -1,5 +1,6 @@
 import { realTimeDuration } from '../effectiveSpeed'
 import { swarmAugmentPresentation } from '../skills/swarmMessages'
+import { fragmentAugmentPresentation } from '../skills/fragmentMessages'
 import { skillMessages } from '../skills/messages'
 import { useIntl } from 'react-intl'
 import type { DiscoveryState, DiscoveryTierState } from '../../../game-state/types'
@@ -65,7 +66,8 @@ export function DiscoverySurface({ state, effects, locale, gameSpeed }: {
             <div className="discovery-speed-total"><dt>{intl.formatMessage(m.rate)}</dt><dd>×{number(bar.speed)}</dd></div>
             <div><dt>{intl.formatMessage(m.baseSpeed)}</dt><dd>1×</dd></div>
             {effects.sources.map(source => {
-              const descriptor = swarmAugmentPresentation.get(source.id as Parameters<typeof swarmAugmentPresentation.get>[0])?.message ?? (source.id === 'subskill.cashScience.production' ? skillMessages.subskillProductionName : source.id === 'discovery.speed' ? m.speed
+              const descriptor = fragmentAugmentPresentation.get(source.id as Parameters<typeof fragmentAugmentPresentation.get>[0])?.message
+                ?? swarmAugmentPresentation.get(source.id as Parameters<typeof swarmAugmentPresentation.get>[0])?.message ?? (source.id === 'subskill.cashScience.production' ? skillMessages.subskillProductionName : source.id === 'discovery.speed' ? m.speed
                 : source.id === 'quantum.science-booster' ? m.booster
                 : source.id === 'avocado' ? m.avocatoSpeed
                 : source.id === 'secrets.discovery-speed' ? m.secretsSpeed

@@ -1,5 +1,5 @@
 import { challengeAllowsFacility, effectiveDivisions, isBreakInfinityEnabled } from './infinityChallenges'
-import { hasCashScienceSubskill } from './skillSubskills'
+import { FRAGMENT_AUGMENTS, hasCashScienceSubskill } from './skillSubskills'
 import { isFiniteNonNegativeNumber } from '../core/finiteNonNegativeNumber'
 import type {
   CanonicalFacilityId,
@@ -117,7 +117,7 @@ export function applyDysonProductionArrivals(
       ),
       totalPanelsDecayed: accumulate(
         state.dyson.totalPanelsDecayed,
-        hasCashScienceSubskill(state, 'decay') ? multiplyContinuous(rates.panels, 10) : rates.panels,
+        multiplyContinuous(rates.panels, panelDecayCredit(state)),
         seconds,
       ),
       facilities: facilities as Readonly<
@@ -125,6 +125,11 @@ export function applyDysonProductionArrivals(
       >,
     },
   }
+}
+
+export function panelDecayCredit(state: Readonly<CanonicalGameStateV1>): number {
+  const insurance = state.skills.byId[FRAGMENT_AUGMENTS.insuranceClaim]?.owned ? Number(state.skills.fragments) : 0
+  return (hasCashScienceSubskill(state, 'decay') ? 10 : 1) + insurance
 }
 
 function accumulate(

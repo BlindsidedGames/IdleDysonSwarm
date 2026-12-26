@@ -503,6 +503,12 @@
       "value": "Der Neustart konnte nicht gespeichert werden. Dein aktueller Durchlauf wurde beibehalten. Versuche es erneut."
     }
   ],
+  "challenges.fragmentsRequired": [
+    {
+      "type": 0,
+      "value": "Schalte Fragmente unter „Quanten“ frei."
+    }
+  ],
   "challenges.galvanizers": [
     {
       "type": 0,
@@ -558,7 +564,7 @@
   "challenges.help.permanent": [
     {
       "type": 0,
-      "value": "Frakturierte Basis-Skills bleiben aktiv. Erweiterungen nutzen Skill-Punkte und werden wie gewohnt zurückgesetzt."
+      "value": "Frakturierte Skills bleiben aktiv, sofern die Herausforderung sie zulässt. Erweiterungen kosten Skill-Punkte und werden wie gewohnt zurückgesetzt."
     }
   ],
   "challenges.help.rewards": [
@@ -775,6 +781,12 @@
       "value": "Keine Offline-Zeit ausgeben."
     }
   ],
+  "challenges.rule.shattered": [
+    {
+      "type": 0,
+      "value": "Nur Fragmente und ihre Erweiterungen sind aktiv. Basisfragmente haben keine Voraussetzungen. Andere frakturierte Skills kehren danach zurück."
+    }
+  ],
   "challenges.rule.shortCircuit": [
     {
       "type": 0,
@@ -791,6 +803,18 @@
     {
       "type": 0,
       "value": "Forschungskäufe deaktiviert."
+    }
+  ],
+  "challenges.shattered": [
+    {
+      "type": 0,
+      "value": "Zersplittert"
+    }
+  ],
+  "challenges.shattered.description": [
+    {
+      "type": 0,
+      "value": "Schließe einen Quantendurchlauf nur mit Fragmenten und ihren Erweiterungen ab. Basisfragmente haben keine Voraussetzungen. Andere frakturierte Skills kehren danach zurück."
     }
   ],
   "challenges.shortCircuit": [
@@ -1685,6 +1709,12 @@
       "value": "Verstärkt den Geldbonus und den Entdeckungstempo-Bonus von SRS um 50%, skaliert durch Stellares Gedächtnis."
     }
   ],
+  "discovery.skill.governmentFunding.effect": [
+    {
+      "type": 0,
+      "value": "+10 % Entdeckungstempo."
+    }
+  ],
   "discovery.skill.idleSpaceFlight.effect": [
     {
       "type": 0,
@@ -1803,6 +1833,12 @@
     {
       "type": 0,
       "value": "+100% SRS-Ladetempo, verstärkt durch Stellares Gedächtnis. Boni werden addiert."
+    }
+  ],
+  "discovery.skill.researchGrants.effect": [
+    {
+      "type": 0,
+      "value": "+5 % Entdeckungstempo pro zugewiesenem Fragment."
     }
   ],
   "discovery.skill.scientificDominance.effect": [
@@ -2557,6 +2593,28 @@
       "value": "Vergangene Zuweisungszeit"
     }
   ],
+  "dyson.facilities.details.formula.fragment-assembly": [
+    {
+      "type": 0,
+      "value": "Ab "
+    },
+    {
+      "type": 1,
+      "value": "threshold"
+    },
+    {
+      "type": 0,
+      "value": " zugewiesenen Fragmenten produzieren alle Anlagen "
+    },
+    {
+      "type": 1,
+      "value": "factor"
+    },
+    {
+      "type": 0,
+      "value": "× so viel."
+    }
+  ],
   "dyson.facilities.details.formula.fragments": [
     {
       "type": 0,
@@ -2597,6 +2655,12 @@
     {
       "type": 0,
       "value": "Panels pro Sekunde"
+    }
+  ],
+  "dyson.facilities.details.formula.rapid-terraforming": [
+    {
+      "type": 0,
+      "value": "Erzeugt pro zugewiesenem Fragment 2 Planeten pro Sekunde."
     }
   ],
   "dyson.facilities.details.formula.replaced-by": [
@@ -6776,7 +6840,7 @@
   "quantum.upgrade.fragments.description": [
     {
       "type": 0,
-      "value": "Schalte Fragment-Skills frei, deren Stärke mit jedem gekauften Fragment zunimmt."
+      "value": "Schalte Fragment-Skills und die Herausforderung „Zersplittert“ frei. Zugewiesene Fragmente und ihre Erweiterungen verstärken einander."
     }
   ],
   "quantum.upgrade.fragments.title": [
@@ -10819,6 +10883,42 @@
       "value": "Abbrechen"
     }
   ],
+  "skills.cashScience.appliedScience.description": [
+    {
+      "type": 0,
+      "value": "Die Anleitung hatte sogar Bilder."
+    }
+  ],
+  "skills.cashScience.appliedScience.effect": [
+    {
+      "type": 0,
+      "value": "+50 % Tempo für Handmontage, solange „Klüger arbeiten“ zugewiesen ist. Addiert sich zum Bonus von „Bezahlte Überstunden“."
+    }
+  ],
+  "skills.cashScience.appliedScience.name": [
+    {
+      "type": 0,
+      "value": "Angewandte Wissenschaft"
+    }
+  ],
+  "skills.cashScience.paidOvertime.description": [
+    {
+      "type": 0,
+      "value": "Die Bots haben eine Gewerkschaft gegründet."
+    }
+  ],
+  "skills.cashScience.paidOvertime.effect": [
+    {
+      "type": 0,
+      "value": "+50 % Tempo für Handmontage. Addiert sich zum Bonus von „Angewandte Wissenschaft“."
+    }
+  ],
+  "skills.cashScience.paidOvertime.name": [
+    {
+      "type": 0,
+      "value": "Bezahlte Überstunden"
+    }
+  ],
   "skills.centre-tree": [
     {
       "type": 0,
@@ -10888,15 +10988,48 @@
   "skills.cost": [
     {
       "type": 0,
-      "value": "Kosten in Skill-Punkten: "
+      "value": "Kosten: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkt"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkte"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkte"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.create-export": [
@@ -10993,6 +11126,240 @@
     {
       "type": 0,
       "value": ")"
+    }
+  ],
+  "skills.fragments.completePicture.description": [
+    {
+      "type": 0,
+      "value": "Ach, das sollte auf der Schachtel zu sehen sein."
+    }
+  ],
+  "skills.fragments.completePicture.effect": [
+    {
+      "type": 0,
+      "value": "Sind alle 7 Basisfragmente zugewiesen, erhöht die Fragmentmontage die Produktion auf das 6-Fache statt auf das 3-Fache."
+    }
+  ],
+  "skills.fragments.completePicture.name": [
+    {
+      "type": 0,
+      "value": "Gesamtbild"
+    }
+  ],
+  "skills.fragments.compoundInterest.description": [
+    {
+      "type": 0,
+      "value": "Sogar die Zinsen werfen Zinsen ab."
+    }
+  ],
+  "skills.fragments.compoundInterest.effect": [
+    {
+      "type": 0,
+      "value": "Je 4 zugewiesene Fragmente verdoppeln die Geldproduktion."
+    }
+  ],
+  "skills.fragments.compoundInterest.name": [
+    {
+      "type": 0,
+      "value": "Zinseszins"
+    }
+  ],
+  "skills.fragments.coveredLifetime": [
+    {
+      "type": 0,
+      "value": "+10 s Paneel-Lebensdauer. Jedes weitere zugewiesene Fragment verdoppelt diesen Bonus."
+    }
+  ],
+  "skills.fragments.extendedCoverage.description": [
+    {
+      "type": 0,
+      "value": "Gültig, bis die Sonne erlischt."
+    }
+  ],
+  "skills.fragments.extendedCoverage.effect": [
+    {
+      "type": 0,
+      "value": "Verdoppelt die zusätzliche Paneellebensdauer durch die Paneelgarantie."
+    }
+  ],
+  "skills.fragments.extendedCoverage.name": [
+    {
+      "type": 0,
+      "value": "Erweiterter Schutz"
+    }
+  ],
+  "skills.fragments.governmentFunding.description": [
+    {
+      "type": 0,
+      "value": "Der Zuschuss deckt alles ab, außer dem Papierkram."
+    }
+  ],
+  "skills.fragments.governmentFunding.effect": [
+    {
+      "type": 0,
+      "value": "Erhalte zusätzlich 10 % der Geldproduktion als Wissenschaft."
+    }
+  ],
+  "skills.fragments.governmentFunding.name": [
+    {
+      "type": 0,
+      "value": "Staatliche Förderung"
+    }
+  ],
+  "skills.fragments.industrialExpansion.description": [
+    {
+      "type": 0,
+      "value": "Jede neue Welt braucht Platz für ihre Dateien."
+    }
+  ],
+  "skills.fragments.industrialExpansion.effect": [
+    {
+      "type": 0,
+      "value": "Erzeugt pro zugewiesenem Fragment 1 Rechenzentrum pro Sekunde."
+    }
+  ],
+  "skills.fragments.industrialExpansion.name": [
+    {
+      "type": 0,
+      "value": "Industrieausbau"
+    }
+  ],
+  "skills.fragments.insuranceClaim.description": [
+    {
+      "type": 0,
+      "value": "Hebe die Quittung auf. Und alle anderen auch."
+    }
+  ],
+  "skills.fragments.insuranceClaim.effect": [
+    {
+      "type": 0,
+      "value": "Jedes zerfallene Paneel zählt pro zugewiesenem Fragment als ein weiteres Paneel."
+    }
+  ],
+  "skills.fragments.insuranceClaim.name": [
+    {
+      "type": 0,
+      "value": "Schadensmeldung"
+    }
+  ],
+  "skills.fragments.missingPieces.description": [
+    {
+      "type": 0,
+      "value": "Du hast ein Eckteil gefunden."
+    }
+  ],
+  "skills.fragments.missingPieces.effect": [
+    {
+      "type": 0,
+      "value": "Die Fragmentmontage wird schon bei 3 statt 5 zugewiesenen Fragmenten aktiv."
+    }
+  ],
+  "skills.fragments.missingPieces.name": [
+    {
+      "type": 0,
+      "value": "Fehlende Teile"
+    }
+  ],
+  "skills.fragments.parallelLines.description": [
+    {
+      "type": 0,
+      "value": "Zwei Bänder. Immer noch keine Warteschlange."
+    }
+  ],
+  "skills.fragments.parallelLines.effect": [
+    {
+      "type": 0,
+      "value": "Verdoppelt die Produktion der Fließbänder."
+    }
+  ],
+  "skills.fragments.parallelLines.name": [
+    {
+      "type": 0,
+      "value": "Parallele Bänder"
+    }
+  ],
+  "skills.fragments.peerReview.description": [
+    {
+      "type": 0,
+      "value": "Zwei Forscher haben nachgerechnet. Beide wollen erwähnt werden."
+    }
+  ],
+  "skills.fragments.peerReview.effect": [
+    {
+      "type": 0,
+      "value": "Verdoppelt den Bonus von „Regulierte Akademie“."
+    }
+  ],
+  "skills.fragments.peerReview.name": [
+    {
+      "type": 0,
+      "value": "Begutachtung"
+    }
+  ],
+  "skills.fragments.rapidColonisation.description": [
+    {
+      "type": 0,
+      "value": "Montage erforderlich. Zweimal."
+    }
+  ],
+  "skills.fragments.rapidColonisation.effect": [
+    {
+      "type": 0,
+      "value": "Verdoppelt die Anzahl der von den Terraforming-Protokollen erzeugten Planeten."
+    }
+  ],
+  "skills.fragments.rapidColonisation.name": [
+    {
+      "type": 0,
+      "value": "Schnellbesiedlung"
+    }
+  ],
+  "skills.fragments.researchGrants.description": [
+    {
+      "type": 0,
+      "value": "Dein Antrag enthielt ein sehr überzeugendes Diagramm."
+    }
+  ],
+  "skills.fragments.researchGrants.effect": [
+    {
+      "type": 0,
+      "value": "+50 % Wissenschaftsproduktion pro zugewiesenem Fragment."
+    }
+  ],
+  "skills.fragments.researchGrants.name": [
+    {
+      "type": 0,
+      "value": "Forschungsgelder"
+    }
+  ],
+  "skills.fragments.reviewedBoosts": [
+    {
+      "type": 0,
+      "value": "Erhöht den Grundwert der Geld- und Wissenschaftsschübe um 40% plus 20% je weiterem zugewiesenen Fragment."
+    }
+  ],
+  "skills.fragments.reviewedDiscovery": [
+    {
+      "type": 0,
+      "value": "Verstärkt den Produktionsbonus der Entdeckung um 40% plus 20% je weiterem zugewiesenen Fragment."
+    }
+  ],
+  "skills.fragments.sharedBlueprints.description": [
+    {
+      "type": 0,
+      "value": "Die Manager haben endlich das Handbuch gelesen."
+    }
+  ],
+  "skills.fragments.sharedBlueprints.effect": [
+    {
+      "type": 0,
+      "value": "KI-Manager erhalten die Hälfte des Bonus von „Progressive Montage“ (+25 % pro Fragment)."
+    }
+  ],
+  "skills.fragments.sharedBlueprints.name": [
+    {
+      "type": 0,
+      "value": "Geteilte Baupläne"
     }
   ],
   "skills.galvAlgorithms": [
@@ -11386,7 +11753,15 @@
   "skills.manualLabour.handAssembly.effect": [
     {
       "type": 0,
-      "value": "Baue alle 0,2 Sekunden Bots ohne KI-Manager. Basisertrag: (abgeschlossene Handmontagen + 1)^5, begrenzt auf 10^17 Bots pro Aktivierung. Behält das Basteln von Montagelinien bei. Arbeit wird bei Unendlichkeit zurückgesetzt."
+      "value": "Pro Aktivierung werden zwei Handmontagen abgeschlossen ("
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " pro Spielsekunde). Kein KI-Manager nötig. Jede liefert (bisherige Abschlüsse + 1)^5 Basis-Bots, höchstens 10^17. Du kannst weiter Fließbänder basteln. Bei Unendlichkeit wird der Zähler zurückgesetzt."
     }
   ],
   "skills.manualLabour.handAssembly.name": [
@@ -13687,10 +14062,22 @@
       "value": "Wissenschaft"
     }
   ],
+  "skills.production.decayCredit": [
+    {
+      "type": 0,
+      "value": "Zerfallswertung"
+    }
+  ],
   "skills.production.gathererCommunity": [
     {
       "type": 0,
       "value": "Sammler: Gemeinschaft"
+    }
+  ],
+  "skills.production.handAssemblyWork": [
+    {
+      "type": 0,
+      "value": "Handmontagen"
     }
   ],
   "skills.production.hunterCommunity": [
@@ -13768,29 +14155,95 @@
   "skills.purchase-point-action": [
     {
       "type": 0,
-      "value": "Skill zuweisen. Kosten in Skill-Punkten: "
+      "value": "Skill zuweisen. Kosten: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkt"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkte"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkte"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.purchase-point-impact": [
     {
       "type": 0,
-      "value": "Kosten in Skill-Punkten: "
+      "value": "Kosten: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkt"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkte"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkte"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.queued": [
@@ -13808,29 +14261,95 @@
   "skills.refund-point-action": [
     {
       "type": 0,
-      "value": "Skill-Zuweisung aufheben. Zurückgegebene Skill-Punkte: "
+      "value": "Skill-Zuweisung aufheben. Rückerstattung: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkt"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkte"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkte"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.refund-point-impact": [
     {
       "type": 0,
-      "value": "Zurückgegebene Skill-Punkte: "
+      "value": "Rückerstattung: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkt"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkte"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Skill-Punkte"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.region": [
@@ -14316,7 +14835,7 @@
   "skills.subskills-help": [
     {
       "type": 0,
-      "value": "Jede kostet 1 Fähigkeitspunkt; alle drei können gewählt werden. Kontrollkästchen fügen sie der Vorlage hinzu. Erweiterungen werden normal zurückgesetzt und erstattet."
+      "value": "Weise Erweiterungen mit Skill-Punkten zu. Setze das Häkchen, um eine Erweiterung in deine Vorlage aufzunehmen."
     }
   ],
   "skills.supernova-restoration-quote": [
@@ -19829,7 +20348,7 @@
     },
     {
       "type": 0,
-      "value": ", und bei einigen mechanisch abhängigen Skills können die Punkte nicht zurückgegeben werden."
+      "value": ", und bei einigen mechanisch abhängigen Skills können die Punkte nicht zurückgegeben werden. Frakturiere einen der sieben Fragment-Skills, um zwei Erweiterungen freizuschalten. Jede zugewiesene Erweiterung dieser Zweige zählt als Fragment."
     }
   ],
   "wiki.skills.overview-title": [

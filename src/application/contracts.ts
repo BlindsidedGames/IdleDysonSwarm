@@ -55,6 +55,7 @@ export type CommitFirstPurpose =
   | 'stored-time'
   | 'away-time'
   | 'bot-cap'
+  | 'challenge'
   | 'galvanization'
   | 'discovery-purchase'
   | 'reality-transcendence-purchase'

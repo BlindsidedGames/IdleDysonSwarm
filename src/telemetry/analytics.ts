@@ -2,6 +2,8 @@ import { Capacitor } from '@capacitor/core'
 import type { FrontendGameplaySnapshot } from '../application/frontendSnapshot'
 import type { CanonicalPlayerCommand } from '../application/canonicalPlayerCommands'
 import type { ReleaseFooterPresentation } from '../platform/releaseFooter'
+import { permanentFragmentCount } from '../simulation/galvanization'
+import { SKILL_AUGMENTS } from '../simulation/skillSubskills'
 import { SPEEDRUN_MILESTONES, type SpeedrunStatistics } from '../simulation/speedrunStatistics'
 import { readPresentationPreference, writePresentationPreference } from '../ui/presentationPreferences'
 
@@ -259,6 +261,8 @@ export function createGameplayAnalyticsReporter(options: {
       if (challenges?.completionSeconds) {
         const sentChallenges = new Set(ledger.challenges ?? [])
         for (const [challengeId, seconds] of Object.entries(challenges.completionSeconds)) {
+          // A best time from an imported save has no trustworthy Shattered loadout.
+          if (challengeId === 'shattered') continue
           if (typeof seconds !== 'number' || !Number.isFinite(seconds) || sentChallenges.has(challengeId)) continue
           sentChallenges.add(challengeId)
           ledgerDirty = true
@@ -284,6 +288,26 @@ export function createGameplayAnalyticsReporter(options: {
       const assist = formatAssist(before.progression.statistics.speedruns)
       const timing = runDurationSeconds(before)
       const fracturedCount = before.progression.challenges?.galvanizedSkillIds?.length ?? 0
+      const startingShattered = command.kind === 'challenge.enter' && command.challengeId === 'shattered'
+      const leavingShattered = before.progression.challenges?.active === 'shattered' &&
+        (command.kind === 'challenge.abandon' || command.kind === 'quantum.request-leap' ||
+          command.kind === 'avocado.request-overflow-reset')
+
+      // These commands are accepted before we report. The pre-reset snapshot is the
+      // last place to count the player's actual preparation or finishing loadout.
+      if (startingShattered || leavingShattered) {
+        enqueue({
+          event: 'challenge_event',
+          subject: 'shattered',
+          action: startingShattered ? 'start' : command.kind === 'quantum.request-leap' ? 'complete' : 'abandon',
+          assist,
+          durationSeconds: startingShattered ? 0 : Math.round(before.progression.statistics.currentQuantumRun.simulatedSeconds),
+          value: Number(permanentFragmentCount(before.progression)),
+          offlineSeconds: 0,
+          extra: SKILL_AUGMENTS.filter(augment => augment.fragment && before.progression.skills.byId[augment.id]?.owned).length,
+        })
+        if (command.kind !== 'avocado.request-overflow-reset') return
+      }
 
       if (command.kind === 'avocado.request-overflow-reset') {
         const nextCount = Number(before.progression.statistics.lifetime.botCapOverflowRewards ?? 0n) + 1

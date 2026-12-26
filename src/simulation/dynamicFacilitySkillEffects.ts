@@ -9,6 +9,7 @@ import { purityBodyMultiplier, purityEssenceMultiplier } from './purityMultiplie
 export interface DynamicFacilitySkillContext {
   readonly panelLifetimeSeconds: number
   readonly fragments: number
+  readonly fragmentAssembly: { readonly threshold: number; readonly factor: number }
   readonly assignedSkillPoints: number
   readonly serversTotal: number
   readonly manualDataCenters: number
@@ -51,7 +52,7 @@ export function resolveDynamicFacilitySkillEffect(
 
   switch (skillId) {
     case 'fragmentAssembly':
-      return context.fragments > 4 ? 3 : 1
+      return context.fragments >= context.fragmentAssembly.threshold ? context.fragmentAssembly.factor : 1
     case 'progressiveAssembly':
       return 1 + 0.5 * context.fragments
     case 'versatileProductionTactics':

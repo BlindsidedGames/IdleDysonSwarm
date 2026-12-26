@@ -782,6 +782,7 @@
 
 .challenge-card {
   display: grid;
+  overflow-wrap: anywhere;
   grid-template-columns: minmax(0, 1fr) clamp(6.25rem, 29%, 7rem);
   align-items: start;
   gap: var(--ui-card-gap);
@@ -791,6 +792,10 @@
   border-radius: var(--ui-control-radius);
   background: var(--theme-panel);
   scroll-margin-block: var(--ui-panel-inset);
+}
+
+.challenge-card:lang(de) {
+  hyphens: auto;
 }
 
 .challenge-card[data-challenge-active="true"] {
@@ -886,6 +891,7 @@
 
 .challenge-card .ui-button {
   min-inline-size: 44px;
+  max-inline-size: 100%;
   min-block-size: max(44px, var(--target-minimum));
   padding: var(--ui-control-gap);
   font-size: var(--ui-text-control);
@@ -994,10 +1000,11 @@
   }
 }
 
-@media (max-width: 359px) {
+/* Stack when the copy and action cannot share a row at the player's UI scale. */
+@container (max-width: 21.49rem) {
   .challenge-card { grid-template-columns: minmax(0, 1fr); }
   .challenge-card__aside {
-    grid-template-columns: minmax(0, 1fr) minmax(6.25rem, 1fr);
+    grid-template-columns: minmax(0, 2fr) minmax(6.25rem, 3fr);
     align-items: center;
   }
   .challenge-card__reward { justify-content: start; }

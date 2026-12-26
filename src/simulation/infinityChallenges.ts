@@ -92,7 +92,7 @@ export function isResearchDisabledByChallenge(state: Readonly<CanonicalGameState
 }
 
 
-export const QUANTUM_CHALLENGE_IDS = ['no-science', 'short-circuit', 'grounded', 'built-by-hand', 'hands-off', 'commitment-issues', 'supply-shortage'] as const satisfies readonly QuantumChallengeId[]
+export const QUANTUM_CHALLENGE_IDS = ['no-science', 'short-circuit', 'grounded', 'built-by-hand', 'hands-off', 'commitment-issues', 'supply-shortage', 'shattered'] as const satisfies readonly QuantumChallengeId[]
 export function isQuantumChallenge(id: unknown): id is QuantumChallengeId {
   return QUANTUM_CHALLENGE_IDS.some(candidate => candidate === id)
 }

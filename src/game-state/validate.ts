@@ -6,6 +6,7 @@ import { validateDiscovery } from '../simulation/discovery'
 import { validateCompletedTinkers } from '../simulation/tinkerGoalProgress'
 import { validateSpeedrunStatistics } from '../simulation/speedrunStatistics'
 import { isSubskill, isSubskillUnlocked } from '../simulation/skillSubskills'
+import { challengeAllowsSkill } from '../simulation/skillDefinitions'
 import { isGalvanized, validateGalvanizedSkills } from '../simulation/galvanization'
 import { remainingSkillSlots, isPresentDayActive, validateInfinityChallenges } from '../simulation/infinityChallenges'
 import {
@@ -51,7 +52,13 @@ export function validateCanonicalGameState(
   const challengeError = validateInfinityChallenges(state.challenges)
   if (challengeError) errors.push(challengeError)
   errors.push(...validateGalvanizedSkills(state))
+  if (state.challenges?.active === 'shattered' && !state.quantum.unlocks.fragments) {
+    errors.push('Shattered requires the Fragments upgrade.')
+  }
   for (const [id, skill] of Object.entries(state.skills.byId)) {
+    if (skill.owned && !challengeAllowsSkill(state, id)) {
+      errors.push(`Shattered cannot contain non-Fragment skill '${id}'.`)
+    }
     if (skill.owned && isSubskill(id) && !isSubskillUnlocked(state, id)) errors.push(`Subskill '${id}' requires its galvanized base.`)
   }
   if (state.challenges?.active === 'blank-slate' && Object.entries(state.skills.byId).some(([id, skill]) => skill.owned && !isGalvanized(state, id))) {

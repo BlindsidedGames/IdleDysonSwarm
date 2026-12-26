@@ -66,7 +66,7 @@ export const quantumUpgradeMessages = defineMessages({
   AvocadoTitle: { id: 'quantum.upgrade.avocato.title', defaultMessage: 'Avocato', description: 'Unity spelling of the Avocato Quantum upgrade.' },
   AvocadoDescription: { id: 'quantum.upgrade.avocato.description', defaultMessage: 'Unlock a new feature in the Reality tab.', description: 'Unity Quantum upgrade description.' },
   FragmentsTitle: { id: 'quantum.upgrade.fragments.title', defaultMessage: 'Fragments', description: 'Unity Quantum upgrade title.' },
-  FragmentsDescription: { id: 'quantum.upgrade.fragments.description', defaultMessage: 'Unlock Fragment Skills, which gain power with each fragment purchased.', description: 'Unity Quantum upgrade description.' },
+  FragmentsDescription: { id: 'quantum.upgrade.fragments.description', defaultMessage: 'Unlock Fragment skills and the Shattered challenge. Assigned Fragments and their augments strengthen each other.', description: 'Quantum upgrade that unlocks the Fragment skill group and its challenge.' },
   PurityTitle: { id: 'quantum.upgrade.purity.title', defaultMessage: 'Purity', description: 'Unity Quantum upgrade title.' },
   PurityDescription: { id: 'quantum.upgrade.purity.description', defaultMessage: 'Unlock Purity Skills, which scale with unspent Skill Points.', description: 'Unity Quantum upgrade description.' },
   TerraTitle: { id: 'quantum.upgrade.terra.title', defaultMessage: 'Terra', description: 'Unity Quantum upgrade title.' },

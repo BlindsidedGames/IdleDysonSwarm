@@ -22,13 +22,14 @@ export function applyCanonicalOverflowReset(
   if (typeof points !== 'bigint' || points < 0n || points >= DISCRETE_MAXIMUM) {
     return { ok: false, code: 'OVERFLOW_POINTS_MAXED' }
   }
+  const challenges = state.challenges && { ...state.challenges, active: null }
   return {
     ok: true,
     state: {
       ...state,
       ...(state.realityTranscendence ? { realityTranscendence: resetRealityTranscendence(state.realityTranscendence) } : {}),
       ...(state.discovery ? { discovery: resetDiscoveryProgress(state.discovery) } : {}),
-      ...(state.challenges ? { challenges: { ...state.challenges, active: null } } : {}),
+      ...(challenges ? { challenges } : {}),
       meta: { ...state.meta, firstInfinityComplete: false, firstQuantumComplete: hasCompletedQuantum(state) },
       dyson: {
         ...state.dyson,
@@ -82,7 +83,7 @@ export function applyCanonicalOverflowReset(
         points: (state.realityTranscendence ? REALITY_TRANSCENDENCE_TUNING.baseSkillPoints : 0n) +
           (state.secretProgress.completed ? AVOCADO_MEDITATION_SKILL_POINT_REWARD : 0n),
         fragments: permanentFragmentCount(state),
-        byId: permanentSkillRuntime(state),
+        byId: permanentSkillRuntime({ ...state, challenges }),
       },
       research: { ...state.research, levelsById: {}, progressById: {} },
       reality: {

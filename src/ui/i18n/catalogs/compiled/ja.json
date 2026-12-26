@@ -503,6 +503,12 @@
       "value": "再スタートを保存できませんでした。現在の周回は保持されています。もう一度お試しください。"
     }
   ],
+  "challenges.fragmentsRequired": [
+    {
+      "type": 0,
+      "value": "量子タブでフラグメントを解放する。"
+    }
+  ],
   "challenges.galvanizers": [
     {
       "type": 0,
@@ -558,7 +564,7 @@
   "challenges.help.permanent": [
     {
       "type": 0,
-      "value": "断裂済みの基本スキルは有効なままです。強化はスキルポイントを使い、通常どおりリセットされます。"
+      "value": "断裂済みスキルはチャレンジで制限されない限り有効です。強化はスキルポイントを使い、通常どおりリセットされます。"
     }
   ],
   "challenges.help.rewards": [
@@ -775,6 +781,12 @@
       "value": "オフライン時間を消費しない。"
     }
   ],
+  "challenges.rule.shattered": [
+    {
+      "type": 0,
+      "value": "フラグメントとその強化のみ有効。基本フラグメントに前提スキルは不要。ほかの断裂済みスキルは終了後に復活する。"
+    }
+  ],
   "challenges.rule.shortCircuit": [
     {
       "type": 0,
@@ -791,6 +803,18 @@
     {
       "type": 0,
       "value": "研究の購入不可。"
+    }
+  ],
+  "challenges.shattered": [
+    {
+      "type": 0,
+      "value": "粉々"
+    }
+  ],
+  "challenges.shattered.description": [
+    {
+      "type": 0,
+      "value": "フラグメントとその強化だけで量子周回をクリアする。基本フラグメントに前提スキルは不要。ほかの断裂済みスキルはチャレンジ終了後に復活する。"
     }
   ],
   "challenges.shortCircuit": [
@@ -1685,6 +1709,12 @@
       "value": "SRSの資金と発見速度のボーナスを50%強化。「星の記憶」に応じて増加します。"
     }
   ],
+  "discovery.skill.governmentFunding.effect": [
+    {
+      "type": 0,
+      "value": "発見速度+10%。"
+    }
+  ],
   "discovery.skill.idleSpaceFlight.effect": [
     {
       "type": 0,
@@ -1803,6 +1833,12 @@
     {
       "type": 0,
       "value": "SRS充電速度 +100%。「星の記憶」で強化されます。 ボーナスは加算されます。"
+    }
+  ],
+  "discovery.skill.researchGrants.effect": [
+    {
+      "type": 0,
+      "value": "割り当てたフラグメント1個につき発見速度+5%。"
     }
   ],
   "discovery.skill.scientificDominance.effect": [
@@ -2557,6 +2593,28 @@
       "value": "割り当て後の経過時間"
     }
   ],
+  "dyson.facilities.details.formula.fragment-assembly": [
+    {
+      "type": 0,
+      "value": "フラグメントを"
+    },
+    {
+      "type": 1,
+      "value": "threshold"
+    },
+    {
+      "type": 0,
+      "value": "個以上割り当てると、すべての施設の生産量が"
+    },
+    {
+      "type": 1,
+      "value": "factor"
+    },
+    {
+      "type": 0,
+      "value": "倍になる。"
+    }
+  ],
   "dyson.facilities.details.formula.fragments": [
     {
       "type": 0,
@@ -2597,6 +2655,12 @@
     {
       "type": 0,
       "value": "毎秒のパネル数"
+    }
+  ],
+  "dyson.facilities.details.formula.rapid-terraforming": [
+    {
+      "type": 0,
+      "value": "割り当てたフラグメント1個につき、毎秒惑星を2個生成する。"
     }
   ],
   "dyson.facilities.details.formula.replaced-by": [
@@ -6776,7 +6840,7 @@
   "quantum.upgrade.fragments.description": [
     {
       "type": 0,
-      "value": "購入したフラグメントごとに強化されるフラグメントスキルをアンロックします。"
+      "value": "フラグメントスキルとチャレンジ「粉々」を解放する。割り当てたフラグメントとその強化は互いの効果を高める。"
     }
   ],
   "quantum.upgrade.fragments.title": [
@@ -10819,6 +10883,42 @@
       "value": "キャンセル"
     }
   ],
+  "skills.cashScience.appliedScience.description": [
+    {
+      "type": 0,
+      "value": "説明書に図が付いてきた。"
+    }
+  ],
+  "skills.cashScience.appliedScience.effect": [
+    {
+      "type": 0,
+      "value": "「賢く働く」の割り当て中は手組み速度+50%。「残業手当」のボーナスと加算される。"
+    }
+  ],
+  "skills.cashScience.appliedScience.name": [
+    {
+      "type": 0,
+      "value": "応用科学"
+    }
+  ],
+  "skills.cashScience.paidOvertime.description": [
+    {
+      "type": 0,
+      "value": "ボットが労働組合を結成した。"
+    }
+  ],
+  "skills.cashScience.paidOvertime.effect": [
+    {
+      "type": 0,
+      "value": "手組み速度+50%。「応用科学」のボーナスと加算される。"
+    }
+  ],
+  "skills.cashScience.paidOvertime.name": [
+    {
+      "type": 0,
+      "value": "残業手当"
+    }
+  ],
   "skills.centre-tree": [
     {
       "type": 0,
@@ -10891,12 +10991,45 @@
       "value": "コスト："
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "スキルポイント"
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.create-export": [
@@ -10993,6 +11126,240 @@
     {
       "type": 0,
       "value": "）"
+    }
+  ],
+  "skills.fragments.completePicture.description": [
+    {
+      "type": 0,
+      "value": "箱の絵はこういうことだったのか。"
+    }
+  ],
+  "skills.fragments.completePicture.effect": [
+    {
+      "type": 0,
+      "value": "基本フラグメント7個をすべて割り当てると、「フラグメント組立」の生産倍率が3倍から6倍になる。"
+    }
+  ],
+  "skills.fragments.completePicture.name": [
+    {
+      "type": 0,
+      "value": "完成図"
+    }
+  ],
+  "skills.fragments.compoundInterest.description": [
+    {
+      "type": 0,
+      "value": "利息にも利息がつく。"
+    }
+  ],
+  "skills.fragments.compoundInterest.effect": [
+    {
+      "type": 0,
+      "value": "割り当てたフラグメント4個ごとにキャッシュ生産量が2倍になる。"
+    }
+  ],
+  "skills.fragments.compoundInterest.name": [
+    {
+      "type": 0,
+      "value": "複利"
+    }
+  ],
+  "skills.fragments.coveredLifetime": [
+    {
+      "type": 0,
+      "value": "パネル寿命が10秒延びる。フラグメントをさらに1個割り当てるごとに、このボーナスが2倍になる。"
+    }
+  ],
+  "skills.fragments.extendedCoverage.description": [
+    {
+      "type": 0,
+      "value": "太陽が燃え尽きるまで有効。"
+    }
+  ],
+  "skills.fragments.extendedCoverage.effect": [
+    {
+      "type": 0,
+      "value": "「パネル保証」によるパネル寿命の延長分が2倍になる。"
+    }
+  ],
+  "skills.fragments.extendedCoverage.name": [
+    {
+      "type": 0,
+      "value": "保証範囲の拡大"
+    }
+  ],
+  "skills.fragments.governmentFunding.description": [
+    {
+      "type": 0,
+      "value": "書類仕事以外はすべて助成金でまかなえる。"
+    }
+  ],
+  "skills.fragments.governmentFunding.effect": [
+    {
+      "type": 0,
+      "value": "キャッシュ生産量の10%に相当するサイエンスを追加で得る。"
+    }
+  ],
+  "skills.fragments.governmentFunding.name": [
+    {
+      "type": 0,
+      "value": "政府助成金"
+    }
+  ],
+  "skills.fragments.industrialExpansion.description": [
+    {
+      "type": 0,
+      "value": "新しい世界にもファイルの保管場所が必要だ。"
+    }
+  ],
+  "skills.fragments.industrialExpansion.effect": [
+    {
+      "type": 0,
+      "value": "割り当てたフラグメント1個につき、毎秒データセンターを1基生成する。"
+    }
+  ],
+  "skills.fragments.industrialExpansion.name": [
+    {
+      "type": 0,
+      "value": "産業拡大"
+    }
+  ],
+  "skills.fragments.insuranceClaim.description": [
+    {
+      "type": 0,
+      "value": "領収書は取っておこう。全部だ。"
+    }
+  ],
+  "skills.fragments.insuranceClaim.effect": [
+    {
+      "type": 0,
+      "value": "割り当てたフラグメント1個につき、崩壊したパネル1枚をさらに1枚分として数える。"
+    }
+  ],
+  "skills.fragments.insuranceClaim.name": [
+    {
+      "type": 0,
+      "value": "保険金請求"
+    }
+  ],
+  "skills.fragments.missingPieces.description": [
+    {
+      "type": 0,
+      "value": "角のピースを見つけた。"
+    }
+  ],
+  "skills.fragments.missingPieces.effect": [
+    {
+      "type": 0,
+      "value": "「フラグメント組立」の発動に必要なフラグメントの割り当て数が5個から3個に減る。"
+    }
+  ],
+  "skills.fragments.missingPieces.name": [
+    {
+      "type": 0,
+      "value": "足りないピース"
+    }
+  ],
+  "skills.fragments.parallelLines.description": [
+    {
+      "type": 0,
+      "value": "ラインは2本。行列はまだゼロ。"
+    }
+  ],
+  "skills.fragments.parallelLines.effect": [
+    {
+      "type": 0,
+      "value": "組立ラインの生産量が2倍になる。"
+    }
+  ],
+  "skills.fragments.parallelLines.name": [
+    {
+      "type": 0,
+      "value": "並列ライン"
+    }
+  ],
+  "skills.fragments.peerReview.description": [
+    {
+      "type": 0,
+      "value": "科学者が2人で計算を確認した。2人とも名前を載せてほしいそうだ。"
+    }
+  ],
+  "skills.fragments.peerReview.effect": [
+    {
+      "type": 0,
+      "value": "「統制された学術界」のボーナスが2倍になる。"
+    }
+  ],
+  "skills.fragments.peerReview.name": [
+    {
+      "type": 0,
+      "value": "査読"
+    }
+  ],
+  "skills.fragments.rapidColonisation.description": [
+    {
+      "type": 0,
+      "value": "一部組み立てが必要。しかも2回。"
+    }
+  ],
+  "skills.fragments.rapidColonisation.effect": [
+    {
+      "type": 0,
+      "value": "「テラフォーミング手順」で生成する惑星が2倍になる。"
+    }
+  ],
+  "skills.fragments.rapidColonisation.name": [
+    {
+      "type": 0,
+      "value": "高速入植"
+    }
+  ],
+  "skills.fragments.researchGrants.description": [
+    {
+      "type": 0,
+      "value": "予算申請書のグラフには説得力があった。"
+    }
+  ],
+  "skills.fragments.researchGrants.effect": [
+    {
+      "type": 0,
+      "value": "割り当てたフラグメント1個につきサイエンス生産量+50%。"
+    }
+  ],
+  "skills.fragments.researchGrants.name": [
+    {
+      "type": 0,
+      "value": "研究助成金"
+    }
+  ],
+  "skills.fragments.reviewedBoosts": [
+    {
+      "type": 0,
+      "value": "サイエンス・キャッシュブーストの基本値が40%増えます。ほかのフラグメントスキルを割り当てるたび、さらに20%増えます。"
+    }
+  ],
+  "skills.fragments.reviewedDiscovery": [
+    {
+      "type": 0,
+      "value": "発見の生産ボーナスが40%増加する。フラグメントをさらに1個割り当てるごとに20%加算。"
+    }
+  ],
+  "skills.fragments.sharedBlueprints.description": [
+    {
+      "type": 0,
+      "value": "マネージャーたちがやっと説明書を読んだ。"
+    }
+  ],
+  "skills.fragments.sharedBlueprints.effect": [
+    {
+      "type": 0,
+      "value": "AIマネージャーが「進歩的組立」の半分のボーナスを得る（フラグメント1個につき+25%）。"
+    }
+  ],
+  "skills.fragments.sharedBlueprints.name": [
+    {
+      "type": 0,
+      "value": "設計図の共有"
     }
   ],
   "skills.galvAlgorithms": [
@@ -11386,7 +11753,15 @@
   "skills.manualLabour.handAssembly.effect": [
     {
       "type": 0,
-      "value": "AIマネージャーなしで0.2秒ごとにボットを製造。基本生産量は（手作業組立の完了回数 + 1）^5、1回の上限は10^17ボット。組立ラインの手動作成も維持する。作業回数は無限リセットで初期化。"
+      "value": "1回の起動で手組みを2回完了する（ゲーム内で毎秒"
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": "回）。AIマネージャーは不要。1回の基本生産量は（それまでの完了回数 + 1）^5体で、上限は10^17体。引き続き組立ラインを手動で作成できる。完了回数は無限リセットで初期化される。"
     }
   ],
   "skills.manualLabour.handAssembly.name": [
@@ -13687,10 +14062,22 @@
       "value": "科学"
     }
   ],
+  "skills.production.decayCredit": [
+    {
+      "type": 0,
+      "value": "崩壊カウント倍率"
+    }
+  ],
   "skills.production.gathererCommunity": [
     {
       "type": 0,
       "value": "採集者：コミュニティ"
+    }
+  ],
+  "skills.production.handAssemblyWork": [
+    {
+      "type": 0,
+      "value": "手組み回数"
     }
   ],
   "skills.production.hunterCommunity": [
@@ -13771,12 +14158,45 @@
       "value": "スキルを割り当てる。コスト："
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "スキルポイント"
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.purchase-point-impact": [
@@ -13785,12 +14205,45 @@
       "value": "コスト："
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "スキルポイント"
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.queued": [
@@ -13808,15 +14261,48 @@
   "skills.refund-point-action": [
     {
       "type": 0,
-      "value": "スキル割り当てを解除し、"
+      "value": "スキルの割り当てを解除。返還："
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "スキルポイントを返還"
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.refund-point-impact": [
@@ -13825,12 +14311,45 @@
       "value": "返還："
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "スキルポイント"
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "スキルポイント"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.region": [
@@ -14316,7 +14835,7 @@
   "skills.subskills-help": [
     {
       "type": 0,
-      "value": "各強化は1スキルポイントで、3つすべて取得できます。チェックするとプリセットに追加されます。強化は通常どおりリセット・返還されます。"
+      "value": "スキルポイントを使って強化を割り当てます。チェックを入れると、その強化がプリセットに追加されます。"
     }
   ],
   "skills.supernova-restoration-quote": [
@@ -19829,7 +20348,7 @@
     },
     {
       "type": 0,
-      "value": "で成長し、機構上依存する一部スキルではスキルポイントを返還できません。"
+      "value": "で成長し、機構上依存する一部スキルではスキルポイントを返還できません。7つのフラグメントスキルのいずれかを断裂させると、2つの強化が解放されます。これらの分岐では、割り当てた強化1つにつきフラグメント1個として数えます。"
     }
   ],
   "wiki.skills.overview-title": [

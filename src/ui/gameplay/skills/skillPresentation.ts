@@ -1,4 +1,4 @@
-import { SWARM_AUGMENTS } from '../../../simulation/skillSubskills'
+import { handAssemblyRate } from '../../../simulation/manualLabourAugments'
 import { realityTranscendenceMessages } from '../discovery/realityMessages'
 import { stellarTechnicalMessages, stellarDiscoveryObliterationMessage } from './stellarMessages'
 import { manualFacilityMessages, manualFacilityPresentation } from './manualFacilityMessages'
@@ -8,7 +8,8 @@ import skillTreePresentationJson from '../../../game-data/generated/skill-tree-p
 import { localizeSkillPresentation } from '../../../game-data/skillPresentationLocalization'
 import { discoverySkillNames, discoverySkillEffects, discoverySkillFlavour } from '../discovery/skillMessages'
 import { swarmAugmentPresentation } from './swarmMessages'
-import { CASH_SCIENCE_SUBSKILLS, SRS_AUGMENTS, MANUAL_LABOUR_AUGMENTS, SKILL_AUGMENTS } from '../../../simulation/skillSubskills'
+import { fragmentAugmentPresentation } from './fragmentMessages'
+import { CASH_SCIENCE_SUBSKILLS, SRS_AUGMENTS, MANUAL_LABOUR_AUGMENTS, SKILL_AUGMENTS, SWARM_AUGMENTS } from '../../../simulation/skillSubskills'
 import { skillMessages as messages } from './messages'
 export interface SkillPresentationNode {
   readonly skillId: string
@@ -35,7 +36,7 @@ interface SkillTreePresentation {
   readonly nodeCount: number
   readonly nodes: readonly SkillPresentationNode[]
 }
-const SKILL_GRID_SPACING = 180
+export const SKILL_GRID_SPACING = 180
 const legacyPresentation =
   skillTreePresentationJson as SkillTreePresentation
 const srsColumnX = legacyPresentation.nodes.find(node => node.skillId === 'superRadiantScattering')!.x
@@ -73,14 +74,32 @@ export const iconByFileName = new Map(
   ]),
 )
 
-export function useSkillPresentationNodes(discoveryUnlocked: boolean, realityTranscendenceUnlocked = false) {
+// Without the connecting skills, the ordinary graph separates these seven bases by
+// several screens. Keep their broad directions around Fragment Assembly on the same grid.
+const hexRow = Math.sqrt(3) / 2
+const fragmentPositions: Readonly<Record<string, readonly [number, number]>> = {
+  progressiveAssembly: [-0.5, hexRow], panelWarranty: [0.5, hexRow],
+  terraformingProtocols: [-1, 0], fragmentAssembly: [0, 0], productionScaling: [1, 0],
+  monetaryPolicy: [-0.5, -hexRow], regulatedAcademia: [0.5, -hexRow],
+}
+
+export function useSkillPresentationNodes(
+  discoveryUnlocked: boolean,
+  realityTranscendenceUnlocked = false,
+  shattered = false,
+  previews?: ReadonlyMap<string, { readonly owned: boolean }>,
+) {
   const intl = useIntl()
+  const handRate = handAssemblyRate(id => previews?.get(id)?.owned === true)
   const localizedNodes = useMemo(
     () =>
       presentation.nodes.map((node) =>
         (() => {
           const stellarEffect = node.skillId === 'stellarObliteration' && discoveryUnlocked ? stellarDiscoveryObliterationMessage : stellarTechnicalMessages[node.skillId as keyof typeof stellarTechnicalMessages]
-          const source = localizeSkillPresentation(intl, node)
+          const position = shattered && fragmentPositions[node.skillId]
+          const source = localizeSkillPresentation(intl, position ? {
+            ...node, x: position[0] * SKILL_GRID_SPACING, y: position[1] * SKILL_GRID_SPACING,
+          } : node)
           const localized = stellarEffect ? {...source, technicalDescription:intl.formatMessage(stellarEffect)} : source
           if (!discoveryUnlocked) return localized
           const name = discoverySkillNames[node.skillId as keyof typeof discoverySkillNames]
@@ -89,7 +108,7 @@ export function useSkillPresentationNodes(discoveryUnlocked: boolean, realityTra
           return { ...localized, ...(flavour ? { description: intl.formatMessage(flavour) } : {}), ...(name ? { displayName: intl.formatMessage(name) } : {}), ...(effect ? { technicalDescription: intl.formatMessage(effect), discoveryTechnical: true } : {}) }
         })(),
       ),
-    [intl, discoveryUnlocked],
+    [intl, discoveryUnlocked, shattered],
   )
   const nodeById = useMemo(
     () => {
@@ -111,6 +130,7 @@ export function useSkillPresentationNodes(discoveryUnlocked: boolean, realityTra
         [CASH_SCIENCE_SUBSKILLS.production, { message: messages.subskillProductionName, description: messages.subskillProductionDescription, effect: messages.subskillProduction, iconFileName: 'startHereTree.webp', column: 0, row: 1 }],
       ])
       for (const [id, presentation] of swarmAugmentPresentation) augmentPresentation.set(id, presentation)
+      for (const [id, presentation] of fragmentAugmentPresentation) augmentPresentation.set(id, presentation)
       for (const augment of SKILL_AUGMENTS) {
         const parent = nodes.get(augment.parentSkillId)
         const authored = augmentPresentation.get(augment.id)
@@ -122,7 +142,7 @@ export function useSkillPresentationNodes(discoveryUnlocked: boolean, realityTra
           description: authored.description ? intl.formatMessage(authored.description) : '',
           technicalDescription: realityTranscendenceUnlocked && augment.id === SWARM_AUGMENTS.selfReplicatingWorkers
             ? intl.formatMessage(realityTranscendenceMessages.augmentEffect)
-            : authored.effect ? intl.formatMessage(authored.effect) : label, cost: augment.cost,
+            : authored.effect ? intl.formatMessage(authored.effect, { rate: handRate }) : label, cost: augment.cost,
           x: parent.x + authored.column * SKILL_GRID_SPACING,
           y: parent.y - authored.row * SKILL_GRID_SPACING,
         })
@@ -147,7 +167,7 @@ export function useSkillPresentationNodes(discoveryUnlocked: boolean, realityTra
       }
       return nodes
     },
-    [intl, localizedNodes, discoveryUnlocked, realityTranscendenceUnlocked],
+    [intl, localizedNodes, discoveryUnlocked, realityTranscendenceUnlocked, handRate],
   )
   return { localizedNodes, nodeById }
 }

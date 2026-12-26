@@ -1,6 +1,6 @@
 import { grantTinkerFacilities, canTinkerAssemblyLines, resolveTinkerFacilityYields, type TinkerFacilityYields } from './manualFacilityAugments'
 import { hasManualLabourAugment, MANUAL_LABOUR_AUGMENTS } from './skillSubskills'
-import { manualBotYield, activateManualLabour, completeManualLabour, completedManualLabourWork, MANUAL_LABOUR_TUNING } from './manualLabourAugments'
+import { manualBotYield, activateManualLabour, completeManualLabour, completedManualLabourWork, handAssemblyCooldown, MANUAL_LABOUR_TUNING } from './manualLabourAugments'
 import { recordCompletedTinkers } from './tinkerGoalProgress'
 import { challengeAllowsTinker, effectiveDivisions, isBreakInfinityEnabled } from './infinityChallenges'
 import { recordBotBoostUsage } from './botBoost'
@@ -173,7 +173,7 @@ export function deriveCanonicalTinkerStats(
       challengeAllowsTinker(state) ? assemblyYield : 0,
       'assemblyYield',
     ),
-    cooldownSeconds: hasManualLabourAugment(state, 'handAssembly') ? MANUAL_LABOUR_TUNING.cooldownSeconds : Math.max(
+    cooldownSeconds: hasManualLabourAugment(state, 'handAssembly') ? handAssemblyCooldown(state) : Math.max(
       MINIMUM_TINKER_COOLDOWN_SECONDS,
       requireFiniteNonNegative(
         state.dyson.manualCreationIntervalSeconds,
@@ -371,6 +371,7 @@ export function advanceCanonicalTinker(
       candidate = grantTinkerFacilities(candidate, stats.facilityYields ?? {}, 1)
     }
     if (!manual || handAssembly) {
+      // This is the ordinary Tinker interval after a refund. Augment speed stays in runtime stats.
       const nextCreationTime = handAssembly ? MANUAL_LABOUR_TUNING.cooldownSeconds :
         candidate.dyson.manualCreationIntervalSeconds >= 1
           ? Math.max(
@@ -486,7 +487,7 @@ function synchronizeRuntime(
   const changed =
     modeChanged ||
     runtime.cooldownSeconds !== stats.cooldownSeconds
-  const cooldownSeconds = modeChanged
+  const cooldownSeconds = modeChanged && !hasManualLabourAugment(state, 'handAssembly')
     ? Math.max(MINIMUM_TINKER_COOLDOWN_SECONDS, creationTime)
     : stats.cooldownSeconds
   return {

@@ -931,9 +931,9 @@
 }
 
 .skill-details__impact-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto auto;
-  gap: 0.32rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.12rem 0.32rem;
   align-items: baseline;
   min-inline-size: 0;
   line-height: 1.2;
@@ -941,8 +941,23 @@
 
 .skill-details__impact-label {
   min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: #f0eafa;
   font-weight: var(--font-weight-semibold);
+}
+
+.skill-details__impact-values,
+.skill-details__impact-change {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.12rem 0.32rem;
+  max-inline-size: 100%;
+}
+
+.skill-details__impact-values {
+  margin-inline-start: auto;
+  flex-wrap: wrap;
+  justify-content: end;
 }
 
 .skill-details__impact-value {
@@ -950,7 +965,7 @@
   font-family: var(--font-family-numeric);
   font-variant-numeric: tabular-nums;
   font-weight: var(--font-weight-semibold);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .skill-details__impact-value--gain {
@@ -1040,7 +1055,9 @@
 }
 
 .skill-confirmation .ui-button {
-  min-block-size: var(--target-minimum);
+  min-block-size: max(44px, var(--target-minimum));
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   border-color: var(--theme-divider);
   background: var(--theme-selected);
   color: white;
@@ -1280,6 +1297,8 @@
 }
 
 .skill-details-dialog {
+  container: skill-dialog / inline-size;
+  min-inline-size: 0;
   inline-size: min(34rem, 100%);
   max-block-size: calc(100dvh - 2rem);
   display: grid;
@@ -1303,6 +1322,7 @@
 }
 
 .skill-details-dialog__header h2 {
+  overflow-wrap: anywhere;
   grid-column: 1;
   grid-row: 1;
   margin: 0;
@@ -1315,8 +1335,8 @@
   grid-column: 2;
   grid-row: 1;
   display: grid;
-  inline-size: var(--target-minimum);
-  block-size: var(--target-minimum);
+  inline-size: max(44px, var(--target-minimum));
+  block-size: max(44px, var(--target-minimum));
   padding: 0;
   border: 1px solid color-mix(in srgb, var(--skill-dialog-accent) 70%, white);
   border-radius: 0.25rem;
@@ -1608,6 +1628,26 @@
 .skill-details-dialog__header[data-description="true"] .skill-details__icon { position: absolute; inset-inline-start: 0; inset-block-start: 0; inline-size: 3.5rem; block-size: 3.5rem; padding: 0.35rem; }
 .skill-details-dialog__header[data-description="true"] .skill-details__description { margin: 0; margin-inline-start: 4.3rem; font-size: calc(0.78rem * var(--game-text-scale, 1)); line-height: 1.35; }
 
+/* Leave the full width available for long titles below the icon and close control. */
+@container skill-dialog (max-width: 17rem) {
+  .skill-details-dialog__header[data-description="true"] .skill-details__icon {
+    position: static;
+    float: inline-start;
+    inline-size: 48px;
+    block-size: 48px;
+    margin-inline-end: 0.45rem;
+  }
+  .skill-details-dialog__header[data-description="true"] .skill-details-dialog__close {
+    inline-size: 48px;
+    block-size: 48px;
+    margin-inline-start: 0.45rem;
+  }
+  .skill-details-dialog__header[data-description="true"] h2,
+  .skill-details-dialog__header[data-description="true"] .skill-details__description {
+    margin-inline-start: 0;
+  }
+}
+
 /* Augments share the main graph's coordinates, camera and pointer handling. */
 .skill-tree-node[data-augment-background="true"] {
   opacity: 0.1;
@@ -1643,6 +1683,61 @@
   pointer-events: none;
 }
 
+.skill-tree-viewport[data-skill-group] .skill-tree-node__label {
+  /* Allow three lines between the badge and the next row on the 180-unit grid. */
+  inset-block-start: calc(100% + 0.55rem + 4px);
+  max-inline-size: 168px;
+  padding: 1px 3px;
+  font-size: min(0.95rem, 18px);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.skill-tree-node__label:is(:lang(de), :lang(ru)),
+.skill-details-dialog__header h2:is(:lang(de), :lang(ru)),
+.skill-tree-viewport__augment-controls:is(:lang(de), :lang(ru)) {
+  hyphens: auto;
+}
+
+.skill-tree-viewport[data-skill-group] {
+  container: skill-map / size;
+  --map-target: clamp(44px, var(--target-minimum), 48px);
+}
+
+.skills-surface:has(.skill-tree-viewport[data-skill-group])::before {
+  block-size: 0.35rem;
+}
+
+.skill-tree-viewport[data-skill-group] .skill-tree-viewport__controls {
+  --target-minimum: var(--map-target);
+}
+
+/* Keep panned labels and connectors out of the gaps between fixed controls. */
+.skill-tree-viewport[data-skill-group] .skill-tree-viewport__controls::before {
+  position: absolute;
+  z-index: -1;
+  inset: -0.35rem -1rem -1rem;
+  background: linear-gradient(transparent, var(--theme-page) 0.35rem);
+  content: "";
+  pointer-events: none;
+}
+
+.skill-tree-viewport[data-skill-group] .skill-preset-quick-actions__button {
+  min-block-size: var(--map-target);
+}
+
+.skill-tree-viewport[data-skill-group] .skill-preset-quick-actions {
+  grid-template-columns: repeat(5, minmax(44px, 1fr));
+}
+
+@media (max-width: 340px) {
+  .skill-tree-viewport[data-skill-group] .skill-tree-node__label {
+    max-inline-size: 132px;
+    font-size: min(0.95rem, 16px);
+  }
+}
+
 .skill-tree-viewport__augment-controls {
   position: absolute;
   /* Keep fixed controls above the tree edge fade (z-index: 4). */
@@ -1654,6 +1749,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  overflow-wrap: anywhere;
   pointer-events: none;
 }
 
@@ -1667,7 +1763,8 @@
 }
 
 .skill-tree-viewport__augment-controls button {
-  flex-shrink: 0;
+  min-inline-size: 0;
+  max-inline-size: 58%;
   min-block-size: 44px;
   padding: 0.5rem 0.8rem;
   border: 1px solid #a58abd;
@@ -1679,10 +1776,90 @@
   pointer-events: auto;
 }
 
-@media (max-width: 480px) {
+@container skills-surface (max-width: 30rem) {
   .skill-tree-viewport__augment-controls { align-items: flex-start; }
   .skill-tree-viewport__augment-controls > span { max-inline-size: 40%; }
   .skill-tree-viewport__augment-controls button { font-size: 0.8rem; }
+}
+
+@container skill-map (max-width: 18rem) {
+  .skill-tree-viewport__augment-controls > span { max-inline-size: none; }
+  .skill-tree-viewport__augment-controls button > span:last-child { display: none; }
+  .skill-tree-viewport__augment-controls button {
+    min-inline-size: var(--map-target);
+    min-block-size: var(--map-target);
+    padding: 0;
+    font-size: 1.1rem;
+  }
+}
+
+/* Leave the graph visible between the challenge banner and the dock. */
+@container skill-map (max-height: 430px) {
+  .skill-tree-viewport[data-skill-group] .skill-tree-viewport__controls {
+    inset-block-end: 0.25rem;
+    row-gap: 0.25rem;
+  }
+  .skill-tree-viewport__augment-controls {
+    inset-inline-start: auto;
+    inset-block-start: 0.35rem;
+  }
+  .skill-tree-viewport__augment-controls > span,
+  .skill-tree-viewport__augment-controls button > span:last-child { display: none; }
+  .skill-tree-viewport__augment-controls button {
+    min-inline-size: var(--map-target);
+    min-block-size: var(--map-target);
+    padding: 0;
+    font-size: 1.2rem;
+  }
+}
+
+/* Only the seven Shattered bases use these offsets. In landscape, trade
+   spare width for height while keeping the same directions and tap targets. */
+@container skill-map (max-height: 365px) and (min-width: 490px) {
+  .skill-tree-viewport[data-shattered-map] .skill-tree-viewport__canvas {
+    --fragment-span: 324px;
+    --fragment-rise: 72px;
+  }
+}
+
+/* Where two labels cannot stack, stagger the rows by half a column
+   to give all seven buttons their own horizontal space. */
+@container skill-map (max-height: 220px) and (min-width: 490px) {
+  .skill-tree-viewport[data-shattered-map] .skill-tree-viewport__canvas {
+    --fragment-step: clamp(102px, 22cqw, 178px);
+    --fragment-span: calc(3 * var(--fragment-step));
+    --fragment-stagger: calc(var(--fragment-step) / 2);
+    --fragment-rise: clamp(5px, 65cqh - 85px, 48px);
+  }
+  .skill-tree-viewport[data-shattered-map] .skill-tree-node__label {
+    max-inline-size: min(168px, var(--fragment-step) - 5px);
+  }
+}
+
+@container skill-map (max-height: 320px) and (min-width: 490px) {
+  .skill-tree-viewport[data-skill-group] .skill-tree-viewport__controls {
+    grid-template-columns: minmax(calc(220px + 4 * var(--ui-control-row-gap)), 1.2fr) minmax(0, 1fr) repeat(3, var(--map-target));
+    grid-template-rows: auto;
+  }
+
+  .skill-tree-viewport__controls .skill-preset-quick-actions { grid-column: 1; }
+  .skill-tree-viewport__controls .skills-surface__search { grid-column: 2; grid-row: 1; }
+  .skill-tree-viewport__controls > button { grid-row: 1; }
+}
+
+/* In very short landscapes, reclaim padding before reducing the map.
+   Keep the settings, presets and zoom buttons at least 44px square. */
+@media (max-height: 350px) and (min-width: 490px) {
+  .skill-tree-viewport[data-shattered-map] { --map-target: 44px; }
+  .skill-tree-viewport[data-shattered-map] .skill-tree-viewport__controls { inset-block-end: 2px; }
+  .skill-tree-viewport[data-shattered-map] .skill-tree-node__label { font-size: min(0.95rem, 16px); }
+  .skill-tree-viewport[data-shattered-map] + .skills-surface__control-panel .ui-progress-controls-panel__collapsed {
+    --target-minimum: 44px;
+    min-block-size: 44px;
+  }
+  .skill-tree-viewport[data-shattered-map] + .skills-surface__control-panel .ui-progress-controls-panel__summary {
+    padding-block: 0;
+  }
 }
 
 .skill-tree-connection.skill-tree-connection--galvanized {

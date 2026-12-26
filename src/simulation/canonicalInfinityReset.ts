@@ -3,8 +3,9 @@ import { remainingSkillSlots, completionKeys, isQuantumChallenge, challengeFacil
 import { hasCompletedQuantum } from './quantumMilestone'
 import { resetSrsAugments } from './srsAugments'
 import { MANUAL_LABOUR_AUGMENTS, SUBSKILL_ASSETS, isSubskill, isSubskillUnlocked } from './skillSubskills'
-import { isGalvanized, permanentSkillRuntime, permanentFragmentCount } from './galvanization'
+import { isGalvanized, permanentSkillRuntime, permanentFragmentCount, skipSkillPrerequisites } from './galvanization'
 import { planSkillAutoAssignment } from './skillAutoAssignment'
+import { challengeAllowsSkill } from './skillDefinitions'
 import { ordinaryInfinityBotThreshold } from './infinityCycle'
 import { isSafeNonNegativeInteger } from '../core/finiteNonNegativeNumber'
 import { getGameAsset } from '../game-data/catalog'
@@ -446,7 +447,7 @@ function captureAutoAssignmentRules(
   for (const id of pending) {
     if (visited.has(id)) continue
     visited.add(id)
-    if (id.length === 0 || (!databaseIds.ids.has(id) && !isSubskill(id))) {
+    if (!challengeAllowsSkill(state, id) || id.length === 0 || (!databaseIds.ids.has(id) && !isSubskill(id))) {
       rules.push(invalidRule(id))
       continue
     }
@@ -464,11 +465,11 @@ function captureAutoAssignmentRules(
       issues.push(parsed.issue)
       continue
     }
-    const permanent = isGalvanized(state, id)
+    const independent = skipSkillPrerequisites(state, id)
     const rule = { ...parsed.rule,
-      requiredSkillIds: permanent ? [] : parsed.rule.requiredSkillIds,
-      shadowRequirementIds: permanent ? [] : parsed.rule.shadowRequirementIds,
-      exclusiveWithIds: permanent ? [] : parsed.rule.exclusiveWithIds.filter((other) => !isGalvanized(state, other)),
+      requiredSkillIds: independent ? [] : parsed.rule.requiredSkillIds,
+      shadowRequirementIds: independent ? [] : parsed.rule.shadowRequirementIds,
+      exclusiveWithIds: isGalvanized(state, id) ? [] : parsed.rule.exclusiveWithIds.filter((other) => !isGalvanized(state, other)),
     }
     rules.push(rule)
     pending.push(...rule.requiredSkillIds, ...rule.shadowRequirementIds)

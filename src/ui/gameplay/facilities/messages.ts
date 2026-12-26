@@ -684,6 +684,16 @@ export const basicFacilityMessages = defineMessages({
     defaultMessage: 'Fragments',
     description: 'Current Skill Fragment input in a facility formula.',
   },
+  fragmentAssembly: {
+    id: 'dyson.facilities.details.formula.fragment-assembly',
+    defaultMessage: 'With at least {threshold} Fragments assigned, all Facilities produce {factor}× as much.',
+    description: 'Actual Fragment Assembly threshold and multiplier after augments.',
+  },
+  rapidTerraforming: {
+    id: 'dyson.facilities.details.formula.rapid-terraforming',
+    defaultMessage: 'Generate 2 Planets per second per assigned Fragment.',
+    description: 'Terraforming Protocols when Rapid Colonisation is assigned.',
+  },
   assignedSkillPoints: {
     id: 'dyson.facilities.details.formula.assigned-skill-points',
     defaultMessage: 'Unspent Skill Points',

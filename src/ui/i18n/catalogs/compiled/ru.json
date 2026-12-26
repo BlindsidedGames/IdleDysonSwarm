@@ -503,6 +503,12 @@
       "value": "Не удалось сохранить перезапуск. Текущий цикл сохранён. Попробуйте снова."
     }
   ],
+  "challenges.fragmentsRequired": [
+    {
+      "type": 0,
+      "value": "Откройте «Фрагменты» на вкладке «Квант»."
+    }
+  ],
   "challenges.galvanizers": [
     {
       "type": 0,
@@ -558,7 +564,7 @@
   "challenges.help.permanent": [
     {
       "type": 0,
-      "value": "Расколотые базовые навыки остаются активными. Усиления используют очки навыков и сбрасываются как обычно."
+      "value": "Расколотые навыки остаются активными, если их не запрещает испытание. Усиления используют очки навыков и сбрасываются как обычно."
     }
   ],
   "challenges.help.rewards": [
@@ -775,6 +781,12 @@
       "value": "Не тратьте Время вне игры."
     }
   ],
+  "challenges.rule.shattered": [
+    {
+      "type": 0,
+      "value": "Действуют только фрагменты и их усиления. Базовые фрагменты не требуют других навыков. Остальные расколотые навыки вернутся после испытания."
+    }
+  ],
   "challenges.rule.shortCircuit": [
     {
       "type": 0,
@@ -791,6 +803,18 @@
     {
       "type": 0,
       "value": "Покупки исследований отключены."
+    }
+  ],
+  "challenges.shattered": [
+    {
+      "type": 0,
+      "value": "Вдребезги"
+    }
+  ],
+  "challenges.shattered.description": [
+    {
+      "type": 0,
+      "value": "Завершите квантовый цикл только с фрагментами и их усилениями. Базовые фрагменты не требуют других навыков. Остальные расколотые навыки вернутся после испытания."
     }
   ],
   "challenges.shortCircuit": [
@@ -1685,6 +1709,12 @@
       "value": "Усиливает бонусы SRS к деньгам и скорости открытий на 50%, с учётом «Звёздная память»."
     }
   ],
+  "discovery.skill.governmentFunding.effect": [
+    {
+      "type": 0,
+      "value": "+10% к скорости открытий."
+    }
+  ],
   "discovery.skill.idleSpaceFlight.effect": [
     {
       "type": 0,
@@ -1803,6 +1833,12 @@
     {
       "type": 0,
       "value": "+100% к скорости зарядки SRS, усиливается «Звёздная память». Бонусы складываются."
+    }
+  ],
+  "discovery.skill.researchGrants.effect": [
+    {
+      "type": 0,
+      "value": "+5% к скорости открытий за каждый назначенный фрагмент."
     }
   ],
   "discovery.skill.scientificDominance.effect": [
@@ -2557,6 +2593,28 @@
       "value": "Время с момента назначения"
     }
   ],
+  "dyson.facilities.details.formula.fragment-assembly": [
+    {
+      "type": 0,
+      "value": "Если назначено хотя бы "
+    },
+    {
+      "type": 1,
+      "value": "threshold"
+    },
+    {
+      "type": 0,
+      "value": " фрагм., производство всех сооружений увеличивается в "
+    },
+    {
+      "type": 1,
+      "value": "factor"
+    },
+    {
+      "type": 0,
+      "value": " раз."
+    }
+  ],
   "dyson.facilities.details.formula.fragments": [
     {
       "type": 0,
@@ -2597,6 +2655,12 @@
     {
       "type": 0,
       "value": "Панелей в секунду"
+    }
+  ],
+  "dyson.facilities.details.formula.rapid-terraforming": [
+    {
+      "type": 0,
+      "value": "Создаёт 2 планеты в секунду за каждый назначенный фрагмент."
     }
   ],
   "dyson.facilities.details.formula.replaced-by": [
@@ -6776,7 +6840,7 @@
   "quantum.upgrade.fragments.description": [
     {
       "type": 0,
-      "value": "Открывает навыки Фрагментов, которые усиливаются с каждым купленным фрагментом."
+      "value": "Открывает навыки фрагментов и испытание «Вдребезги». Назначенные фрагменты и их усиления укрепляют друг друга."
     }
   ],
   "quantum.upgrade.fragments.title": [
@@ -10819,6 +10883,42 @@
       "value": "Отмена"
     }
   ],
+  "skills.cashScience.appliedScience.description": [
+    {
+      "type": 0,
+      "value": "К инструкции прилагались схемы."
+    }
+  ],
+  "skills.cashScience.appliedScience.effect": [
+    {
+      "type": 0,
+      "value": "+50% к скорости «Ручной сборки», пока назначен навык «Работать с умом». Складывается с бонусом «Оплаты сверхурочных»."
+    }
+  ],
+  "skills.cashScience.appliedScience.name": [
+    {
+      "type": 0,
+      "value": "Прикладная наука"
+    }
+  ],
+  "skills.cashScience.paidOvertime.description": [
+    {
+      "type": 0,
+      "value": "Боты создали профсоюз."
+    }
+  ],
+  "skills.cashScience.paidOvertime.effect": [
+    {
+      "type": 0,
+      "value": "+50% к скорости «Ручной сборки». Складывается с бонусом «Прикладной науки»."
+    }
+  ],
+  "skills.cashScience.paidOvertime.name": [
+    {
+      "type": 0,
+      "value": "Оплата сверхурочных"
+    }
+  ],
   "skills.centre-tree": [
     {
       "type": 0,
@@ -10891,12 +10991,45 @@
       "value": "Стоимость: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": " (очки навыков)"
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очко навыка"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очка навыка"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очков навыка"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.create-export": [
@@ -10993,6 +11126,240 @@
     {
       "type": 0,
       "value": ")"
+    }
+  ],
+  "skills.fragments.completePicture.description": [
+    {
+      "type": 0,
+      "value": "Так вот что было нарисовано на коробке!"
+    }
+  ],
+  "skills.fragments.completePicture.effect": [
+    {
+      "type": 0,
+      "value": "Если назначены все 7 базовых фрагментов, «Сборка фрагментов» умножает производство на 6 вместо 3."
+    }
+  ],
+  "skills.fragments.completePicture.name": [
+    {
+      "type": 0,
+      "value": "Полная картина"
+    }
+  ],
+  "skills.fragments.compoundInterest.description": [
+    {
+      "type": 0,
+      "value": "Даже проценты приносят проценты."
+    }
+  ],
+  "skills.fragments.compoundInterest.effect": [
+    {
+      "type": 0,
+      "value": "Каждые 4 назначенных фрагмента удваивают производство денег."
+    }
+  ],
+  "skills.fragments.compoundInterest.name": [
+    {
+      "type": 0,
+      "value": "Сложные проценты"
+    }
+  ],
+  "skills.fragments.coveredLifetime": [
+    {
+      "type": 0,
+      "value": "+10 с к сроку службы панелей. Каждый следующий назначенный фрагмент удваивает этот бонус."
+    }
+  ],
+  "skills.fragments.extendedCoverage.description": [
+    {
+      "type": 0,
+      "value": "Действует, пока не погаснет солнце."
+    }
+  ],
+  "skills.fragments.extendedCoverage.effect": [
+    {
+      "type": 0,
+      "value": "Удваивает прибавку ко времени жизни панелей от «Гарантии на панели»."
+    }
+  ],
+  "skills.fragments.extendedCoverage.name": [
+    {
+      "type": 0,
+      "value": "Расширенная гарантия"
+    }
+  ],
+  "skills.fragments.governmentFunding.description": [
+    {
+      "type": 0,
+      "value": "Грант покрывает всё, кроме бумажной волокиты."
+    }
+  ],
+  "skills.fragments.governmentFunding.effect": [
+    {
+      "type": 0,
+      "value": "Дополнительно производите науку в размере 10% от производства денег."
+    }
+  ],
+  "skills.fragments.governmentFunding.name": [
+    {
+      "type": 0,
+      "value": "Госфинансирование"
+    }
+  ],
+  "skills.fragments.industrialExpansion.description": [
+    {
+      "type": 0,
+      "value": "Каждому новому миру нужно где-то хранить файлы."
+    }
+  ],
+  "skills.fragments.industrialExpansion.effect": [
+    {
+      "type": 0,
+      "value": "Создаёт 1 центр обработки данных в секунду за каждый назначенный фрагмент."
+    }
+  ],
+  "skills.fragments.industrialExpansion.name": [
+    {
+      "type": 0,
+      "value": "Развитие промышленности"
+    }
+  ],
+  "skills.fragments.insuranceClaim.description": [
+    {
+      "type": 0,
+      "value": "Сохраните чек. И все остальные тоже."
+    }
+  ],
+  "skills.fragments.insuranceClaim.effect": [
+    {
+      "type": 0,
+      "value": "За каждый назначенный фрагмент каждая распавшаяся панель засчитывается как ещё одна панель."
+    }
+  ],
+  "skills.fragments.insuranceClaim.name": [
+    {
+      "type": 0,
+      "value": "Страховой случай"
+    }
+  ],
+  "skills.fragments.missingPieces.description": [
+    {
+      "type": 0,
+      "value": "Вы нашли угловую деталь."
+    }
+  ],
+  "skills.fragments.missingPieces.effect": [
+    {
+      "type": 0,
+      "value": "«Сборка фрагментов» активируется при 3 назначенных фрагментах вместо 5."
+    }
+  ],
+  "skills.fragments.missingPieces.name": [
+    {
+      "type": 0,
+      "value": "Недостающие детали"
+    }
+  ],
+  "skills.fragments.parallelLines.description": [
+    {
+      "type": 0,
+      "value": "Две линии. А очереди всё нет."
+    }
+  ],
+  "skills.fragments.parallelLines.effect": [
+    {
+      "type": 0,
+      "value": "Удваивает производство сборочных линий."
+    }
+  ],
+  "skills.fragments.parallelLines.name": [
+    {
+      "type": 0,
+      "value": "Параллельные линии"
+    }
+  ],
+  "skills.fragments.peerReview.description": [
+    {
+      "type": 0,
+      "value": "Два учёных проверили расчёты. Оба хотят стать соавторами."
+    }
+  ],
+  "skills.fragments.peerReview.effect": [
+    {
+      "type": 0,
+      "value": "Удваивает бонус «Регулируемой академии»."
+    }
+  ],
+  "skills.fragments.peerReview.name": [
+    {
+      "type": 0,
+      "value": "Рецензирование"
+    }
+  ],
+  "skills.fragments.rapidColonisation.description": [
+    {
+      "type": 0,
+      "value": "Требуется сборка. Дважды."
+    }
+  ],
+  "skills.fragments.rapidColonisation.effect": [
+    {
+      "type": 0,
+      "value": "Удваивает число планет, создаваемых «Протоколами терраформирования»."
+    }
+  ],
+  "skills.fragments.rapidColonisation.name": [
+    {
+      "type": 0,
+      "value": "Быстрая колонизация"
+    }
+  ],
+  "skills.fragments.researchGrants.description": [
+    {
+      "type": 0,
+      "value": "К заявке на финансирование прилагался очень убедительный график."
+    }
+  ],
+  "skills.fragments.researchGrants.effect": [
+    {
+      "type": 0,
+      "value": "+50% к производству науки за каждый назначенный фрагмент."
+    }
+  ],
+  "skills.fragments.researchGrants.name": [
+    {
+      "type": 0,
+      "value": "Научные гранты"
+    }
+  ],
+  "skills.fragments.reviewedBoosts": [
+    {
+      "type": 0,
+      "value": "Базовые бонусы денег и науки увеличиваются на 40% и ещё на 20% за каждый следующий назначенный фрагмент."
+    }
+  ],
+  "skills.fragments.reviewedDiscovery": [
+    {
+      "type": 0,
+      "value": "Бонус производства от открытий увеличивается на 40% и ещё на 20% за каждый следующий назначенный фрагмент."
+    }
+  ],
+  "skills.fragments.sharedBlueprints.description": [
+    {
+      "type": 0,
+      "value": "Менеджеры наконец-то прочитали инструкцию."
+    }
+  ],
+  "skills.fragments.sharedBlueprints.effect": [
+    {
+      "type": 0,
+      "value": "ИИ-менеджеры получают половину бонуса «Прогрессивной сборки» (+25% за каждый фрагмент)."
+    }
+  ],
+  "skills.fragments.sharedBlueprints.name": [
+    {
+      "type": 0,
+      "value": "Общие чертежи"
     }
   ],
   "skills.galvAlgorithms": [
@@ -11386,7 +11753,15 @@
   "skills.manualLabour.handAssembly.effect": [
     {
       "type": 0,
-      "value": "Создавайте ботов каждые 0,2 секунды без ИИ-менеджера. Базовый выход: (завершённые ручные сборки + 1)^5, максимум 10^17 ботов за активацию. Сохраняет ручное создание сборочных линий. Работа сбрасывается при Бесконечности."
+      "value": "За одно нажатие выполняются две ручные сборки ("
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " за игровую секунду). ИИ-менеджер не нужен. Каждая даёт (число предыдущих сборок + 1)^5 базовых ботов, максимум 10^17. Сборочные линии по-прежнему можно создавать вручную. Счётчик сбрасывается при Бесконечности."
     }
   ],
   "skills.manualLabour.handAssembly.name": [
@@ -13687,10 +14062,22 @@
       "value": "Наука"
     }
   ],
+  "skills.production.decayCredit": [
+    {
+      "type": 0,
+      "value": "Множитель распада"
+    }
+  ],
   "skills.production.gathererCommunity": [
     {
       "type": 0,
       "value": "Собиратели: Сообщество"
+    }
+  ],
+  "skills.production.handAssemblyWork": [
+    {
+      "type": 0,
+      "value": "Ручные сборки"
     }
   ],
   "skills.production.hunterCommunity": [
@@ -13771,12 +14158,45 @@
       "value": "Назначить навык. Стоимость: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": " (очки навыков)"
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очко навыка"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очка навыка"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очков навыка"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.purchase-point-impact": [
@@ -13785,12 +14205,45 @@
       "value": "Стоимость: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": " (очки навыков)"
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очко навыка"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очка навыка"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очков навыка"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.queued": [
@@ -13808,29 +14261,95 @@
   "skills.refund-point-action": [
     {
       "type": 0,
-      "value": "Отменить назначение навыка. Будет возвращено очков навыка: "
+      "value": "Отменить назначение навыка. Возврат: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очко навыка"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очка навыка"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очков навыка"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.refund-point-impact": [
     {
       "type": 0,
-      "value": "Будет возвращено очков навыка: "
+      "value": "Возврат: "
     },
     {
-      "type": 1,
-      "value": "value"
-    },
-    {
-      "type": 0,
-      "value": "."
+      "type": 6,
+      "value": "value",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очко навыка"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очка навыка"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " очков навыка"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "skills.region": [
@@ -14316,7 +14835,7 @@
   "skills.subskills-help": [
     {
       "type": 0,
-      "value": "Каждое стоит 1 очко навыка; можно выбрать все три. Флажки добавляют их в набор. Усиления сбрасываются и возвращают очки по обычным правилам."
+      "value": "Назначайте усиления за очки навыков. Установите флажок, чтобы добавить усиление в набор."
     }
   ],
   "skills.supernova-restoration-quote": [
@@ -19829,7 +20348,7 @@
     },
     {
       "type": 0,
-      "value": ", а с некоторых механически зависимых навыков нельзя снять назначение и вернуть очки навыка."
+      "value": ", а с некоторых механически зависимых навыков нельзя снять назначение и вернуть очки навыка. Расколите любой из семи навыков фрагментов, чтобы открыть два усиления. Каждое назначенное усиление в этих ветках считается фрагментом."
     }
   ],
   "wiki.skills.overview-title": [

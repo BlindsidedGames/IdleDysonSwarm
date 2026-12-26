@@ -7,6 +7,8 @@ export const CASH_SCIENCE_SUBSKILLS = Object.freeze({
   lifetime: 'subskill.cashScience.lifetime',
   decay: 'subskill.cashScience.decay',
   production: 'subskill.cashScience.production',
+  paidOvertime: 'subskill.cashScience.paidOvertime',
+  appliedScience: 'subskill.cashScience.appliedScience',
 } as const)
 
 export const SRS_AUGMENTS = Object.freeze({
@@ -57,6 +59,36 @@ export const SWARM_AUGMENT_DEFINITIONS = Object.freeze([
   ['compoundFragments', 'productionScaling', 3], ['reductiveScaling', 'productionScaling', 3],
 ] as const)
 
+export const FRAGMENT_AUGMENTS = Object.freeze({
+  parallelLines: 'subskill.fragments.parallelLines',
+  sharedBlueprints: 'subskill.fragments.sharedBlueprints',
+  compoundInterest: 'subskill.fragments.compoundInterest',
+  governmentFunding: 'subskill.fragments.governmentFunding',
+  extendedCoverage: 'subskill.fragments.extendedCoverage',
+  insuranceClaim: 'subskill.fragments.insuranceClaim',
+  peerReview: 'subskill.fragments.peerReview',
+  researchGrants: 'subskill.fragments.researchGrants',
+  rapidColonisation: 'subskill.fragments.rapidColonisation',
+  industrialExpansion: 'subskill.fragments.industrialExpansion',
+  missingPieces: 'subskill.fragments.missingPieces',
+  completePicture: 'subskill.fragments.completePicture',
+} as const)
+
+const FRAGMENT_AUGMENT_DEFINITIONS = [
+  ['parallelLines', 'progressiveAssembly', 2],
+  ['sharedBlueprints', 'progressiveAssembly', 1],
+  ['compoundInterest', 'monetaryPolicy', 2],
+  ['governmentFunding', 'monetaryPolicy', 1],
+  ['extendedCoverage', 'panelWarranty', 2],
+  ['insuranceClaim', 'panelWarranty', 1],
+  ['peerReview', 'regulatedAcademia', 2],
+  ['researchGrants', 'regulatedAcademia', 1],
+  ['rapidColonisation', 'terraformingProtocols', 2],
+  ['industrialExpansion', 'terraformingProtocols', 2],
+  ['missingPieces', 'fragmentAssembly', 1],
+  ['completePicture', 'fragmentAssembly', 3],
+] as const
+
 export interface SkillAugmentDefinition {
   readonly id: string
   readonly parentSkillId: string
@@ -68,7 +100,11 @@ export interface SkillAugmentDefinition {
 export const SKILL_AUGMENTS: readonly SkillAugmentDefinition[] = Object.freeze(
   [...MANUAL_FACILITY_AUGMENTS.map(({ id }, index) => ({
     id, parentSkillId: 'manualLabour', cost: 1, requiredSkillIds: [index === 0 ? 'manualLabour' : MANUAL_FACILITY_AUGMENTS[index - 1].id],
-  })), ...SWARM_AUGMENT_DEFINITIONS.map(([key, parentSkillId, cost]) => ({ id: SWARM_AUGMENTS[key], parentSkillId, cost, requiredSkillIds: [parentSkillId], fragment: parentSkillId === 'productionScaling' })), ...Object.values(MANUAL_LABOUR_AUGMENTS).map(id => Object.freeze({
+  })), ...SWARM_AUGMENT_DEFINITIONS.map(([key, parentSkillId, cost]) => ({ id: SWARM_AUGMENTS[key], parentSkillId, cost, requiredSkillIds: [parentSkillId], fragment: parentSkillId === 'productionScaling' })),
+  ...FRAGMENT_AUGMENT_DEFINITIONS.map(([key, parentSkillId, cost]) => ({
+    id: FRAGMENT_AUGMENTS[key], parentSkillId, cost, requiredSkillIds: [parentSkillId], fragment: true,
+  })),
+  ...Object.values(MANUAL_LABOUR_AUGMENTS).map(id => Object.freeze({
     id, parentSkillId: 'manualLabour', cost: 1, requiredSkillIds: Object.freeze(id === MANUAL_LABOUR_AUGMENTS.handAssembly ? ['manualLabour'] : [MANUAL_LABOUR_AUGMENTS.handAssembly]),
   })), ...Object.values(CASH_SCIENCE_SUBSKILLS).map((id) => Object.freeze({
     id,
@@ -89,8 +125,18 @@ export const SKILL_AUGMENTS: readonly SkillAugmentDefinition[] = Object.freeze(
   }))],
 )
 
+export const AUGMENT_BY_ID: ReadonlyMap<string, SkillAugmentDefinition> = new Map(
+  SKILL_AUGMENTS.map(augment => [augment.id, augment]),
+)
+const augmentsByParent = new Map<string, SkillAugmentDefinition[]>()
+for (const augment of SKILL_AUGMENTS) {
+  const group = augmentsByParent.get(augment.parentSkillId)
+  if (group) group.push(augment)
+  else augmentsByParent.set(augment.parentSkillId, [augment])
+}
+
 export function skillAugments(parentSkillId: string): readonly SkillAugmentDefinition[] {
-  return SKILL_AUGMENTS.filter((augment) => augment.parentSkillId === parentSkillId)
+  return augmentsByParent.get(parentSkillId) ?? []
 }
 
 export const SUBSKILL_ASSETS: readonly RuntimeGameAsset[] = Object.freeze(
@@ -107,11 +153,11 @@ export const SUBSKILL_ASSETS: readonly RuntimeGameAsset[] = Object.freeze(
 )
 
 export function isSubskill(id: string): boolean {
-  return SUBSKILL_ASSETS.some((asset) => asset.id === id)
+  return AUGMENT_BY_ID.has(id)
 }
 
 export function isSubskillUnlocked(state: Readonly<CanonicalGameStateV1>, id: string): boolean {
-  const augment = SKILL_AUGMENTS.find((definition) => definition.id === id)
+  const augment = AUGMENT_BY_ID.get(id)
   return augment !== undefined && isGalvanized(state, augment.parentSkillId)
 }
 

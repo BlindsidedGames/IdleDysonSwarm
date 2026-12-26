@@ -651,7 +651,8 @@ function ReadyDysonSliceContent({
     preset: 'early',
   })
   const wikiTopicRef = useRef<WikiCategoryId>('bots')
-  const skillTreeViewRef = useRef<SkillTreeViewState | null>(null)
+  const treeLayout = snapshot.gameplay.progression.challenges?.active === 'shattered' ? 'fragments' : 'normal'
+  const skillTreeViewRef = useRef<Partial<Record<typeof treeLayout, SkillTreeViewState>>>({})
   const rememberDebugDraft = useCallback(
     (draft: Readonly<DebugSurfaceDraft>) => {
       debugDraftRef.current = { ...draft }
@@ -663,9 +664,9 @@ function ReadyDysonSliceContent({
   }, [])
   const rememberSkillTreeView = useCallback(
     (view: SkillTreeViewState) => {
-      skillTreeViewRef.current = view
+      skillTreeViewRef.current[treeLayout] = view
     },
-    [],
+    [treeLayout],
   )
   const storeVisible =
     releasePlatformServices !== undefined
@@ -1635,6 +1636,8 @@ function ReadyDysonSliceContent({
                       }
                     >
                       <SkillsSurface
+                        key={treeLayout}
+                        shattered={treeLayout === 'fragments'}
                         gameSpeed={gameSpeed}
                         discoveryUnlocked={discoveryUnlocked}
                         realityTranscendenceUnlocked={!!transcendedReality}
@@ -1701,7 +1704,7 @@ function ReadyDysonSliceContent({
                         }
                         presetActions={presetActions}
                         dispatchPlayer={dispatchPlayer}
-                        initialTreeView={skillTreeViewRef.current}
+                        initialTreeView={skillTreeViewRef.current[treeLayout]}
                         onTreeViewChange={rememberSkillTreeView}
                       />
                     </Suspense>
@@ -1713,6 +1716,7 @@ function ReadyDysonSliceContent({
                     content: <div className="challenges-surface">
                       {gameplay.progression.challenges && <InfinityChallenges
                         progress={gameplay.progression.challenges}
+                        fragmentsUnlocked={quantumUnlocks.fragments}
                         goalStage={gameplay.progression.dyson.goalStage}
                         developmentVisible={allTabsUnlocked}
                         overflowReached={gameplay.progression.infinity.botCapTransitionPending}

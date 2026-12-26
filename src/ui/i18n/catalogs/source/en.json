@@ -262,6 +262,9 @@
   "challenges.failure": {
     "defaultMessage": "The restart could not be saved. Your current run has been kept. Try again."
   },
+  "challenges.fragmentsRequired": {
+    "defaultMessage": "Unlock Fragments in Quantum."
+  },
   "challenges.galvanizers": {
     "defaultMessage": "Catalysts: {value}"
   },
@@ -287,7 +290,7 @@
     "defaultMessage": "Complete a Quantum run without facility purchases or Tinkering. Start with one Assembly Line; passive facility generation works normally."
   },
   "challenges.help.permanent": {
-    "defaultMessage": "Fractured base skills stay active. Augments use Skill Points and reset normally."
+    "defaultMessage": "Fractured skills stay active unless the challenge excludes them. Augments use Skill Points and reset normally."
   },
   "challenges.help.rewards": {
     "defaultMessage": "Catalysts are awarded on the first completion. Replay to improve your best time."
@@ -388,6 +391,9 @@
   "challenges.rule.presentDay": {
     "defaultMessage": "Spend no Offline Time."
   },
+  "challenges.rule.shattered": {
+    "defaultMessage": "Only Fragments and their augments work. Base Fragments need no prerequisites. Other Fractured skills return afterwards."
+  },
   "challenges.rule.shortCircuit": {
     "defaultMessage": "Panel lifetime fixed at 2 seconds."
   },
@@ -396,6 +402,12 @@
   },
   "challenges.rule.trial": {
     "defaultMessage": "Research purchases disabled."
+  },
+  "challenges.shattered": {
+    "defaultMessage": "Shattered"
+  },
+  "challenges.shattered.description": {
+    "defaultMessage": "Complete a Quantum run with only Fragment skills and their augments. Base Fragments need no prerequisites. Other Fractured skills return after the challenge."
   },
   "challenges.shortCircuit": {
     "defaultMessage": "Short Circuit"
@@ -836,6 +848,9 @@
   "discovery.skill.focusedBeam.effect": {
     "defaultMessage": "Enhances SRS’s Cash bonus and Discovery-speed bonus by 50%, scaled by Stellar Memory."
   },
+  "discovery.skill.governmentFunding.effect": {
+    "defaultMessage": "+10% Discovery speed."
+  },
   "discovery.skill.idleSpaceFlight.effect": {
     "defaultMessage": "+10 × log10(1 + active panels / 100,000,000)% Discovery speed, up to +200%. Bonuses are additive."
   },
@@ -895,6 +910,9 @@
   },
   "discovery.skill.researchConversion.effect": {
     "defaultMessage": "+100% SRS charging speed, enhanced by Stellar Memory. Bonuses are additive."
+  },
+  "discovery.skill.researchGrants.effect": {
+    "defaultMessage": "+5% Discovery speed per assigned Fragment."
   },
   "discovery.skill.scientificDominance.effect": {
     "defaultMessage": "+100% Discovery speed; quarters Cash unless Fractured. Bonuses are additive."
@@ -1188,6 +1206,10 @@
     "defaultMessage": "Elapsed assigned time",
     "description": "Elapsed time since assigning a timed Skill."
   },
+  "dyson.facilities.details.formula.fragment-assembly": {
+    "defaultMessage": "With at least {threshold} Fragments assigned, all Facilities produce {factor}× as much.",
+    "description": "Actual Fragment Assembly threshold and multiplier after augments."
+  },
   "dyson.facilities.details.formula.fragments": {
     "defaultMessage": "Fragments",
     "description": "Current Skill Fragment input in a facility formula."
@@ -1215,6 +1237,10 @@
   "dyson.facilities.details.formula.panels-per-second": {
     "defaultMessage": "Panels per second",
     "description": "Current panel production input in a formula."
+  },
+  "dyson.facilities.details.formula.rapid-terraforming": {
+    "defaultMessage": "Generate 2 Planets per second per assigned Fragment.",
+    "description": "Terraforming Protocols when Rapid Colonisation is assigned."
   },
   "dyson.facilities.details.formula.replaced-by": {
     "defaultMessage": "Replaced by {skill}",
@@ -2971,8 +2997,8 @@
     "description": "Unity Quantum upgrade title."
   },
   "quantum.upgrade.fragments.description": {
-    "defaultMessage": "Unlock Fragment Skills, which gain power with each fragment purchased.",
-    "description": "Unity Quantum upgrade description."
+    "defaultMessage": "Unlock Fragment skills and the Shattered challenge. Assigned Fragments and their augments strengthen each other.",
+    "description": "Quantum upgrade that unlocks the Fragment skill group and its challenge."
   },
   "quantum.upgrade.fragments.title": {
     "defaultMessage": "Fragments",
@@ -5092,6 +5118,24 @@
     "defaultMessage": "Cancel",
     "description": "Button label for cancelling a pending Skills action."
   },
+  "skills.cashScience.appliedScience.description": {
+    "defaultMessage": "The instructions came with diagrams."
+  },
+  "skills.cashScience.appliedScience.effect": {
+    "defaultMessage": "Increase Hand Assembly speed by 50% while Working Smarter is assigned. Stacks additively with Paid Overtime."
+  },
+  "skills.cashScience.appliedScience.name": {
+    "defaultMessage": "Applied Science"
+  },
+  "skills.cashScience.paidOvertime.description": {
+    "defaultMessage": "The bots have unionised."
+  },
+  "skills.cashScience.paidOvertime.effect": {
+    "defaultMessage": "Increase Hand Assembly speed by 50%. Stacks additively with Applied Science."
+  },
+  "skills.cashScience.paidOvertime.name": {
+    "defaultMessage": "Paid Overtime"
+  },
   "skills.centre-tree": {
     "defaultMessage": "Centre on starting skill",
     "description": "Accessible label for centring the view on the first skill."
@@ -5137,7 +5181,7 @@
     "description": "Clipboard failure feedback; the preset export text remains selected for manual copying."
   },
   "skills.cost": {
-    "defaultMessage": "Cost: {value} Skill Points",
+    "defaultMessage": "Cost: {value, plural, one {# Skill Point} few {# Skill Points} other {# Skill Points}}",
     "description": "Skill-point cost displayed in the selected skill details."
   },
   "skills.create-export": {
@@ -5187,6 +5231,123 @@
   "skills.fragments-context": {
     "defaultMessage": "Fragments owned: {value} ({delta})",
     "description": "Skill fragment total and its recent change shown in skill details."
+  },
+  "skills.fragments.completePicture.description": {
+    "defaultMessage": "So that’s what the box was supposed to look like."
+  },
+  "skills.fragments.completePicture.effect": {
+    "defaultMessage": "With all 7 base Fragments assigned, Fragment Assembly gives 6× production instead of 3×."
+  },
+  "skills.fragments.completePicture.name": {
+    "defaultMessage": "Complete Picture"
+  },
+  "skills.fragments.compoundInterest.description": {
+    "defaultMessage": "Even the interest earns interest."
+  },
+  "skills.fragments.compoundInterest.effect": {
+    "defaultMessage": "Double Cash production for every 4 assigned Fragments."
+  },
+  "skills.fragments.compoundInterest.name": {
+    "defaultMessage": "Compound Interest"
+  },
+  "skills.fragments.coveredLifetime": {
+    "defaultMessage": "+10s Panel Lifetime. Each additional assigned Fragment doubles this bonus."
+  },
+  "skills.fragments.extendedCoverage.description": {
+    "defaultMessage": "Valid until the sun goes out."
+  },
+  "skills.fragments.extendedCoverage.effect": {
+    "defaultMessage": "Double the extra Panel Lifetime from Panel Warranty."
+  },
+  "skills.fragments.extendedCoverage.name": {
+    "defaultMessage": "Extended Coverage"
+  },
+  "skills.fragments.governmentFunding.description": {
+    "defaultMessage": "The grant covers everything except the paperwork."
+  },
+  "skills.fragments.governmentFunding.effect": {
+    "defaultMessage": "Gain 10% of Cash production as extra Science."
+  },
+  "skills.fragments.governmentFunding.name": {
+    "defaultMessage": "Government Funding"
+  },
+  "skills.fragments.industrialExpansion.description": {
+    "defaultMessage": "Every new world needs somewhere to keep its files."
+  },
+  "skills.fragments.industrialExpansion.effect": {
+    "defaultMessage": "Generate 1 Data Center per second per assigned Fragment."
+  },
+  "skills.fragments.industrialExpansion.name": {
+    "defaultMessage": "Industrial Expansion"
+  },
+  "skills.fragments.insuranceClaim.description": {
+    "defaultMessage": "Keep the receipt. All of them."
+  },
+  "skills.fragments.insuranceClaim.effect": {
+    "defaultMessage": "Each decayed panel counts as 1 extra panel per assigned Fragment."
+  },
+  "skills.fragments.insuranceClaim.name": {
+    "defaultMessage": "Insurance Claim"
+  },
+  "skills.fragments.missingPieces.description": {
+    "defaultMessage": "You found a corner piece."
+  },
+  "skills.fragments.missingPieces.effect": {
+    "defaultMessage": "Fragment Assembly activates at 3 assigned Fragments instead of 5."
+  },
+  "skills.fragments.missingPieces.name": {
+    "defaultMessage": "Missing Pieces"
+  },
+  "skills.fragments.parallelLines.description": {
+    "defaultMessage": "Two lines. Still no queue."
+  },
+  "skills.fragments.parallelLines.effect": {
+    "defaultMessage": "Double Assembly Line production."
+  },
+  "skills.fragments.parallelLines.name": {
+    "defaultMessage": "Parallel Lines"
+  },
+  "skills.fragments.peerReview.description": {
+    "defaultMessage": "Two scientists checked the maths. Both want credit."
+  },
+  "skills.fragments.peerReview.effect": {
+    "defaultMessage": "Double the bonus from Regulated Academia."
+  },
+  "skills.fragments.peerReview.name": {
+    "defaultMessage": "Peer Review"
+  },
+  "skills.fragments.rapidColonisation.description": {
+    "defaultMessage": "Some assembly required. Twice."
+  },
+  "skills.fragments.rapidColonisation.effect": {
+    "defaultMessage": "Double the Planets generated by Terraforming Protocols."
+  },
+  "skills.fragments.rapidColonisation.name": {
+    "defaultMessage": "Rapid Colonisation"
+  },
+  "skills.fragments.researchGrants.description": {
+    "defaultMessage": "Your budget proposal included a very convincing graph."
+  },
+  "skills.fragments.researchGrants.effect": {
+    "defaultMessage": "Gain +50% Science production per assigned Fragment."
+  },
+  "skills.fragments.researchGrants.name": {
+    "defaultMessage": "Research Grants"
+  },
+  "skills.fragments.reviewedBoosts": {
+    "defaultMessage": "Increase the base Cash and Science boosts by 40%, plus 20% per additional assigned Fragment."
+  },
+  "skills.fragments.reviewedDiscovery": {
+    "defaultMessage": "Enhance Discovery’s production bonus by 40%, plus 20% per additional assigned Fragment."
+  },
+  "skills.fragments.sharedBlueprints.description": {
+    "defaultMessage": "The managers finally read the manual."
+  },
+  "skills.fragments.sharedBlueprints.effect": {
+    "defaultMessage": "AI Managers gain half the Progressive Assembly bonus (+25% per Fragment)."
+  },
+  "skills.fragments.sharedBlueprints.name": {
+    "defaultMessage": "Shared Blueprints"
   },
   "skills.galvAlgorithms": {
     "defaultMessage": "Servers, AI Managers and Assembly Lines are 3× stronger.",
@@ -5357,7 +5518,7 @@
     "defaultMessage": "Factory optional. Fingers essential."
   },
   "skills.manualLabour.handAssembly.effect": {
-    "defaultMessage": "Build Bots every 0.2 seconds without an AI Manager. Base yield is (completed Hand Assemblies + 1)^5, capped at 100 quadrillion Bots per activation. Keeps Assembly Line tinkering. Work resets on Infinity."
+    "defaultMessage": "Complete two Hand Assemblies per activation ({rate} per game second). No AI Manager needed. Each gives (previous completions + 1)^5 base Bots, up to 100 quadrillion. Keeps Assembly Line tinkering. Work resets on Infinity."
   },
   "skills.manualLabour.handAssembly.name": {
     "defaultMessage": "Hand Assembly"
@@ -6793,8 +6954,14 @@
   "skills.production-science": {
     "defaultMessage": "Science"
   },
+  "skills.production.decayCredit": {
+    "defaultMessage": "Decay credit"
+  },
   "skills.production.gathererCommunity": {
     "defaultMessage": "Gatherers: Community"
+  },
+  "skills.production.handAssemblyWork": {
+    "defaultMessage": "Hand Assemblies"
   },
   "skills.production.hunterCommunity": {
     "defaultMessage": "Hunters: Community"
@@ -6834,11 +7001,11 @@
     "description": "Button label for spending skill points to assign a skill."
   },
   "skills.purchase-point-action": {
-    "defaultMessage": "Assign Skill. Will cost {value} Skill Points",
+    "defaultMessage": "Assign Skill. Will cost {value, plural, one {# Skill Point} few {# Skill Points} other {# Skill Points}}",
     "description": "Accessible label for assigning a skill with its exact skill-point cost."
   },
   "skills.purchase-point-impact": {
-    "defaultMessage": "Will cost {value} Skill Points",
+    "defaultMessage": "Will cost {value, plural, one {# Skill Point} few {# Skill Points} other {# Skill Points}}",
     "description": "Exact skill-point total that assigning the selected skill will spend."
   },
   "skills.queued": {
@@ -6850,11 +7017,11 @@
     "description": "Button label for refunding and unassigning an owned skill."
   },
   "skills.refund-point-action": {
-    "defaultMessage": "Unassign Skill. Will refund {value} Skill Points",
+    "defaultMessage": "Unassign Skill. Will refund {value, plural, one {# Skill Point} few {# Skill Points} other {# Skill Points}}",
     "description": "Accessible label for unassigning a skill with its canonical total skill-point refund."
   },
   "skills.refund-point-impact": {
-    "defaultMessage": "Will refund {value} Skill Points",
+    "defaultMessage": "Will refund {value, plural, one {# Skill Point} few {# Skill Points} other {# Skill Points}}",
     "description": "Canonical total skill points returned when unassigning the selected skill and any affected dependants."
   },
   "skills.region": {
@@ -7122,7 +7289,7 @@
     "description": "Fractured skill details interface."
   },
   "skills.subskills-help": {
-    "defaultMessage": "Each costs 1 Skill Point; you can take all three. Checkboxes add them to the preset. Augments reset and refund normally.",
+    "defaultMessage": "Assign augments with Skill Points. Check the box to include one in your preset.",
     "description": "Fractured skill details interface."
   },
   "skills.supernova-restoration-quote": {
@@ -9662,7 +9829,7 @@
     "description": "Heading for the visual Skill tree legend."
   },
   "wiki.skills.overview": {
-    "defaultMessage": "<value>Skill Points</value> are awarded by completing goals, with further sources unlocked later. The tree contains <value>104 skills</value> and <value>three exclusivity areas</value>, where choosing one skill disables its alternatives. <value>Fragment skills</value> grow with assigned <value>Fragments</value>, and some mechanically dependent skills cannot be refunded.",
+    "defaultMessage": "<value>Skill Points</value> are awarded by completing goals, with further sources unlocked later. The tree contains <value>104 skills</value> and <value>three exclusivity areas</value>, where choosing one skill disables its alternatives. <value>Fragment skills</value> grow with assigned <value>Fragments</value>, and some mechanically dependent skills cannot be refunded. Fracture any of the seven Fragment skills to unlock two augments. Each assigned augment in these branches counts as a Fragment.",
     "description": "Skill types explanation adapted from the Unity WikiContent prefab."
   },
   "wiki.skills.overview-title": {

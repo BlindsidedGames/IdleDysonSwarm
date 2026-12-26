@@ -1,8 +1,9 @@
 import { realTimeRate } from '../effectiveSpeed'
 import { stellarTechnicalMessages, stellarDiscoveryObliterationMessage, stellarFracturedMessages, stellarFracturedDiscoveryObliterationMessage, stellarOutputBonusMessages } from '../skills/stellarMessages'
 import { tinkerMessages } from '../tinker/messages'
-import { SWARM_AUGMENTS } from '../../../simulation/skillSubskills'
+import { FRAGMENT_AUGMENTS, SWARM_AUGMENTS } from '../../../simulation/skillSubskills'
 import { swarmAugmentPresentation } from '../skills/swarmMessages'
+import { fragmentAugmentPresentation } from '../skills/fragmentMessages'
 import { resolveGalaxiesEngulfed } from '../../../simulation/stellarArithmetic'
 import { multiplyContinuous } from '../../../simulation/numeric'
 import { galvanizedEffectMessages } from '../skills/galvanizedEffectMessages'
@@ -696,6 +697,7 @@ function EffectRow({ locale, contribution, icon, name, description }: { readonly
             <DynamicSourceFormula
               locale={locale}
               calculation={contribution.calculation}
+              symbol={operationSymbol(contribution.operation)}
               result={contribution.value}
             />
           ) : (
@@ -716,10 +718,12 @@ type SourceCalculation = NonNullable<FacilityContribution['calculation']>
 function DynamicSourceFormula({
   locale,
   calculation,
+  symbol,
   result,
 }: {
   readonly locale: EnabledLocale
   readonly calculation: SourceCalculation
+  readonly symbol: string
   readonly result: number
 }) {
   const intl = useIntl()
@@ -741,6 +745,24 @@ function DynamicSourceFormula({
   )
   let lines: ReactNode[]
   switch (calculation.kind) {
+    case 'fragment-assembly': {
+      const met = calculation.fragments >= calculation.threshold
+      lines = [
+        <FormulaLine key="input" label={intl.formatMessage(messages.fragments)} value={number(calculation.fragments)} />,
+        <FormulaLine key="threshold" label={`${number(calculation.fragments)} ${met ? '≥' : '<'} ${number(calculation.threshold)}`} value={`×${number(result)}`} active={met} />,
+      ]
+      break
+    }
+    case 'fragment-production': {
+      const fragments = number(calculation.fragments)
+      lines = [<FormulaLine key="input" label={intl.formatMessage(messages.fragments)} value={fragments} />]
+      if (calculation.effectId === FRAGMENT_AUGMENTS.sharedBlueprints) {
+        lines.push(<FormulaLine key="bonus" label={`1 + 25% × ${fragments}`} value={number(result)} />)
+      } else if (calculation.effectId === 'terraformingProtocols' && calculation.rapidColonisation) {
+        lines.push(skillLine(FRAGMENT_AUGMENTS.rapidColonisation, true, `${fragments} × 2`))
+      }
+      break
+    }
     case 'scientific-planets': {
       let current = calculation.researchers > 1
         ? Math.log10(calculation.researchers)
@@ -755,6 +777,10 @@ function DynamicSourceFormula({
       lines.push(skillLine('jamesWebbTelescope', calculation.jamesWebbTelescope, `×4 = ${number(current)}`))
       if (calculation.terraformingProtocols) current += calculation.fragments
       lines.push(skillLine('terraformingProtocols', calculation.terraformingProtocols, `+${number(calculation.fragments)} = ${number(current)}`))
+      if (calculation.terraformingProtocols && calculation.rapidColonisation) {
+        current += calculation.fragments
+        lines.push(skillLine(FRAGMENT_AUGMENTS.rapidColonisation, true, `+${number(calculation.fragments)} = ${number(current)}`))
+      }
       break
     }
     case 'planet-assembly':
@@ -866,8 +892,6 @@ function DynamicSourceFormula({
         lines = oneInput(intl.formatMessage(messages.panelLifetime), calculation.panelLifetimeSeconds, `1 + 1% × ${number(calculation.panelLifetimeSeconds)}`)
       } else if (effectId === 'effect.parallel_computation.data_centers') {
         lines = oneInput(intl.formatMessage(messages.serversName), calculation.servers, `1 + 10% × log2(${number(calculation.servers)})`)
-      } else if (effectId.startsWith('effect.fragmentAssembly.')) {
-        lines = oneInput(intl.formatMessage(messages.fragments), calculation.fragments, `${number(calculation.fragments)} > 4`)
       } else if (effectId.startsWith('effect.progressiveAssembly.')) {
         lines = oneInput(intl.formatMessage(messages.fragments), calculation.fragments, `1 + 0.5 × ${number(calculation.fragments)}`)
       } else if (effectId.startsWith('effect.versatileProductionTactics.')) {
@@ -903,7 +927,7 @@ function DynamicSourceFormula({
       {lines}
       <FormulaLine
         label={intl.formatMessage(messages.formulaResult)}
-        value={`${calculation.kind === 'dynamic-facility-effect' ? '×' : '+'}${number(result)}`}
+        value={`${symbol}${number(result)}`}
         result
       />
     </span>
@@ -975,7 +999,17 @@ function effectPresentation(contribution: FacilityContribution, facilityId: Dyso
     }
   }
   if (source?.kind === 'skill') {
+    const calculation = contribution.calculation
+    if (calculation?.kind === 'fragment-assembly') {
+      return { icon: skillIcons.fragmentAssembly, name: skillName(source.id, intl), description: intl.formatMessage(
+        messages.fragmentAssembly, { threshold: calculation.threshold, factor: calculation.factor },
+      ) }
+    }
+    if (calculation?.kind === 'fragment-production' && source.id === 'terraformingProtocols' && calculation.rapidColonisation) {
+      return { icon: skillIcons.terraformingProtocols, name: skillName(source.id, intl), description: intl.formatMessage(messages.rapidTerraforming) }
+    }
     const augment = swarmAugmentPresentation.get(source.id as Parameters<typeof swarmAugmentPresentation.get>[0])
+      ?? fragmentAugmentPresentation.get(source.id as Parameters<typeof fragmentAugmentPresentation.get>[0])
     if (augment) return { icon: skillIcons[augment.iconFileName.replace('.webp', '')], name: intl.formatMessage(augment.message), description: intl.formatMessage(
       (discoveryUnlocked ? discoverySkillEffects[source.id as keyof typeof discoverySkillEffects] : undefined) ?? augment.effect,
     ) }
@@ -1002,6 +1036,8 @@ function effectPresentation(contribution: FacilityContribution, facilityId: Dyso
 }
 
 function skillName(skillId: string, intl: IntlShape): string {
+  const augment = fragmentAugmentPresentation.get(skillId as Parameters<typeof fragmentAugmentPresentation.get>[0])
+  if (augment) return intl.formatMessage(augment.message)
   return formatCatalogMessage(
     intl,
     `skills.node.${skillId}.name`,

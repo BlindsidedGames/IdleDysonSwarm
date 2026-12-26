@@ -68,6 +68,7 @@ import type {
   ApplicationListener,
   ApplicationSnapshot,
   CheckpointResult,
+  CommitFirstPurpose,
   CommitFirstResult,
   GameStateSessionFactory,
   ImportSaveRequest,
@@ -530,23 +531,43 @@ export class CanonicalGameApplicationFacade {
     this.publishStoredTimeJobStatus({ kind: 'idle' })
   }
 
+  private playerCommitPurpose(kind: CanonicalPlayerCommand['kind']): CommitFirstPurpose | null {
+    switch (kind) {
+      case 'skill.set-auto-assignment':
+      case 'skill.set-preset-assignment': return 'skill-preset'
+      case 'reality-transcendence.purchase': return 'reality-transcendence-purchase'
+      case 'discovery.purchase': return 'discovery-purchase'
+      case 'skill.galvanize': return 'galvanization'
+      case 'avocado.request-overflow-reset': return 'bot-cap'
+      case 'challenge.enter':
+      case 'challenge.enter-no-science':
+      case 'challenge.enter-trial-and-error':
+      case 'challenge.enter-blank-slate':
+      case 'challenge.abandon': return 'challenge'
+      case 'quantum.request-leap': {
+        // Publish the reward, restored skills and best time together only after
+        // saving them. Closing the game on the results screen must be safe.
+        const current = this.snapshot()
+        return current.phase === 'ready' && isQuantumChallengeActive(current.state.gameState)
+          ? 'challenge' : null
+      }
+      default: return null
+    }
+  }
+
   async dispatchPlayer(
     envelope: ApplicationCommandEnvelope<CanonicalPlayerCommand>,
     cancelRequested?: () => boolean,
   ): Promise<CanonicalPlayerDispatchResult> {
-    const presetPriorityChange = envelope.command.kind === 'skill.set-auto-assignment' ||
-      envelope.command.kind === 'skill.set-preset-assignment'
-    const realityPurchase = envelope.command.kind === 'reality-transcendence.purchase'
-    if (presetPriorityChange || realityPurchase || envelope.command.kind === 'discovery.purchase' || envelope.command.kind === 'skill.galvanize' || envelope.command.kind === 'avocado.request-overflow-reset' ||
-        envelope.command.kind === 'challenge.enter' || envelope.command.kind === 'challenge.enter-no-science' || envelope.command.kind === 'challenge.enter-trial-and-error' || envelope.command.kind === 'challenge.enter-blank-slate' || envelope.command.kind === 'challenge.abandon') {
-      const result = await this.application.dispatchCommitFirst(envelope,
-        presetPriorityChange ? 'skill-preset' : realityPurchase ? 'reality-transcendence-purchase' : envelope.command.kind === 'discovery.purchase' ? 'discovery-purchase' : envelope.command.kind === 'skill.galvanize' ? 'galvanization' : 'bot-cap')
+    const purpose = this.playerCommitPurpose(envelope.command.kind)
+    if (purpose !== null) {
+      const result = await this.application.dispatchCommitFirst(envelope, purpose)
       return {
         kind: 'transition',
-        transition: result.committed ? result.transition : {
+        transition: result.committed || !result.transition.accepted ? result.transition : {
           accepted: false,
           revision: result.transition.revision,
-          code: result.code ?? 'OVERFLOW_COMMIT_FAILED',
+          code: result.code ?? 'APP-COMMIT-FIRST-FAILED',
           reason: result.reason ?? 'The change could not be saved. Your progress has been preserved.',
         },
       }
