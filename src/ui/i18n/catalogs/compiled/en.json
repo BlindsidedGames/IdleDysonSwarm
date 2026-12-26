@@ -19399,22 +19399,166 @@
       "value": "Version 4.2.8"
     }
   ],
-  "wiki.patch-notes.version-4-2-8.challenges": [
-    {
-      "type": 0,
-      "value": "Added two Infinity Challenges, Present Day and Minimalist."
-    }
-  ],
   "wiki.patch-notes.version-4-2-8.manual": [
     {
       "type": 0,
-      "value": "The Manual Labour bar now stays solid during fast repeats."
+      "value": "Fixed the Manual Labour progress bar flickering during rapid repeats."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.minimalist": [
+    {
+      "type": 0,
+      "value": "Added Minimalist, an Infinity Challenge where you can only have five skills assigned at once. Fractured skills are exempt."
     }
   ],
   "wiki.patch-notes.version-4-2-8.offline": [
     {
       "type": 0,
-      "value": "Redesigned the Offline Time screen."
+      "value": "Redesigned the Offline Time screen, including clearer boost duration, consumption and Auto Resume controls."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.present-day": [
+    {
+      "type": 0,
+      "value": "Added Present Day, an Infinity Challenge where you cannot spend Offline Time."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9": [
+    {
+      "type": 0,
+      "value": "Version 4.2.9"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.android": [
+    {
+      "type": 0,
+      "value": "Fixed an issue preventing some Android devices from selecting exported .idsw saves."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.assembly": [
+    {
+      "type": 0,
+      "value": "Hand Assembly now completes twice per activation."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.augments": [
+    {
+      "type": 0,
+      "value": "Added 12 new augments across the remaining six Fragment skills."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.cash": [
+    {
+      "type": 0,
+      "value": "Added two new Cash & Science augments."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.challenge-title": [
+    {
+      "type": 0,
+      "value": "New Quantum Challenge"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.count": [
+    {
+      "type": 0,
+      "value": "Fragment skills now display your total assigned Fragments in their top-right corner."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.details": [
+    {
+      "type": 0,
+      "value": "Skill details now show how many potential augments a skill has."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.fragments-title": [
+    {
+      "type": 0,
+      "value": "Fragment Augments"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.hand-title": [
+    {
+      "type": 0,
+      "value": "Built by Hand"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.layout": [
+    {
+      "type": 0,
+      "value": "All seven Fragment skills are grouped together during the challenge and have no prerequisites."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.overtime": [
+    {
+      "type": 0,
+      "value": "Paid Overtime increases Hand Assembly speed by 50%."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.pairs": [
+    {
+      "type": 0,
+      "value": "All seven Fragment skills now have two augments each."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.polish-title": [
+    {
+      "type": 0,
+      "value": "Quality of Life"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.reward": [
+    {
+      "type": 0,
+      "value": "Awards 2 Catalysts on first completion."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.saving": [
+    {
+      "type": 0,
+      "value": "Improved saving of Quantum Challenge rewards and best times."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.science": [
+    {
+      "type": 0,
+      "value": "Applied Science increases Hand Assembly speed by another 50% while Working Smarter is assigned."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.shattered": [
+    {
+      "type": 0,
+      "value": "Added Shattered. Complete a Quantum run using only Fragment skills and their augments."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.speed": [
+    {
+      "type": 0,
+      "value": "With both bonuses active, Hand Assembly is now 4× faster than before."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.symbol": [
+    {
+      "type": 0,
+      "value": "Skills with available augments now display the augment symbol in their top-left corner."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.terraforming": [
+    {
+      "type": 0,
+      "value": "Terraforming Protocols now works independently of Scientific Planets."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.total": [
+    {
+      "type": 0,
+      "value": "Assigned Fragment augments count towards your total Fragments, bringing the maximum to 21."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.unlock": [
+    {
+      "type": 0,
+      "value": "Unlocks alongside Fragments in Quantum."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

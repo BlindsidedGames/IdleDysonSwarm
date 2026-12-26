@@ -19399,22 +19399,166 @@
       "value": "Version 4.2.8"
     }
   ],
-  "wiki.patch-notes.version-4-2-8.challenges": [
-    {
-      "type": 0,
-      "value": "Deux nouveaux Défis d’Infini vous attendent, Temps présent et Minimaliste."
-    }
-  ],
   "wiki.patch-notes.version-4-2-8.manual": [
     {
       "type": 0,
-      "value": "La barre de Travail manuel reste pleine lors des répétitions rapides."
+      "value": "La barre de progression du Travail manuel ne clignote plus lors des répétitions rapides."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.minimalist": [
+    {
+      "type": 0,
+      "value": "Dans le nouveau défi d’Infini « Minimaliste », vous pouvez assigner jusqu’à cinq compétences à la fois. Les compétences fracturées ne comptent pas."
     }
   ],
   "wiki.patch-notes.version-4-2-8.offline": [
     {
       "type": 0,
-      "value": "L’écran du Temps hors ligne a été repensé."
+      "value": "L’écran du Temps hors ligne a été repensé pour mieux afficher la durée et la consommation du boost et faciliter le réglage de la Reprise automatique."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.present-day": [
+    {
+      "type": 0,
+      "value": "Dans le nouveau défi d’Infini « Temps présent », vous ne pouvez pas dépenser de Temps hors ligne."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9": [
+    {
+      "type": 0,
+      "value": "Version 4.2.9"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.android": [
+    {
+      "type": 0,
+      "value": "Correction d’un problème qui empêchait de sélectionner les sauvegardes .idsw exportées sur certains appareils Android."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.assembly": [
+    {
+      "type": 0,
+      "value": "Chaque activation de l’Assemblage manuel effectue désormais deux assemblages."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.augments": [
+    {
+      "type": 0,
+      "value": "Les six autres compétences de Fragment ont reçu 12 nouvelles augmentations au total."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.cash": [
+    {
+      "type": 0,
+      "value": "Deux nouvelles augmentations ont été ajoutées à Argent & Science."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.challenge-title": [
+    {
+      "type": 0,
+      "value": "Nouveau défi quantique"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.count": [
+    {
+      "type": 0,
+      "value": "Les compétences de Fragment affichent le nombre total de Fragments assignés en haut à droite."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.details": [
+    {
+      "type": 0,
+      "value": "Le détail de chaque compétence indique désormais le nombre d’augmentations possibles."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.fragments-title": [
+    {
+      "type": 0,
+      "value": "Augmentations de Fragments"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.hand-title": [
+    {
+      "type": 0,
+      "value": "Fait main"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.layout": [
+    {
+      "type": 0,
+      "value": "Les sept compétences de Fragment sont regroupées et n’ont aucun prérequis pendant le défi."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.overtime": [
+    {
+      "type": 0,
+      "value": "L’augmentation « Heures supplémentaires payées » augmente la vitesse de l’Assemblage manuel de 50 %."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.pairs": [
+    {
+      "type": 0,
+      "value": "Chacune des sept compétences de Fragment dispose désormais de deux augmentations."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.polish-title": [
+    {
+      "type": 0,
+      "value": "Améliorations pratiques"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.reward": [
+    {
+      "type": 0,
+      "value": "Vous gagnez 2 Catalyseurs à la première réussite."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.saving": [
+    {
+      "type": 0,
+      "value": "La sauvegarde des récompenses et des meilleurs temps des défis quantiques est plus fiable."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.science": [
+    {
+      "type": 0,
+      "value": "« Science appliquée » augmente la vitesse de l’Assemblage manuel de 50 % supplémentaires tant que « Travailler plus intelligemment » est attribué."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.shattered": [
+    {
+      "type": 0,
+      "value": "Dans « En éclats », terminez un cycle quantique en utilisant uniquement les Fragments et leurs augmentations."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.speed": [
+    {
+      "type": 0,
+      "value": "Avec les deux bonus actifs, l’Assemblage manuel est désormais quatre fois plus rapide qu’avant."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.symbol": [
+    {
+      "type": 0,
+      "value": "Les compétences qui proposent des augmentations affichent désormais le symbole correspondant en haut à gauche."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.terraforming": [
+    {
+      "type": 0,
+      "value": "Les Protocoles de terraformation fonctionnent désormais indépendamment des Planètes scientifiques."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.total": [
+    {
+      "type": 0,
+      "value": "Chaque augmentation de Fragment assignée compte comme un Fragment, ce qui porte le maximum à 21."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.unlock": [
+    {
+      "type": 0,
+      "value": "Ce défi se débloque en même temps que les Fragments dans le menu Quantique."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

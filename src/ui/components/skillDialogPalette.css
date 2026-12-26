@@ -4,6 +4,7 @@
   --skill-dialog-background: #2e1e3d;
 }
 
+.skill-tree-node__fragment-count,
 .skill-details-dialog[data-palette="fragment"],
 .desktop-tooltip[data-palette="fragment"] {
   --skill-dialog-accent: #ff98c8;

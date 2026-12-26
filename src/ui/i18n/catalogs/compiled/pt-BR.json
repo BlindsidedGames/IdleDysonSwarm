@@ -19399,22 +19399,166 @@
       "value": "Versão 4.2.8"
     }
   ],
-  "wiki.patch-notes.version-4-2-8.challenges": [
-    {
-      "type": 0,
-      "value": "Adicionamos dois Desafios do Infinito, Presente e Minimalista."
-    }
-  ],
   "wiki.patch-notes.version-4-2-8.manual": [
     {
       "type": 0,
-      "value": "A barra de Trabalho manual permanece cheia em repetições rápidas."
+      "value": "A barra de progresso de Trabalho Manual não pisca mais durante repetições rápidas."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.minimalist": [
+    {
+      "type": 0,
+      "value": "No novo desafio do Infinito Minimalista, você só pode ter cinco habilidades atribuídas por vez. Habilidades fraturadas não contam."
     }
   ],
   "wiki.patch-notes.version-4-2-8.offline": [
     {
       "type": 0,
-      "value": "Reformulamos a tela de Tempo Offline."
+      "value": "A tela de Tempo Offline foi reformulada para facilitar a leitura da duração e do consumo do impulso e o ajuste da Retomada automática."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.present-day": [
+    {
+      "type": 0,
+      "value": "No novo desafio do Infinito Presente, você não pode gastar Tempo Offline."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9": [
+    {
+      "type": 0,
+      "value": "Versão 4.2.9"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.android": [
+    {
+      "type": 0,
+      "value": "Corrigido um problema que impedia a seleção de arquivos de jogo exportados no formato .idsw em alguns dispositivos Android."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.assembly": [
+    {
+      "type": 0,
+      "value": "Cada ativação de Montagem manual agora realiza duas montagens."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.augments": [
+    {
+      "type": 0,
+      "value": "As outras seis habilidades de Fragmentos receberam 12 novos aprimoramentos ao todo."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.cash": [
+    {
+      "type": 0,
+      "value": "Dinheiro & Ciência recebeu dois novos aprimoramentos."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.challenge-title": [
+    {
+      "type": 0,
+      "value": "Novo desafio quântico"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.count": [
+    {
+      "type": 0,
+      "value": "As habilidades de Fragmentos agora exibem o total de Fragmentos atribuídos no canto superior direito."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.details": [
+    {
+      "type": 0,
+      "value": "Os detalhes de cada habilidade agora mostram quantos aprimoramentos ela pode ter."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.fragments-title": [
+    {
+      "type": 0,
+      "value": "Aprimoramentos de Fragmentos"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.hand-title": [
+    {
+      "type": 0,
+      "value": "Feito à mão"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.layout": [
+    {
+      "type": 0,
+      "value": "Durante o desafio, as sete habilidades de Fragmentos ficam agrupadas e não têm pré-requisitos."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.overtime": [
+    {
+      "type": 0,
+      "value": "O aprimoramento Horas extras pagas aumenta a velocidade de Montagem manual em 50%."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.pairs": [
+    {
+      "type": 0,
+      "value": "Cada uma das sete habilidades de Fragmentos agora tem dois aprimoramentos."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.polish-title": [
+    {
+      "type": 0,
+      "value": "Melhorias de qualidade de vida"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.reward": [
+    {
+      "type": 0,
+      "value": "Conclua o desafio pela primeira vez para ganhar 2 Catalisadores."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.saving": [
+    {
+      "type": 0,
+      "value": "O salvamento das recompensas e dos melhores tempos dos desafios quânticos está mais confiável."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.science": [
+    {
+      "type": 0,
+      "value": "Ciência aplicada aumenta a velocidade de Montagem manual em mais 50% enquanto Trabalhar com inteligência estiver atribuída."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.shattered": [
+    {
+      "type": 0,
+      "value": "Em pedaços é um novo desafio em que você precisa concluir um ciclo quântico usando apenas habilidades de Fragmentos e seus aprimoramentos."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.speed": [
+    {
+      "type": 0,
+      "value": "Com os dois bônus ativos, Montagem manual ficou quatro vezes mais rápida."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.symbol": [
+    {
+      "type": 0,
+      "value": "As habilidades com aprimoramentos disponíveis agora exibem o símbolo de aprimoramento no canto superior esquerdo."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.terraforming": [
+    {
+      "type": 0,
+      "value": "A habilidade Protocolos de Terraformação agora funciona independentemente de Planetas Científicos."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.total": [
+    {
+      "type": 0,
+      "value": "Cada aprimoramento de Fragmento atribuído conta como um Fragmento, elevando o máximo para 21."
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.unlock": [
+    {
+      "type": 0,
+      "value": "O desafio é desbloqueado junto com os Fragmentos no menu Quântico."
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

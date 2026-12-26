@@ -19399,22 +19399,166 @@
       "value": "版本 4.2.8"
     }
   ],
-  "wiki.patch-notes.version-4-2-8.challenges": [
-    {
-      "type": 0,
-      "value": "新增“活在当下”和“极简主义者”两项无限挑战。"
-    }
-  ],
   "wiki.patch-notes.version-4-2-8.manual": [
     {
       "type": 0,
-      "value": "快速重复手动劳动时，进度条会保持满格。"
+      "value": "修复了快速重复手工劳动时进度条闪烁的问题。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.minimalist": [
+    {
+      "type": 0,
+      "value": "新增无限挑战「极简主义者」，同时最多可分配五个技能。已断裂的技能不计入上限。"
     }
   ],
   "wiki.patch-notes.version-4-2-8.offline": [
     {
       "type": 0,
-      "value": "重新设计了离线时间界面。"
+      "value": "重新设计了离线时间界面，让加速持续时间、时间消耗和自动恢复设置更清晰。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.present-day": [
+    {
+      "type": 0,
+      "value": "新增无限挑战「活在当下」，挑战期间无法消耗离线时间。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9": [
+    {
+      "type": 0,
+      "value": "版本 4.2.9"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.android": [
+    {
+      "type": 0,
+      "value": "修复了部分 Android 设备无法选择已导出的 .idsw 存档文件的问题。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.assembly": [
+    {
+      "type": 0,
+      "value": "现在每次触发「手工组装」都会完成两次组装。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.augments": [
+    {
+      "type": 0,
+      "value": "为其余六个碎片技能新增了共 12 项强化。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.cash": [
+    {
+      "type": 0,
+      "value": "「现金与科学」新增两项强化。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.challenge-title": [
+    {
+      "type": 0,
+      "value": "全新量子挑战"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.count": [
+    {
+      "type": 0,
+      "value": "碎片技能图标的右上角现在会显示已分配的碎片总数。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.details": [
+    {
+      "type": 0,
+      "value": "技能详情现在会显示该技能共有多少项强化。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.fragments-title": [
+    {
+      "type": 0,
+      "value": "碎片强化"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.hand-title": [
+    {
+      "type": 0,
+      "value": "纯手工"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.layout": [
+    {
+      "type": 0,
+      "value": "挑战期间，七个碎片技能会集中显示，且无需任何前置技能。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.overtime": [
+    {
+      "type": 0,
+      "value": "「带薪加班」使手工组装速度提高 50%。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.pairs": [
+    {
+      "type": 0,
+      "value": "现在七个碎片技能各有两项强化。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.polish-title": [
+    {
+      "type": 0,
+      "value": "体验优化与修复"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.reward": [
+    {
+      "type": 0,
+      "value": "首次完成可获得 2 个催化剂。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.saving": [
+    {
+      "type": 0,
+      "value": "改进了量子挑战奖励和最佳用时的保存机制。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.science": [
+    {
+      "type": 0,
+      "value": "分配「聪明工作」后，「应用科学」会使手工组装速度再提高 50%。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.shattered": [
+    {
+      "type": 0,
+      "value": "新增「支离破碎」挑战。仅使用碎片技能及其强化完成一次量子循环。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.speed": [
+    {
+      "type": 0,
+      "value": "两项加成同时生效时，手工组装速度可达原来的 4 倍。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.symbol": [
+    {
+      "type": 0,
+      "value": "有可用强化的技能会在图标左上角显示强化标记。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.terraforming": [
+    {
+      "type": 0,
+      "value": "「行星改造协议」现在无需「科学行星」也能生效。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.total": [
+    {
+      "type": 0,
+      "value": "每分配一项碎片强化，碎片总数也会增加 1，最多可达 21。"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.unlock": [
+    {
+      "type": 0,
+      "value": "在量子菜单解锁「碎片」时，此挑战也会随之解锁。"
     }
   ],
   "wiki.patch-notes.version-4.accessibility": [

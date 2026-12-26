@@ -498,12 +498,17 @@ function PatchNotesArticle() {
       <div className="wiki-surface__long-form-list">
         <section className="wiki-surface__section">
           <h3>{intl.formatMessage(messages.patchNotesMostRecent)}</h3>
-          {recentPatchNotes.map(({ heading, bullets }) => (
+          {recentPatchNotes.map(({ heading, sections }) => (
             <Fragment key={heading.id}>
               <h4>{intl.formatMessage(heading)}</h4>
-              <ul className="wiki-surface__patch-note-list">
-                {bullets.map(note => <li key={note.id}>{intl.formatMessage(note)}</li>)}
-              </ul>
+              {sections.map(({ heading: title, bullets }) => (
+                <Fragment key={title?.id ?? heading.id}>
+                  {title && <h5>{intl.formatMessage(title)}</h5>}
+                  <ul className="wiki-surface__patch-note-list">
+                    {bullets.map(note => <li key={note.id}>{intl.formatMessage(note)}</li>)}
+                  </ul>
+                </Fragment>
+              ))}
             </Fragment>
           ))}
           <h4>{intl.formatMessage(messages.patchNotesVersion426)}</h4>

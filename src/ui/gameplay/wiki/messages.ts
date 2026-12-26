@@ -113,10 +113,34 @@ export const wikiMessages = defineMessages({
   quantumAdvice: { id: 'wiki.quantum.advice', defaultMessage: '<value>Quantum</value> upgrades open new systems and permanent efficiencies. Review each prerequisite and preview before committing to a reset.', description: 'Web-appropriate Quantum Leap planning guidance based on Unity Wiki intent.' },
 
   patchNotesMostRecent: { id: 'wiki.patch-notes.most-recent', defaultMessage: 'Most Recent', description: 'Heading for the latest Wiki patch notes.' },
+  patchNotesVersion429: { id: 'wiki.patch-notes.version-4-2-9', defaultMessage: 'Version 4.2.9', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429ChallengeTitle: { id: 'wiki.patch-notes.version-4-2-9.challenge-title', defaultMessage: 'New Quantum Challenge', description: 'Version 4.2.9 release notes section heading.' },
+  patchNotesVersion429Shattered: { id: 'wiki.patch-notes.version-4-2-9.shattered', defaultMessage: 'Added Shattered. Complete a Quantum run using only Fragment skills and their augments.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429Unlock: { id: 'wiki.patch-notes.version-4-2-9.unlock', defaultMessage: 'Unlocks alongside Fragments in Quantum.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429Layout: { id: 'wiki.patch-notes.version-4-2-9.layout', defaultMessage: 'All seven Fragment skills are grouped together during the challenge and have no prerequisites.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429Reward: { id: 'wiki.patch-notes.version-4-2-9.reward', defaultMessage: 'Awards 2 Catalysts on first completion.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429FragmentsTitle: { id: 'wiki.patch-notes.version-4-2-9.fragments-title', defaultMessage: 'Fragment Augments', description: 'Version 4.2.9 release notes section heading.' },
+  patchNotesVersion429Augments: { id: 'wiki.patch-notes.version-4-2-9.augments', defaultMessage: 'Added 12 new augments across the remaining six Fragment skills.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429Pairs: { id: 'wiki.patch-notes.version-4-2-9.pairs', defaultMessage: 'All seven Fragment skills now have two augments each.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429Total: { id: 'wiki.patch-notes.version-4-2-9.total', defaultMessage: 'Assigned Fragment augments count towards your total Fragments, bringing the maximum to 21.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429Terraforming: { id: 'wiki.patch-notes.version-4-2-9.terraforming', defaultMessage: 'Terraforming Protocols now works independently of Scientific Planets.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429HandTitle: { id: 'wiki.patch-notes.version-4-2-9.hand-title', defaultMessage: 'Built by Hand', description: 'Version 4.2.9 release notes section heading.' },
+  patchNotesVersion429Assembly: { id: 'wiki.patch-notes.version-4-2-9.assembly', defaultMessage: 'Hand Assembly now completes twice per activation.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429Cash: { id: 'wiki.patch-notes.version-4-2-9.cash', defaultMessage: 'Added two new Cash & Science augments.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429Overtime: { id: 'wiki.patch-notes.version-4-2-9.overtime', defaultMessage: 'Paid Overtime increases Hand Assembly speed by 50%.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429Science: { id: 'wiki.patch-notes.version-4-2-9.science', defaultMessage: 'Applied Science increases Hand Assembly speed by another 50% while Working Smarter is assigned.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429Speed: { id: 'wiki.patch-notes.version-4-2-9.speed', defaultMessage: 'With both bonuses active, Hand Assembly is now 4× faster than before.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429PolishTitle: { id: 'wiki.patch-notes.version-4-2-9.polish-title', defaultMessage: 'Quality of Life', description: 'Version 4.2.9 release notes section heading.' },
+  patchNotesVersion429Symbol: { id: 'wiki.patch-notes.version-4-2-9.symbol', defaultMessage: 'Skills with available augments now display the augment symbol in their top-left corner.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429Count: { id: 'wiki.patch-notes.version-4-2-9.count', defaultMessage: 'Fragment skills now display your total assigned Fragments in their top-right corner.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429Details: { id: 'wiki.patch-notes.version-4-2-9.details', defaultMessage: 'Skill details now show how many potential augments a skill has.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429Saving: { id: 'wiki.patch-notes.version-4-2-9.saving', defaultMessage: 'Improved saving of Quantum Challenge rewards and best times.', description: 'Version 4.2.9 release notes.' },
+  patchNotesVersion429Android: { id: 'wiki.patch-notes.version-4-2-9.android', defaultMessage: 'Fixed an issue preventing some Android devices from selecting exported .idsw saves.', description: 'Version 4.2.9 release notes.' },
   patchNotesVersion428: { id: 'wiki.patch-notes.version-4-2-8', defaultMessage: 'Version 4.2.8', description: 'Version 4.2.8 release notes.' },
-  patchNotesVersion428Challenges: { id: 'wiki.patch-notes.version-4-2-8.challenges', defaultMessage: 'Added two Infinity Challenges, Present Day and Minimalist.', description: 'Version 4.2.8 release notes.' },
-  patchNotesVersion428Offline: { id: 'wiki.patch-notes.version-4-2-8.offline', defaultMessage: 'Redesigned the Offline Time screen.', description: 'Version 4.2.8 release notes.' },
-  patchNotesVersion428Manual: { id: 'wiki.patch-notes.version-4-2-8.manual', defaultMessage: 'The Manual Labour bar now stays solid during fast repeats.', description: 'Version 4.2.8 release notes.' },
+  patchNotesVersion428PresentDay: { id: 'wiki.patch-notes.version-4-2-8.present-day', defaultMessage: 'Added Present Day, an Infinity Challenge where you cannot spend Offline Time.', description: 'Version 4.2.8 release notes.' },
+  patchNotesVersion428Minimalist: { id: 'wiki.patch-notes.version-4-2-8.minimalist', defaultMessage: 'Added Minimalist, an Infinity Challenge where you can only have five skills assigned at once. Fractured skills are exempt.', description: 'Version 4.2.8 release notes.' },
+  patchNotesVersion428Offline: { id: 'wiki.patch-notes.version-4-2-8.offline', defaultMessage: 'Redesigned the Offline Time screen, including clearer boost duration, consumption and Auto Resume controls.', description: 'Version 4.2.8 release notes.' },
+  patchNotesVersion428Manual: { id: 'wiki.patch-notes.version-4-2-8.manual', defaultMessage: 'Fixed the Manual Labour progress bar flickering during rapid repeats.', description: 'Version 4.2.8 release notes.' },
   patchNotesVersion427: { id: 'wiki.patch-notes.version-4-2-7', defaultMessage: 'Version 4.2.7', description: 'Version 4.2.7 release notes.' },
   patchNotesVersion427Performance: { id: 'wiki.patch-notes.version-4-2-7.performance', defaultMessage: 'Performance improvements.', description: 'Version 4.2.7 release notes.' },
   patchNotesVersion426: { id: 'wiki.patch-notes.version-4-2-6', defaultMessage: 'Version 4.2.6', description: 'Version 4.2.6 release notes.' },
@@ -330,15 +354,64 @@ export const wikiMessages = defineMessages({
 // Newest first. Release validation reads the same entries as the Wiki.
 export const recentPatchNotes = [
   {
+    heading: wikiMessages.patchNotesVersion429,
+    sections: [
+      {
+        heading: wikiMessages.patchNotesVersion429ChallengeTitle,
+        bullets: [
+          wikiMessages.patchNotesVersion429Shattered,
+          wikiMessages.patchNotesVersion429Unlock,
+          wikiMessages.patchNotesVersion429Layout,
+          wikiMessages.patchNotesVersion429Reward,
+        ],
+      },
+      {
+        heading: wikiMessages.patchNotesVersion429FragmentsTitle,
+        bullets: [
+          wikiMessages.patchNotesVersion429Augments,
+          wikiMessages.patchNotesVersion429Pairs,
+          wikiMessages.patchNotesVersion429Total,
+          wikiMessages.patchNotesVersion429Terraforming,
+        ],
+      },
+      {
+        heading: wikiMessages.patchNotesVersion429HandTitle,
+        bullets: [
+          wikiMessages.patchNotesVersion429Assembly,
+          wikiMessages.patchNotesVersion429Cash,
+          wikiMessages.patchNotesVersion429Overtime,
+          wikiMessages.patchNotesVersion429Science,
+          wikiMessages.patchNotesVersion429Speed,
+        ],
+      },
+      {
+        heading: wikiMessages.patchNotesVersion429PolishTitle,
+        bullets: [
+          wikiMessages.patchNotesVersion429Symbol,
+          wikiMessages.patchNotesVersion429Count,
+          wikiMessages.patchNotesVersion429Details,
+          wikiMessages.patchNotesVersion429Saving,
+          wikiMessages.patchNotesVersion429Android,
+        ],
+      },
+    ],
+  },
+  {
     heading: wikiMessages.patchNotesVersion428,
-    bullets: [
-      wikiMessages.patchNotesVersion428Challenges,
-      wikiMessages.patchNotesVersion428Offline,
-      wikiMessages.patchNotesVersion428Manual,
+    sections: [
+      {
+        heading: null,
+        bullets: [
+          wikiMessages.patchNotesVersion428PresentDay,
+          wikiMessages.patchNotesVersion428Minimalist,
+          wikiMessages.patchNotesVersion428Offline,
+          wikiMessages.patchNotesVersion428Manual,
+        ],
+      },
     ],
   },
   {
     heading: wikiMessages.patchNotesVersion427,
-    bullets: [wikiMessages.patchNotesVersion427Performance],
+    sections: [{ heading: null, bullets: [wikiMessages.patchNotesVersion427Performance] }],
   },
 ] as const

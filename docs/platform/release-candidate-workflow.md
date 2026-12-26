@@ -6,21 +6,19 @@ Idle Dyson Swarm releases are built and signed on the release Mac. GitHub
 Actions runs shared, credential-free verification on pushes to `main` and pull
 requests. Android host assembly and iOS simulator compilation run only in the
 manually dispatched final native candidate workflow against an exact merged
-commit. GitHub does not hold store credentials, sign native packages, upload to
-Apple or Google, or prepare website promotion pull requests.
+commit. GitHub does not hold store credentials, sign native packages, or upload to
+Apple or Google.
 
 ## Release targeting and reporting
 
-Android, iOS, and Website are independent release targets. Build, upload,
-processing or review, tester availability, production deployment, and live
-verification are distinct states; do not describe an earlier state as a later
-one. Only prepare, upload, deploy, or publish a target when that target is
-explicitly in the requested release scope.
+The three release targets are Google Play, the Apple App Store and Steam.
+Track each independently from build through upload, testing, review and public
+availability. Verify the live version before reporting a release to players.
+Respect any narrower scope in the request.
 
-The Website beta is intentionally paused. Restoring or replacing the deployed
-`/play/` package is a product decision, not an automatic consequence of a
-native release. Call out that effect before preparing a Website promotion and
-proceed only when Website publication was explicitly requested.
+The playable website beta (`/play/`) is permanently cancelled. Exclude it from
+release preparation, deployment and reporting. Keep the browser build for
+local development, QA and shared renderer checks.
 
 ## One-time local setup
 
@@ -55,10 +53,12 @@ upload identity, not reasons to rotate it during an ordinary release.
 
 1. Before freezing a candidate, compare the changes since the last public
    release with **Wiki → Patch Notes**. In `src/ui/gameplay/wiki/messages.ts`,
-   prepend the marketing version and player-facing bullets to `recentPatchNotes`.
-   Use IDs like `wiki.patch-notes.version-4-2-8` and its `.challenges` suffix.
+   prepend the marketing version and its sections to `recentPatchNotes`.
+   Each section has a heading and a list of player-facing bullets. For a short
+   release, use a single section with `heading: null`. Use IDs like
+   `wiki.patch-notes.version-4-2-9` and its `.shattered` suffix.
    For another build of the same version, update its entry with any late fixes.
-2. Translate the heading and bullets in all production languages. Run
+2. Translate the version, section headings and bullets in all production languages. Run
    `npm run i18n:check` and `npm run release:notes`. Commit the source and
    generated catalogs with the candidate. The release check compares the first
    Wiki entry with the host version and the compiled text in every language.
@@ -118,27 +118,6 @@ to the intended Play track. Never reuse an Android version code. Report upload,
 review/processing, and tester availability separately; a successful local
 build does not mean the release is live.
 
-## Website promotion
-
-Skip this section for Android-only or iOS-only work. A Website promotion
-restores or replaces the public `/play/` package and therefore requires the
-explicit Website scope described above.
-
-To prepare the website package in the same local run, pin the exact website
-commit:
-
-```bash
-npm run release:local -- \
-  --release-id <YYYYMMDDNN> \
-  --website-ref <40-character-website-commit>
-```
-
-Apply that checksummed package to a clean checkout of the website repository
-with `npm run website:promotion:apply`, review the exact `public/play` and
-managed-header changes, then commit and push the website repository. Cloudflare
-deploys from that repository. Treat its build, production deployment, and live
-site verification as separate gates.
-
 ## Final release report
 
 Record the source commit, release ID, validation commands and passing test
@@ -149,9 +128,8 @@ counts, then report every target independently:
 - iOS: archive identity, marketing/build versions, App Store Connect or
   TestFlight state, and whether it is built, uploaded, processing, available to
   testers, submitted for review, released, or blocked.
-- Website: game commit, website commit, promotion package/deployment identity,
-  live verification result, rollback target, and whether it was intentionally
-  untouched, built, committed, deployed, verified live, or blocked.
+- For Steam, record the build ID, the Windows, Linux and macOS depot manifests,
+  and the verified build on each requested branch (`public-beta` or default).
 
 Finish with the local Git status and the observed `origin/main` commit so the
 report distinguishes released source from uncommitted or unpublished work.

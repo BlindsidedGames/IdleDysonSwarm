@@ -39375,20 +39375,6 @@
       "value": "‬"
     }
   ],
-  "wiki.patch-notes.version-4-2-8.challenges": [
-    {
-      "type": 0,
-      "value": "‮"
-    },
-    {
-      "type": 0,
-      "value": "∀ppǝp ʇʍo Iuɟıuıʇʎ Ↄɥɐʅʅǝuƃǝs, Ԁɹǝsǝuʇ ᗡɐʎ ɐup Wıuıɯɐʅısʇ."
-    },
-    {
-      "type": 0,
-      "value": "‬"
-    }
-  ],
   "wiki.patch-notes.version-4-2-8.manual": [
     {
       "type": 0,
@@ -39396,7 +39382,21 @@
     },
     {
       "type": 0,
-      "value": "⊥ɥǝ Wɐunɐʅ ⅂ɐqonɹ qɐɹ uoʍ sʇɐʎs soʅıp pnɹıuƃ ɟɐsʇ ɹǝdǝɐʇs."
+      "value": "Ⅎıxǝp ʇɥǝ Wɐunɐʅ ⅂ɐqonɹ dɹoƃɹǝss qɐɹ ɟʅıɔʞǝɹıuƃ pnɹıuƃ ɹɐdıp ɹǝdǝɐʇs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.minimalist": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ppǝp Wıuıɯɐʅısʇ, ɐu Iuɟıuıʇʎ Ↄɥɐʅʅǝuƃǝ ʍɥǝɹǝ ʎon ɔɐu ouʅʎ ɥɐʌǝ ɟıʌǝ sʞıʅʅs ɐssıƃuǝp ɐʇ ouɔǝ. Ⅎɹɐɔʇnɹǝp sʞıʅʅs ɐɹǝ ǝxǝɯdʇ."
     },
     {
       "type": 0,
@@ -39410,7 +39410,343 @@
     },
     {
       "type": 0,
-      "value": "ᴚǝpǝsıƃuǝp ʇɥǝ Oɟɟʅıuǝ ⊥ıɯǝ sɔɹǝǝu."
+      "value": "ᴚǝpǝsıƃuǝp ʇɥǝ Oɟɟʅıuǝ ⊥ıɯǝ sɔɹǝǝu, ıuɔʅnpıuƃ ɔʅǝɐɹǝɹ qoosʇ pnɹɐʇıou, ɔousnɯdʇıou ɐup ∀nʇo ᴚǝsnɯǝ ɔouʇɹoʅs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-8.present-day": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ppǝp Ԁɹǝsǝuʇ ᗡɐʎ, ɐu Iuɟıuıʇʎ Ↄɥɐʅʅǝuƃǝ ʍɥǝɹǝ ʎon ɔɐuuoʇ sdǝup Oɟɟʅıuǝ ⊥ıɯǝ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ʌǝɹsıou 4.2.9"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.android": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ⅎıxǝp ɐu ıssnǝ dɹǝʌǝuʇıuƃ soɯǝ ∀upɹoıp pǝʌıɔǝs ɟɹoɯ sǝʅǝɔʇıuƃ ǝxdoɹʇǝp .ıpsʍ sɐʌǝs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.assembly": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Hɐup ∀ssǝɯqʅʎ uoʍ ɔoɯdʅǝʇǝs ʇʍıɔǝ dǝɹ ɐɔʇıʌɐʇıou."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.augments": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ppǝp 12 uǝʍ ɐnƃɯǝuʇs ɐɔɹoss ʇɥǝ ɹǝɯɐıuıuƃ sıx Ⅎɹɐƃɯǝuʇ sʞıʅʅs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.cash": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ppǝp ʇʍo uǝʍ Ↄɐsɥ & Sɔıǝuɔǝ ɐnƃɯǝuʇs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.challenge-title": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Nǝʍ Ònɐuʇnɯ Ↄɥɐʅʅǝuƃǝ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.count": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ⅎɹɐƃɯǝuʇ sʞıʅʅs uoʍ pısdʅɐʎ ʎonɹ ʇoʇɐʅ ɐssıƃuǝp Ⅎɹɐƃɯǝuʇs ıu ʇɥǝıɹ ʇod-ɹıƃɥʇ ɔoɹuǝɹ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.details": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sʞıʅʅ pǝʇɐıʅs uoʍ sɥoʍ ɥoʍ ɯɐuʎ doʇǝuʇıɐʅ ɐnƃɯǝuʇs ɐ sʞıʅʅ ɥɐs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.fragments-title": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ⅎɹɐƃɯǝuʇ ∀nƃɯǝuʇs"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.hand-title": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԑnıʅʇ qʎ Hɐup"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.layout": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ʅʅ sǝʌǝu Ⅎɹɐƃɯǝuʇ sʞıʅʅs ɐɹǝ ƃɹondǝp ʇoƃǝʇɥǝɹ pnɹıuƃ ʇɥǝ ɔɥɐʅʅǝuƃǝ ɐup ɥɐʌǝ uo dɹǝɹǝbnısıʇǝs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.overtime": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ԁɐıp Oʌǝɹʇıɯǝ ıuɔɹǝɐsǝs Hɐup ∀ssǝɯqʅʎ sdǝǝp qʎ 50%."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.pairs": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ʅʅ sǝʌǝu Ⅎɹɐƃɯǝuʇ sʞıʅʅs uoʍ ɥɐʌǝ ʇʍo ɐnƃɯǝuʇs ǝɐɔɥ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.polish-title": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Ònɐʅıʇʎ oɟ ⅂ıɟǝ"
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.reward": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ʍɐɹps 2 Ↄɐʇɐʅʎsʇs ou ɟıɹsʇ ɔoɯdʅǝʇıou."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.saving": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Iɯdɹoʌǝp sɐʌıuƃ oɟ Ònɐuʇnɯ Ↄɥɐʅʅǝuƃǝ ɹǝʍɐɹps ɐup qǝsʇ ʇıɯǝs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.science": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ddʅıǝp Sɔıǝuɔǝ ıuɔɹǝɐsǝs Hɐup ∀ssǝɯqʅʎ sdǝǝp qʎ ɐuoʇɥǝɹ 50% ʍɥıʅǝ Moɹʞıuƃ Sɯɐɹʇǝɹ ıs ɐssıƃuǝp."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.shattered": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ppǝp Sɥɐʇʇǝɹǝp. Ↄoɯdʅǝʇǝ ɐ Ònɐuʇnɯ ɹnu nsıuƃ ouʅʎ Ⅎɹɐƃɯǝuʇ sʞıʅʅs ɐup ʇɥǝıɹ ɐnƃɯǝuʇs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.speed": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Mıʇɥ qoʇɥ qounsǝs ɐɔʇıʌǝ, Hɐup ∀ssǝɯqʅʎ ıs uoʍ 4× ɟɐsʇǝɹ ʇɥɐu qǝɟoɹǝ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.symbol": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "Sʞıʅʅs ʍıʇɥ ɐʌɐıʅɐqʅǝ ɐnƃɯǝuʇs uoʍ pısdʅɐʎ ʇɥǝ ɐnƃɯǝuʇ sʎɯqoʅ ıu ʇɥǝıɹ ʇod-ʅǝɟʇ ɔoɹuǝɹ."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.terraforming": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "⊥ǝɹɹɐɟoɹɯıuƃ Ԁɹoʇoɔoʅs uoʍ ʍoɹʞs ıupǝdǝupǝuʇʅʎ oɟ Sɔıǝuʇıɟıɔ Ԁʅɐuǝʇs."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.total": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∀ssıƃuǝp Ⅎɹɐƃɯǝuʇ ɐnƃɯǝuʇs ɔonuʇ ʇoʍɐɹps ʎonɹ ʇoʇɐʅ Ⅎɹɐƃɯǝuʇs, qɹıuƃıuƃ ʇɥǝ ɯɐxıɯnɯ ʇo 21."
+    },
+    {
+      "type": 0,
+      "value": "‬"
+    }
+  ],
+  "wiki.patch-notes.version-4-2-9.unlock": [
+    {
+      "type": 0,
+      "value": "‮"
+    },
+    {
+      "type": 0,
+      "value": "∩uʅoɔʞs ɐʅouƃsıpǝ Ⅎɹɐƃɯǝuʇs ıu Ònɐuʇnɯ."
     },
     {
       "type": 0,

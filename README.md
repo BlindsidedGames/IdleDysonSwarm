@@ -1,7 +1,9 @@
-# Idle Dyson Swarm Web
+# Idle Dyson Swarm
 
-Canonical TypeScript/React edition of Idle Dyson Swarm, including the browser
-game, installable PWA, Capacitor Android/iOS hosts, and Electron desktop host.
+Idle Dyson Swarm ships on Google Play, the Apple App Store and Steam. Its
+TypeScript and React game runs in Capacitor on mobile and Electron on desktop.
+The playable website beta is permanently cancelled. The browser build remains
+available for development and testing.
 
 ## Existing-player compatibility
 
