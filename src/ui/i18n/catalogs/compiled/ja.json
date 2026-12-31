@@ -1922,7 +1922,7 @@
   "discovery.skill.superRadiantScattering.effect": [
     {
       "type": 0,
-      "value": "SRSの充電に応じて資金・ボット・全施設の生産を強化。発見速度 +10 × log10(1 + 充電秒数 / 100)%、上限は「集束ビーム」適用前で+200%。 ボーナスは加算されます。"
+      "value": "SRSの充電1秒ごとに資金・ボット・全施設の生産量が1%増加。さらに発見速度が10 × log10(1 + 充電秒数 / 100)%増加し、「集束ビーム」適用前の上限は+200%。ボーナスは加算されます。"
     }
   ],
   "discovery.skill.superchargedPower.effect": [
@@ -14883,7 +14883,7 @@
   "skills.swarm.compoundFragments.technical": [
     {
       "type": 0,
-      "value": "通常の購入ボーナスに (1 + スウォーム率)^floor((有効購入数 / フラグメント閾値)^0.825) を掛けます。閾値の最小値は1です。"
+      "value": "通常の購入ボーナスに (1 + スウォーム率) ^ floor((有効購入数 / D)^0.825) を掛けます。フラグメントが8個までは通常の閾値をDに使います。9個目からは 45 + 20 / (フラグメント数 − 6) の式でDが緩やかに下がります。"
     }
   ],
   "skills.swarm.deferredBilling.description": [

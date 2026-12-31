@@ -1922,7 +1922,7 @@
   "discovery.skill.superRadiantScattering.effect": [
     {
       "type": 0,
-      "value": "随SRS充能提升现金、机器人和所有设施产量。发现速度 +10 × log10(1 + 充能秒数 / 100)%，「聚焦光束」生效前上限为+200%。 加成为加法叠加。"
+      "value": "SRS每充能1秒，现金、机器人和所有设施的产量提高1%。发现速度另提高10 × log10(1 + 充能秒数 / 100)%，「聚焦光束」生效前上限为+200%。加成按加法叠加。"
     }
   ],
   "discovery.skill.superchargedPower.effect": [
@@ -14883,7 +14883,7 @@
   "skills.swarm.compoundFragments.technical": [
     {
       "type": 0,
-      "value": "将正常购买加成乘以 (1 + 虫群倍率)^floor((有效购买数量 / 碎片阈值)^0.825)。阈值最低为 1。"
+      "value": "将正常购买加成乘以 (1 + 虫群倍率) ^ floor((有效购买数量 / D)^0.825)。碎片数不超过8时，D为正常阈值。从第9个碎片起，D按公式 45 + 20 / (碎片数 − 6) 缓慢降低。"
     }
   ],
   "skills.swarm.deferredBilling.description": [

@@ -954,7 +954,7 @@
     "defaultMessage": "Stellar Sacrifices Galaxies are 1,000× better. Divides Cash by Stellar Galaxies unless Fractured."
   },
   "discovery.skill.superRadiantScattering.effect": {
-    "defaultMessage": "Increases Cash, Bots and all facility production as SRS charges. +10 × log10(1 + charge seconds / 100)% Discovery speed, up to +200% before Focused Beam. Bonuses are additive."
+    "defaultMessage": "Each second of SRS charge adds 1% to Cash, Bot and all facility production. Discovery speed also increases by 10 × log10(1 + charge seconds / 100)%, up to +200% before Focused Beam. Bonuses are additive."
   },
   "discovery.skill.superchargedPower.effect": {
     "defaultMessage": "+50% Cash and facility production; +25% Discovery speed. Bonuses are additive."
@@ -7316,7 +7316,7 @@
     "defaultMessage": "Compound Fragments"
   },
   "skills.swarm.compoundFragments.technical": {
-    "defaultMessage": "Multiplies normal purchase scaling by (1 + Swarm rate)^floor((effective purchases / Fragment threshold)^0.825). The threshold has a minimum of 1."
+    "defaultMessage": "Multiplies normal purchase scaling by (1 + Swarm rate) ^ floor((effective purchases / D)^0.825). D is the normal threshold up to 8 Fragments. After 8, D falls more slowly, following 45 + 20 / (Fragments − 6)."
   },
   "skills.swarm.deferredBilling.description": {
     "defaultMessage": "The invoice is somebody else’s problem."
