@@ -1922,7 +1922,7 @@
   "discovery.skill.superRadiantScattering.effect": [
     {
       "type": 0,
-      "value": "Aumenta la producción de Dinero, Bots y todas las instalaciones mientras SRS se carga. +10 × log10(1 + segundos de carga / 100)% de velocidad de Descubrimiento, hasta +200% antes de Haz enfocado. Los bonos son aditivos."
+      "value": "Cada segundo de carga de SRS aumenta un 1% la producción de Dinero, Bots y todas las instalaciones. La velocidad de Descubrimiento también aumenta un 10 × log10(1 + segundos de carga / 100)%, hasta +200% antes de aplicar Haz enfocado. Los bonos son aditivos."
     }
   ],
   "discovery.skill.superchargedPower.effect": [
@@ -14883,7 +14883,7 @@
   "skills.swarm.compoundFragments.technical": [
     {
       "type": 0,
-      "value": "Multiplica el escalado normal de compras por (1 + tasa de Enjambre)^floor((compras efectivas / umbral de Fragmento)^0.825). El umbral mínimo es 1."
+      "value": "Multiplica el escalado normal de compras por (1 + tasa de Enjambre) ^ floor((compras efectivas / D)^0.825). Hasta 8 Fragmentos, D es el umbral normal. Luego baja más despacio según la fórmula 45 + 20 / (Fragmentos − 6)."
     }
   ],
   "skills.swarm.deferredBilling.description": [

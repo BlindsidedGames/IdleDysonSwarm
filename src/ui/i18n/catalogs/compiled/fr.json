@@ -1922,7 +1922,7 @@
   "discovery.skill.superRadiantScattering.effect": [
     {
       "type": 0,
-      "value": "Augmente la production d’argent, de Bots et de toutes les installations à mesure que SRS se charge. +10 × log10(1 + secondes de charge / 100)% de vitesse de Découverte, jusqu’à +200% avant Faisceau focalisé. Les bonus sont additifs."
+      "value": "Chaque seconde de charge de SRS augmente de 1% la production d’argent, de Bots et de toutes les installations. La vitesse de Découverte augmente aussi de 10 × log10(1 + secondes de charge / 100)%, jusqu’à +200% avant Faisceau focalisé. Les bonus sont additifs."
     }
   ],
   "discovery.skill.superchargedPower.effect": [
@@ -14883,7 +14883,7 @@
   "skills.swarm.compoundFragments.technical": [
     {
       "type": 0,
-      "value": "Multiplie la progression normale des achats par (1 + taux d’Essaim)^floor((achats effectifs / seuil de Fragment)^0.825). Le seuil est de 1 au minimum."
+      "value": "Multiplie la progression normale des achats par (1 + taux d’Essaim) ^ floor((achats effectifs / D)^0.825). Jusqu’à 8 Fragments, D est le seuil normal. Ensuite, D diminue plus lentement selon la formule 45 + 20 / (Fragments − 6)."
     }
   ],
   "skills.swarm.deferredBilling.description": [

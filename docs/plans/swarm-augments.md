@@ -47,7 +47,7 @@ Source: Wia's consolidated Discord proposal, 26 September 2026, message 15533788
 
 - **Stellar Swarm:** Multiplies Stellar Sacrifices output by 1 + log12.5(Bots) × log12.5(P), where P is the purchase-scaling multiplier of your highest owned facility. Bot costs are unchanged.
 
-- **Compound Fragments:** Multiplies normal purchase scaling by (1 + Swarm rate)^floor((effective purchases / Fragment threshold)^0.825). The threshold has a minimum of 1.
+- **Compound Fragments:** Multiplies normal purchase scaling by (1 + Swarm rate) ^ floor((effective purchases / D)^0.825). D is the normal threshold up to 8 Fragments. After 8, D falls more slowly, following 45 + 20 / (Fragments − 6).
 
 - **Reductive Scaling:** Reduces facility price growth by 0.5 percentage points per active Fragment Skill, to a minimum of 0.1%.
 

@@ -1922,7 +1922,7 @@
   "discovery.skill.superRadiantScattering.effect": [
     {
       "type": 0,
-      "value": "Erhöht Geld-, Bot- und gesamte Anlagenproduktion mit der SRS-Ladung. +10 × log10(1 + Ladungssekunden / 100)% Entdeckungstempo, bis +200% vor Fokussierter Strahl. Boni werden addiert."
+      "value": "Jede Sekunde SRS-Ladung erhöht die Produktion von Geld, Bots und allen Anlagen um 1%. Zusätzlich steigt das Tempo der Entdeckungen um 10 × log10(1 + Ladungssekunden / 100)%, bis zu +200% vor Anwendung von „Fokussierter Strahl“. Boni werden addiert."
     }
   ],
   "discovery.skill.superchargedPower.effect": [
@@ -14883,7 +14883,7 @@
   "skills.swarm.compoundFragments.technical": [
     {
       "type": 0,
-      "value": "Multipliziert die normale Kaufskalierung mit (1 + Schwarmrate)^floor((effektive Käufe / Fragmentschwelle)^0.825). Die Schwelle beträgt mindestens 1."
+      "value": "Multipliziert die normale Kaufskalierung mit (1 + Schwarmrate) ^ floor((effektive Käufe / D)^0.825). Bis zu 8 Fragmenten ist D die normale Schwelle. Danach sinkt D langsamer gemäß 45 + 20 / (Fragmente − 6)."
     }
   ],
   "skills.swarm.deferredBilling.description": [

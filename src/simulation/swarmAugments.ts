@@ -85,7 +85,11 @@ export function linearPurchaseScalingMultiplier(state: CanonicalGameStateV1, cou
 
 export function compoundFragmentsMultiplier(state: CanonicalGameStateV1, count: number): number {
   if (!hasSwarmAugment(state, 'compoundFragments')) return 1
-  const steps = Math.floor(Math.pow(Math.max(0, count) / Math.max(1, purchaseScalingThreshold(state)), SWARM_TUNING.compoundPower))
+  // Stay on the normal threshold through 8 Fragments (55). Reach the old
+  // 9-Fragment divisor (50) at 10, then approach 45 without a hard cutoff.
+  const fragments = Number(state.skills.fragments)
+  const divisor = fragments <= 8 ? purchaseScalingThreshold(state) : 45 + 20 / (fragments - 6)
+  const steps = Math.floor(Math.pow(Math.max(0, count) / divisor, SWARM_TUNING.compoundPower))
   return clampContinuous(Math.exp(Math.log1p(purchaseScalingRate(state)) * steps))
 }
 
