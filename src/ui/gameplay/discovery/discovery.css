@@ -157,7 +157,11 @@
 .reality-transcendence-heading { margin: 0; padding: var(--ui-panel-inset); }
 .reality-transcendence-heading h2 { margin: 0; }
 .reality-transcendence-heading > span { font-variant-numeric: tabular-nums; min-inline-size: 0; overflow-wrap: anywhere; text-align: end; }
-.reality-transcendence-focus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 var(--ui-panel-inset); }
+.reality-transcendence-card .reality-transcendence-focus {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  margin: 0 var(--ui-panel-inset);
+}
 .reality-transcendence-focus .offline-time-auto-resume__option { white-space: normal; overflow-wrap: anywhere; padding-inline: .25rem; }
 .reality-transcendence-focus .offline-time-auto-resume__option[data-selected="true"] {
   background-color: #cdbcf5;
